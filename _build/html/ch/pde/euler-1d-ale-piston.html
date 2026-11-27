@@ -202,7 +202,7 @@ const thebe_selector_output = ".output, .cell_output"
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Differential Geometry</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../differential-geometry/intro.html">9. Introduction to Differential Geometry</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/lines.html">9.1. Lines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/curves.html">9.1. Curves</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../differential-geometry/surfaces.html">9.2. Surfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../differential-geometry/curvature.html">9.3. Curvature</a></li>
 </ul>
@@ -1140,6 +1140,9 @@ document.write(`
 </div>
 </div>
 </details>
+<div class="cell_output docutils container">
+<img alt="../../_images/865b78666e507aaeca45d389a0d4cb204ad8f7f61f768dac21ce02ed8fdcc914.png" src="../../_images/865b78666e507aaeca45d389a0d4cb204ad8f7f61f768dac21ce02ed8fdcc914.png" />
+</div>
 </div>
 </div>
 </div>
@@ -1360,10 +1363,26 @@ document.write(`
 <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">m0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="n">iax</span><span class="p">])</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 </details>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_28644/742455395.py:4: UserWarning: The input coordinates to pcolormesh are interpreted as cell centers, but are not monotonically increasing or decreasing. This may lead to incorrectly calculated cell edges, in which case, please supply explicit cell edges to pcolormesh.
+  m0 = ax[iax].pcolormesh(Xc, T, uuc[:,0,:])
+/tmp/ipykernel_28644/742455395.py:13: UserWarning: The input coordinates to pcolormesh are interpreted as cell centers, but are not monotonically increasing or decreasing. This may lead to incorrectly calculated cell edges, in which case, please supply explicit cell edges to pcolormesh.
+  m0 = ax[iax].pcolormesh(Xc, T, uuc[:,1,:])
+/tmp/ipykernel_28644/742455395.py:21: UserWarning: The input coordinates to pcolormesh are interpreted as cell centers, but are not monotonically increasing or decreasing. This may lead to incorrectly calculated cell edges, in which case, please supply explicit cell edges to pcolormesh.
+  m0 = ax[iax].pcolormesh(Xc, T, uuc[:,2,:])
+/tmp/ipykernel_28644/742455395.py:29: UserWarning: The input coordinates to pcolormesh are interpreted as cell centers, but are not monotonically increasing or decreasing. This may lead to incorrectly calculated cell edges, in which case, please supply explicit cell edges to pcolormesh.
+  m0 = ax[iax].pcolormesh(Xc, T, uuc[:,1,:]/uuc[:,0,:])
+/tmp/ipykernel_28644/742455395.py:39: UserWarning: The input coordinates to pcolormesh are interpreted as cell centers, but are not monotonically increasing or decreasing. This may lead to incorrectly calculated cell edges, in which case, please supply explicit cell edges to pcolormesh.
+  m0 = ax[iax].pcolormesh(Xc, T, S.gamma_1 * (uuc[:,2,:]-.5*uuc[:,1,:]**2/uuc[:,0,:]))
+</pre></div>
+</div>
+<img alt="../../_images/a7a208a90e73acbd6f02d61eefff4da990b3ad9da7775f7ff9aca6a691e9a8ce.png" src="../../_images/a7a208a90e73acbd6f02d61eefff4da990b3ad9da7775f7ff9aca6a691e9a8ce.png" />
+</div>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
@@ -1385,8 +1404,13 @@ document.write(`
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xc</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s1">&#39;-x&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;p&quot;</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xc</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="n">uuc</span><span class="p">[</span><span class="n">i_dt</span><span class="o">*</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">,:]),</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;a&quot;</span><span class="p">)</span>
 
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t: </span><span class="si">{</span><span class="n">i</span><span class="o">*</span><span class="n">i_dt</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s1">&#39;upper left&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
 <span class="c1"># Pressure: p = (gamma-1) * ( Et - .5 * m^2 / rho )</span>
 <span class="c1"># rho, m, Et = 1, 1, 2</span>
@@ -1397,6 +1421,9 @@ document.write(`
 </div>
 </div>
 </details>
+<div class="cell_output docutils container">
+<img alt="../../_images/7896607310f02c9b26b02a43846ffc0daa76f59399f7746907607ffb08a00acc.png" src="../../_images/7896607310f02c9b26b02a43846ffc0daa76f59399f7746907607ffb08a00acc.png" />
+</div>
 </div>
 </div>
 </div>
