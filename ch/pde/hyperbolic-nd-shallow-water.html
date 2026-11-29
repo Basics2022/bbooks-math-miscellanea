@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>53.7.4. Shallow water &#8212; basics - math</title>
+    <title>53.8.4. Shallow water &#8212; basics - math</title>
   
   
   
@@ -71,8 +71,8 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="shortcut icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="53.8. Riemann problems" href="hyperbolic-riemann-pb.html" />
-    <link rel="prev" title="53.7.3. Euler equations" href="hyperbolic-nd-euler.html" />
+    <link rel="next" title="53.9. Riemann problems" href="hyperbolic-riemann-pb.html" />
+    <link rel="prev" title="53.8.3. Euler equations" href="hyperbolic-nd-euler.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -349,17 +349,18 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-vector-linear.html">53.4. Linear vector equation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-scalar-nonlinear.html">53.5. Scalar non-linear equation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="characteristics.html">53.6. Method of characteristics</a></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="hyperbolic-nd.html">53.7. Hyperbolic problems in multi-dimensional domains</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-draft.html">53.7.1. General hyperbolic problem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-psys.html">53.7.2. P-system</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-euler.html">53.7.3. Euler equations</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">53.7.4. Shallow water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-boundary-conditions.html">53.7. Boundary conditions</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="hyperbolic-nd.html">53.8. Hyperbolic problems in multi-dimensional domains</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-draft.html">53.8.1. General hyperbolic problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-psys.html">53.8.2. P-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-euler.html">53.8.3. Euler equations</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">53.8.4. Shallow water</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-riemann-pb.html">53.8. Riemann problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-entropy.html">53.9. Physical solution in hyperbolic problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-convexity.html">53.10. Convexity in hyperbolic problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-non-convex.html">53.11. Non-convex hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-riemann-pb.html">53.9. Riemann problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-entropy.html">53.10. Physical solution in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-convexity.html">53.11. Convexity in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-non-convex.html">53.12. Non-convex hyperbolic problems</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="nc.html">54. Navier-Cauchy equations</a></li>
@@ -615,19 +616,19 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-equations">53.7.4.1. Integral equations</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jump-conditions">53.7.4.1.1. Jump conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-equations">53.8.4.1. Integral equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jump-conditions">53.8.4.1.1. Jump conditions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#differential-equations">53.7.4.2. Differential equations</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-decomposition">53.7.4.2.1. Spectral decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#differential-equations">53.8.4.2. Differential equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-decomposition">53.8.4.2.1. Spectral decomposition</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#riemann-problem">53.7.4.3. Riemann problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-roe-intermediate-state">53.7.4.3.1. Linearization - Roe intermediate state</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#riemann-problem">53.8.4.3. Riemann problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-roe-intermediate-state">53.8.4.3.1. Linearization - Roe intermediate state</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions">53.7.4.4. Boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions">53.8.4.4. Boundary conditions</a></li>
 </ul>
             </nav>
         </div>
@@ -640,27 +641,27 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="shallow-water">
-<span id="pde-hyperbolic-nd-shallow-water"></span><h1><span class="section-number">53.7.4. </span>Shallow water<a class="headerlink" href="#shallow-water" title="Permalink to this heading">#</a></h1>
+<span id="pde-hyperbolic-nd-shallow-water"></span><h1><span class="section-number">53.8.4. </span>Shallow water<a class="headerlink" href="#shallow-water" title="Permalink to this heading">#</a></h1>
 <div class="section" id="integral-equations">
-<span id="pde-hyperbolic-nd-shallow-water-integral"></span><h2><span class="section-number">53.7.4.1. </span>Integral equations<a class="headerlink" href="#integral-equations" title="Permalink to this heading">#</a></h2>
+<span id="pde-hyperbolic-nd-shallow-water-integral"></span><h2><span class="section-number">53.8.4.1. </span>Integral equations<a class="headerlink" href="#integral-equations" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Intgral equation for a control volume at rest <span class="math notranslate nohighlight">\(V\)</span></p></li>
 <li><p>Intgral equation for an arbitrary domain <span class="math notranslate nohighlight">\(v_t\)</span>, with Reynolds’ transport theorem</p></li>
 </ul>
 <div class="section" id="jump-conditions">
-<span id="pde-hyperbolic-nd-shallow-water-integral-jump"></span><h3><span class="section-number">53.7.4.1.1. </span>Jump conditions<a class="headerlink" href="#jump-conditions" title="Permalink to this heading">#</a></h3>
+<span id="pde-hyperbolic-nd-shallow-water-integral-jump"></span><h3><span class="section-number">53.8.4.1.1. </span>Jump conditions<a class="headerlink" href="#jump-conditions" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
 <li><p>From the integral equation for an arbitrary domain <span class="math notranslate nohighlight">\(v_t\)</span>, collapsed on a surface</p></li>
 </ul>
 </div>
 </div>
 <div class="section" id="differential-equations">
-<span id="pde-hyperbolic-nd-shallow-water-differential"></span><h2><span class="section-number">53.7.4.2. </span>Differential equations<a class="headerlink" href="#differential-equations" title="Permalink to this heading">#</a></h2>
+<span id="pde-hyperbolic-nd-shallow-water-differential"></span><h2><span class="section-number">53.8.4.2. </span>Differential equations<a class="headerlink" href="#differential-equations" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
 <li><p>In regions where the fields are smooth, from integral to differential equations with “divergence theorem”</p></li>
 </ul>
 <div class="section" id="spectral-decomposition">
-<span id="pde-hyperbolic-nd-shallow-water-differential-spectrum"></span><h3><span class="section-number">53.7.4.2.1. </span>Spectral decomposition<a class="headerlink" href="#spectral-decomposition" title="Permalink to this heading">#</a></h3>
+<span id="pde-hyperbolic-nd-shallow-water-differential-spectrum"></span><h3><span class="section-number">53.8.4.2.1. </span>Spectral decomposition<a class="headerlink" href="#spectral-decomposition" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Eigenvalues, right and left eigenvectors</p></li>
 <li><p>Characteristic lines/surfaces, and compatibility conditions</p></li>
@@ -668,19 +669,19 @@ document.write(`
 </div>
 </div>
 <div class="section" id="riemann-problem">
-<span id="pde-hyperbolic-nd-shallow-water-riemann"></span><h2><span class="section-number">53.7.4.3. </span>Riemann problem<a class="headerlink" href="#riemann-problem" title="Permalink to this heading">#</a></h2>
+<span id="pde-hyperbolic-nd-shallow-water-riemann"></span><h2><span class="section-number">53.8.4.3. </span>Riemann problem<a class="headerlink" href="#riemann-problem" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Useful in numerical schemes in finite volume methods, using Godunov flux</p></li>
 </ul>
 <div class="section" id="linearization-roe-intermediate-state">
-<span id="pde-hyperbolic-nd-shallow-water-riemann-roe"></span><h3><span class="section-number">53.7.4.3.1. </span>Linearization - Roe intermediate state<a class="headerlink" href="#linearization-roe-intermediate-state" title="Permalink to this heading">#</a></h3>
+<span id="pde-hyperbolic-nd-shallow-water-riemann-roe"></span><h3><span class="section-number">53.8.4.3.1. </span>Linearization - Roe intermediate state<a class="headerlink" href="#linearization-roe-intermediate-state" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Local linearization of the problem, to reduce the computational cost of solving non-linear Riemann problems at all the interfaces in a grid in FVM</p></li>
 </ul>
 </div>
 </div>
 <div class="section" id="boundary-conditions">
-<span id="pde-hyperbolic-nd-shallow-water-bc"></span><h2><span class="section-number">53.7.4.4. </span>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Permalink to this heading">#</a></h2>
+<span id="pde-hyperbolic-nd-shallow-water-bc"></span><h2><span class="section-number">53.8.4.4. </span>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
 <li><p>characteristic-based</p></li>
 <li><p>wall</p></li>
@@ -725,7 +726,7 @@ document.write(`
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">53.7.3. </span>Euler equations</p>
+        <p class="prev-next-title"><span class="section-number">53.8.3. </span>Euler equations</p>
       </div>
     </a>
     <a class="right-next"
@@ -733,7 +734,7 @@ document.write(`
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">53.8. </span>Riemann problems</p>
+        <p class="prev-next-title"><span class="section-number">53.9. </span>Riemann problems</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -752,19 +753,19 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-equations">53.7.4.1. Integral equations</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jump-conditions">53.7.4.1.1. Jump conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-equations">53.8.4.1. Integral equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jump-conditions">53.8.4.1.1. Jump conditions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#differential-equations">53.7.4.2. Differential equations</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-decomposition">53.7.4.2.1. Spectral decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#differential-equations">53.8.4.2. Differential equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-decomposition">53.8.4.2.1. Spectral decomposition</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#riemann-problem">53.7.4.3. Riemann problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-roe-intermediate-state">53.7.4.3.1. Linearization - Roe intermediate state</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#riemann-problem">53.8.4.3. Riemann problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-roe-intermediate-state">53.8.4.3.1. Linearization - Roe intermediate state</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions">53.7.4.4. Boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions">53.8.4.4. Boundary conditions</a></li>
 </ul>
   </nav></div>
 

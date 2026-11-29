@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>53.11. Non-convex hyperbolic problems &#8212; basics - math</title>
+    <title>53.12. Non-convex hyperbolic problems &#8212; basics - math</title>
   
   
   
@@ -72,7 +72,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="54. Navier-Cauchy equations" href="nc.html" />
-    <link rel="prev" title="53.10. Convexity in hyperbolic problems" href="hyperbolic-convexity.html" />
+    <link rel="prev" title="53.11. Convexity in hyperbolic problems" href="hyperbolic-convexity.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -349,17 +349,18 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-vector-linear.html">53.4. Linear vector equation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-scalar-nonlinear.html">53.5. Scalar non-linear equation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="characteristics.html">53.6. Method of characteristics</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="hyperbolic-nd.html">53.7. Hyperbolic problems in multi-dimensional domains</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-draft.html">53.7.1. General hyperbolic problem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-psys.html">53.7.2. P-system</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-euler.html">53.7.3. Euler equations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-shallow-water.html">53.7.4. Shallow water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-boundary-conditions.html">53.7. Boundary conditions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="hyperbolic-nd.html">53.8. Hyperbolic problems in multi-dimensional domains</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-draft.html">53.8.1. General hyperbolic problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-psys.html">53.8.2. P-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-euler.html">53.8.3. Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-shallow-water.html">53.8.4. Shallow water</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-riemann-pb.html">53.8. Riemann problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-entropy.html">53.9. Physical solution in hyperbolic problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-convexity.html">53.10. Convexity in hyperbolic problems</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">53.11. Non-convex hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-riemann-pb.html">53.9. Riemann problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-entropy.html">53.10. Physical solution in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-convexity.html">53.11. Convexity in hyperbolic problems</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">53.12. Non-convex hyperbolic problems</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="nc.html">54. Navier-Cauchy equations</a></li>
@@ -646,19 +647,19 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toy-problem">53.11.1. Toy problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-simulation">53.11.1.1. Numerical simulation</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-with-u-l-u-r-1-1">53.11.1.1.1. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (-1,1)\)</span></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">53.11.1.1.2. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (1,-1)\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toy-problem">53.12.1. Toy problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-simulation">53.12.1.1. Numerical simulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-with-u-l-u-r-1-1">53.12.1.1.1. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (-1,1)\)</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">53.12.1.1.2. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (1,-1)\)</span></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#olenik-s-criterion">53.11.1.2. Olenik’s criterion</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#u-l-u-r-1-1">53.11.1.2.1. <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-lines-in-the-x-t-plane">53.11.1.2.2. Characteristic lines in the <span class="math notranslate nohighlight">\(x-t\)</span> plane</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">53.11.1.2.3. <span class="math notranslate nohighlight">\((u_L, u_R) = (1, -1)\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#olenik-s-criterion">53.12.1.2. Olenik’s criterion</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#u-l-u-r-1-1">53.12.1.2.1. <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-lines-in-the-x-t-plane">53.12.1.2.2. Characteristic lines in the <span class="math notranslate nohighlight">\(x-t\)</span> plane</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">53.12.1.2.3. <span class="math notranslate nohighlight">\((u_L, u_R) = (1, -1)\)</span></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-physical-solutions-for-u-l-u-r-1-1">53.11.1.3. Non-physical solutions for <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-physical-solutions-for-u-l-u-r-1-1">53.12.1.3. Non-physical solutions for <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
 </ul>
 </li>
 </ul>
@@ -673,11 +674,11 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="non-convex-hyperbolic-problems">
-<span id="pdf-hyperbolic-non-convex"></span><h1><span class="section-number">53.11. </span>Non-convex hyperbolic problems<a class="headerlink" href="#non-convex-hyperbolic-problems" title="Permalink to this heading">#</a></h1>
+<span id="pdf-hyperbolic-non-convex"></span><h1><span class="section-number">53.12. </span>Non-convex hyperbolic problems<a class="headerlink" href="#non-convex-hyperbolic-problems" title="Permalink to this heading">#</a></h1>
 <p>In this section, non-convex hyperbolic problems are briefly discussed using a non-linear scalar equation as a toy problem to show their characteristics. The main topic is the solution of a Riemann problem. <em>Depending on the initial conditions</em>, the solution of the Rieamnn problem for a non-convex hyperbolic scalar equation may involve not only simple waves (like shock or rarefaction), but also <strong>composite waves</strong>, combining both a shock and a rarefaction.</p>
 <p>First, a <a class="reference internal" href="#pdf-hyperbolic-non-convex-toy-problem-numerical"><span class="std std-ref">numerical simulation</span></a> of a Riemann problem the viscous counterpart of the hyperbolic equation is performed and the solution is discussed. Then, the solution is discussed introducing the <a class="reference internal" href="#pdf-hyperbolic-non-convex-toy-problem-olenik"><span class="std std-ref"><strong>Olenik criterion</strong></span></a> to find the physical solution.</p>
 <div class="section" id="toy-problem">
-<span id="pdf-hyperbolic-non-convex-toy-problem"></span><h2><span class="section-number">53.11.1. </span>Toy problem<a class="headerlink" href="#toy-problem" title="Permalink to this heading">#</a></h2>
+<span id="pdf-hyperbolic-non-convex-toy-problem"></span><h2><span class="section-number">53.12.1. </span>Toy problem<a class="headerlink" href="#toy-problem" title="Permalink to this heading">#</a></h2>
 <p>The non-linear scalar equation</p>
 <div class="math notranslate nohighlight">
 \[\partial_t u + \partial_x F(u) = 0 \ ,\]</div>
@@ -685,7 +686,7 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\begin{split}F''(u) = 6 u \left\{ \begin{aligned} &gt; 0 &amp;&amp; \text{for $u &gt; 0$} \\ \le 0 &amp;&amp; \text{for $u \le 0$} \end{aligned} \right.\end{split}\]</div>
 <div class="section" id="numerical-simulation">
-<span id="pdf-hyperbolic-non-convex-toy-problem-numerical"></span><h3><span class="section-number">53.11.1.1. </span>Numerical simulation<a class="headerlink" href="#numerical-simulation" title="Permalink to this heading">#</a></h3>
+<span id="pdf-hyperbolic-non-convex-toy-problem-numerical"></span><h3><span class="section-number">53.12.1.1. </span>Numerical simulation<a class="headerlink" href="#numerical-simulation" title="Permalink to this heading">#</a></h3>
 <p>The numerical simulation of two Riemann problem of the viscous counterpart of the hyperbolic equation,</p>
 <div class="math notranslate nohighlight">
 \[\partial_t u + \partial_x F(u) - \partial_x ( \nu \partial_x u ) = 0 \ ,\]</div>
@@ -723,7 +724,7 @@ document.write(`
 </details>
 </div>
 <div class="section" id="simulation-with-u-l-u-r-1-1">
-<h4><span class="section-number">53.11.1.1.1. </span>Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (-1,1)\)</span><a class="headerlink" href="#simulation-with-u-l-u-r-1-1" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">53.12.1.1.1. </span>Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (-1,1)\)</span><a class="headerlink" href="#simulation-with-u-l-u-r-1-1" title="Permalink to this heading">#</a></h4>
 <p>The solution is the combination of a left shock between state <span class="math notranslate nohighlight">\(u_L = -1\)</span> and an intermediate state <span class="math notranslate nohighlight">\(u^* = \frac{1}{2}\)</span>, and a right fan between <span class="math notranslate nohighlight">\(u^*\)</span> and <span class="math notranslate nohighlight">\(u_R = 1\)</span>.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
@@ -819,7 +820,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="id1">
-<h4><span class="section-number">53.11.1.1.2. </span>Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (1,-1)\)</span><a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">53.12.1.1.2. </span>Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (1,-1)\)</span><a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h4>
 <p>The solution is the combination of a left shock between state <span class="math notranslate nohighlight">\(u_L = 1\)</span> and an intermediate state <span class="math notranslate nohighlight">\(u^* = \frac{1}{2}\)</span>, and a right fan between <span class="math notranslate nohighlight">\(u^*\)</span> and <span class="math notranslate nohighlight">\(u_R = -1\)</span>.</p>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
@@ -916,7 +917,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="olenik-s-criterion">
-<span id="pdf-hyperbolic-non-convex-toy-problem-olenik"></span><h3><span class="section-number">53.11.1.2. </span>Olenik’s criterion<a class="headerlink" href="#olenik-s-criterion" title="Permalink to this heading">#</a></h3>
+<span id="pdf-hyperbolic-non-convex-toy-problem-olenik"></span><h3><span class="section-number">53.12.1.2. </span>Olenik’s criterion<a class="headerlink" href="#olenik-s-criterion" title="Permalink to this heading">#</a></h3>
 <p>In a Riemann problem with two values <span class="math notranslate nohighlight">\(u_L\)</span>, <span class="math notranslate nohighlight">\(u_R\)</span>, with <span class="math notranslate nohighlight">\(F''(u_L) F''(u_R) &lt; 0\)</span> - so that non-convexity manifests itself, and assuming that <span class="math notranslate nohighlight">\(F''(u)\)</span> changes sign only once (see the comment below for more complex flux functions -, a composite wave occurs. This composite wave is composed of a rarefaction wave and a shock wave.</p>
 <p>The intermediate state <span class="math notranslate nohighlight">\(u^*\)</span> is found with the condition that the speed of the shock equals the characteristic speed of the fan at the shock, i.e.</p>
 <div class="math notranslate nohighlight">
@@ -933,7 +934,7 @@ document.write(`
 <li><p>With more “complex” flux functions <span class="math notranslate nohighlight">\(F(u)\)</span> (that have several ranges of <span class="math notranslate nohighlight">\(u\)</span>-values where <span class="math notranslate nohighlight">\(F''(u)\)</span> changes sign), how many waves in the composite wave? Show how Olenik’s criterion applies.</p></li>
 </ul>
 <div class="section" id="u-l-u-r-1-1">
-<h4><span class="section-number">53.11.1.2.1. </span><span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span><a class="headerlink" href="#u-l-u-r-1-1" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">53.12.1.2.1. </span><span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span><a class="headerlink" href="#u-l-u-r-1-1" title="Permalink to this heading">#</a></h4>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -988,7 +989,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="characteristic-lines-in-the-x-t-plane">
-<h4><span class="section-number">53.11.1.2.2. </span>Characteristic lines in the <span class="math notranslate nohighlight">\(x-t\)</span> plane<a class="headerlink" href="#characteristic-lines-in-the-x-t-plane" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">53.12.1.2.2. </span>Characteristic lines in the <span class="math notranslate nohighlight">\(x-t\)</span> plane<a class="headerlink" href="#characteristic-lines-in-the-x-t-plane" title="Permalink to this heading">#</a></h4>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1043,7 +1044,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="id2">
-<h4><span class="section-number">53.11.1.2.3. </span><span class="math notranslate nohighlight">\((u_L, u_R) = (1, -1)\)</span><a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">53.12.1.2.3. </span><span class="math notranslate nohighlight">\((u_L, u_R) = (1, -1)\)</span><a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h4>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1099,7 +1100,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="non-physical-solutions-for-u-l-u-r-1-1">
-<span id="pdf-hyperbolic-non-convex-toy-problem-olenik-non-physical"></span><h3><span class="section-number">53.11.1.3. </span>Non-physical solutions for <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span><a class="headerlink" href="#non-physical-solutions-for-u-l-u-r-1-1" title="Permalink to this heading">#</a></h3>
+<span id="pdf-hyperbolic-non-convex-toy-problem-olenik-non-physical"></span><h3><span class="section-number">53.12.1.3. </span>Non-physical solutions for <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span><a class="headerlink" href="#non-physical-solutions-for-u-l-u-r-1-1" title="Permalink to this heading">#</a></h3>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1340,7 +1341,7 @@ document.write(`
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">53.10. </span>Convexity in hyperbolic problems</p>
+        <p class="prev-next-title"><span class="section-number">53.11. </span>Convexity in hyperbolic problems</p>
       </div>
     </a>
     <a class="right-next"
@@ -1367,19 +1368,19 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toy-problem">53.11.1. Toy problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-simulation">53.11.1.1. Numerical simulation</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-with-u-l-u-r-1-1">53.11.1.1.1. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (-1,1)\)</span></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">53.11.1.1.2. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (1,-1)\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toy-problem">53.12.1. Toy problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-simulation">53.12.1.1. Numerical simulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-with-u-l-u-r-1-1">53.12.1.1.1. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (-1,1)\)</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">53.12.1.1.2. Simulation with <span class="math notranslate nohighlight">\((u_L, u_R) = (1,-1)\)</span></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#olenik-s-criterion">53.11.1.2. Olenik’s criterion</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#u-l-u-r-1-1">53.11.1.2.1. <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-lines-in-the-x-t-plane">53.11.1.2.2. Characteristic lines in the <span class="math notranslate nohighlight">\(x-t\)</span> plane</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">53.11.1.2.3. <span class="math notranslate nohighlight">\((u_L, u_R) = (1, -1)\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#olenik-s-criterion">53.12.1.2. Olenik’s criterion</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#u-l-u-r-1-1">53.12.1.2.1. <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-lines-in-the-x-t-plane">53.12.1.2.2. Characteristic lines in the <span class="math notranslate nohighlight">\(x-t\)</span> plane</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">53.12.1.2.3. <span class="math notranslate nohighlight">\((u_L, u_R) = (1, -1)\)</span></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-physical-solutions-for-u-l-u-r-1-1">53.11.1.3. Non-physical solutions for <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-physical-solutions-for-u-l-u-r-1-1">53.12.1.3. Non-physical solutions for <span class="math notranslate nohighlight">\((u_L, u_R) = (-1, 1)\)</span></a></li>
 </ul>
 </li>
 </ul>

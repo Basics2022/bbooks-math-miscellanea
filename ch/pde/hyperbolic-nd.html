@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>53.7. Hyperbolic problems in multi-dimensional domains &#8212; basics - math</title>
+    <title>53.8. Hyperbolic problems in multi-dimensional domains &#8212; basics - math</title>
   
   
   
@@ -69,8 +69,8 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="shortcut icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="53.7.1. General hyperbolic problem" href="hyperbolic-nd-draft.html" />
-    <link rel="prev" title="53.6. Method of characteristics" href="characteristics.html" />
+    <link rel="next" title="53.8.1. General hyperbolic problem" href="hyperbolic-nd-draft.html" />
+    <link rel="prev" title="53.7. Boundary conditions" href="hyperbolic-1d-boundary-conditions.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -347,17 +347,18 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-vector-linear.html">53.4. Linear vector equation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-scalar-nonlinear.html">53.5. Scalar non-linear equation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="characteristics.html">53.6. Method of characteristics</a></li>
-<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">53.7. Hyperbolic problems in multi-dimensional domains</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-draft.html">53.7.1. General hyperbolic problem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-psys.html">53.7.2. P-system</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-euler.html">53.7.3. Euler equations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-shallow-water.html">53.7.4. Shallow water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-boundary-conditions.html">53.7. Boundary conditions</a></li>
+<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">53.8. Hyperbolic problems in multi-dimensional domains</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-draft.html">53.8.1. General hyperbolic problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-psys.html">53.8.2. P-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-euler.html">53.8.3. Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-shallow-water.html">53.8.4. Shallow water</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-riemann-pb.html">53.8. Riemann problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-entropy.html">53.9. Physical solution in hyperbolic problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-convexity.html">53.10. Convexity in hyperbolic problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hyperbolic-non-convex.html">53.11. Non-convex hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-riemann-pb.html">53.9. Riemann problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-entropy.html">53.10. Physical solution in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-convexity.html">53.11. Convexity in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-non-convex.html">53.12. Non-convex hyperbolic problems</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="nc.html">54. Navier-Cauchy equations</a></li>
@@ -616,7 +617,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="hyperbolic-problems-in-multi-dimensional-domains">
-<span id="pde-hyperbolic-nd"></span><h1><span class="section-number">53.7. </span>Hyperbolic problems in multi-dimensional domains<a class="headerlink" href="#hyperbolic-problems-in-multi-dimensional-domains" title="Permalink to this heading">#</a></h1>
+<span id="pde-hyperbolic-nd"></span><h1><span class="section-number">53.8. </span>Hyperbolic problems in multi-dimensional domains<a class="headerlink" href="#hyperbolic-problems-in-multi-dimensional-domains" title="Permalink to this heading">#</a></h1>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
 Examples<div class="sd-summary-down docutils">
@@ -666,12 +667,12 @@ Examples<div class="sd-summary-down docutils">
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="characteristics.html"
+       href="hyperbolic-1d-boundary-conditions.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">53.6. </span>Method of characteristics</p>
+        <p class="prev-next-title"><span class="section-number">53.7. </span>Boundary conditions</p>
       </div>
     </a>
     <a class="right-next"
@@ -679,7 +680,7 @@ Examples<div class="sd-summary-down docutils">
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">53.7.1. </span>General hyperbolic problem</p>
+        <p class="prev-next-title"><span class="section-number">53.8.1. </span>General hyperbolic problem</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
