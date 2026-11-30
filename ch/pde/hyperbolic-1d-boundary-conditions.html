@@ -76,15 +76,6 @@ const thebe_selector_output = ".output, .cell_output"
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JPXX63Z3XR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-JPXX63Z3XR');
-</script>
-
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
@@ -718,7 +709,7 @@ document.write(`
 <h5><span class="section-number">54.7.2.2.1.1. </span>General boundary conditions<a class="headerlink" href="#general-boundary-conditions" title="Permalink to this heading">#</a></h5>
 <p>Boundary conditions are usually prescribed through the value of flux at boundaries of the domain. (At least) two methods can be used to prescribe boundary conditions:</p>
 <ol class="arabic simple">
-<li><p><strong>State at boundary</strong>: evaluate boundary state <span class="math notranslate nohighlight">\(\mathbf{u}^{\partial}\)</span>, exploiting the characteristic structure of the problem, and then use the boundary state to compute flux at boundary <span class="math notranslate nohighlight">\(\mathbf{F}(\mathbf{u}^\partial)\)</span></p></li>
+<li><p><strong>State at boundary</strong>: evaluate boundary state <span class="math notranslate nohighlight">\(\mathbf{u}^{\partial}\)</span>, exploiting the characteristic structure of the problem, and then use the boundary state to compute flux at boundary <span class="math notranslate nohighlight">\(\mathbf{F}(\mathbf{u}^\partial)\)</span>.</p></li>
 <li><p><strong>Ghost cell</strong>: an extra cell is defined outside the domain and a Riemann problem at the boundary is solved. The state of the ghost cell is evaluated, consistently with the characteristic structure of the problem, in order to match the flux prescribed by the desired boundary condition. <strong>Pros.</strong> This method usually exploits the same numerical flux as the one used for inner cells in finite volume solvers.</p></li>
 </ol>
 </div>
@@ -738,8 +729,8 @@ Method 1. State at boundary<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
 </summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">Let <span class="math notranslate nohighlight">\(\mathbf{u}^i\)</span> the state in the cell with a face on the boundary. Then the state at the boundary consistent with the characteristic structure of the problem is</p>
-<div class="math notranslate nohighlight" id="equation-eq-hyperbolic-bc-p-sys-wall-exact">
-<span class="eqno">(54.1)<a class="headerlink" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact" title="Permalink to this equation">#</a></span>\[\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-hyperbolic-bc-p-sys-wall-exact-characteristics">
+<span class="eqno">(54.1)<a class="headerlink" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact-characteristics" title="Permalink to this equation">#</a></span>\[\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .\]</div>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 Details<div class="sd-summary-down docutils">
@@ -791,7 +782,7 @@ Examples of discretization<div class="sd-summary-down docutils">
 </details></div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
-Ghost cell method<div class="sd-summary-down docutils">
+Method 2. Ghost cell method<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
 <div class="sd-summary-up docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
@@ -800,13 +791,13 @@ Ghost cell method<div class="sd-summary-down docutils">
 The velocity in the ghost cell thus reads</p>
 <div class="math notranslate nohighlight">
 \[\mathbf{u}^{\rm g} = \mathbf{u}^i - 2 ( \mathbf{u}^i - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} \, \hat{\mathbf{n}} \ .\]</div>
-<p class="sd-card-text">For a 1-dimensional problem, there’s no tangential component of the velocity, and the velocity in the ghost cell is <span class="math notranslate nohighlight">\(u^{\rm g} = - u^i + 2 u_{\rm wall}\)</span>. For a solid wall at rest, <span class="math notranslate nohighlight">\(\left( \rho^{\rm g}, m^{\rm g} \right) = \left( \rho_i, -m_i \right)\)</span>.
+<p class="sd-card-text">For a 1-dimensional problem, there’s no tangential component of the velocity, and the velocity in the ghost cell is <span class="math notranslate nohighlight">\(u^{\rm g} = - u^i + 2 u_{\rm wall}\)</span>. For a solid wall at rest, <span class="math notranslate nohighlight">\(\left( \rho^{\rm g}, m^{\rm g} \right) = \left( \rho_i, -m_i \right)\)</span>; for a moving boundary, the boundary condition has the same expression using relative velocity w.r.t. the velocity of the boundary.
 The solution of the Riemann problem between these two states, see <a class="reference external" href="https://basics2022.github.io/bbooks-fluid-mechanics/ch/compressible/riemann-problem-psys.html#compressible-riemann-problem-psys">Fluid Mechanics: Compressible Fluid Mechanics: Riemann problem: P-system</a> is either an <strong>expansion-expansion</strong> (if <span class="math notranslate nohighlight">\(u_i \lt 0\)</span>) or a <strong>shock-shock</strong> (if <span class="math notranslate nohighlight">\(u_i \gt 0\)</span>), producing the boundary state for <span class="math notranslate nohighlight">\(z = 0\)</span>, local coordinate of the interface, equal to the intermediate state,</p>
 <div class="math notranslate nohighlight">
 \[(\rho^\partial, m^\partial) = (\rho^\partial, 0)\]</div>
 <p class="sd-card-text">with</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}\rho^\partial = \left\{ \begin{aligned} &amp; \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 &amp;&amp; , \ \text{S-S} \\ &amp; \rho^i \exp\left( \frac{u^i}{a} \right) &amp;&amp; , \ \text{E-E} \end{aligned}\right.\end{split}\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-hyperbolic-bc-p-sys-wall-exact-riemann">
+<span class="eqno">(54.4)<a class="headerlink" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact-riemann" title="Permalink to this equation">#</a></span>\[\begin{split}\rho^\partial = \left\{ \begin{aligned} &amp; \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 &amp;&amp; , \ \text{S-S} \\ &amp; \rho^i \exp\left( \frac{u^i}{a} \right) &amp;&amp; , \ \text{E-E} \end{aligned}\right.\end{split}\]</div>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 Details S-S<div class="sd-summary-down docutils">
@@ -831,7 +822,7 @@ Details S-S<div class="sd-summary-down docutils">
 \[\rho^\delta = \rho^i \left( 1 + \frac{u^i}{a} \right) \ ,\]</div>
 <p class="sd-card-text">and thus is consistent with the boundary state evaluated with a first-order imlicit integration along the characteristics, <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-ie">(54.3)</a>.</p>
 </div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 Details E-E<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
@@ -844,7 +835,7 @@ Details E-E<div class="sd-summary-down docutils">
 <p class="sd-card-text">so that the solution for the density in the intermediate state of the Riemann solver (and thus, the boundary state) is</p>
 <div class="math notranslate nohighlight">
 \[\rho^\partial = \rho \exp\left( \frac{u}{a} \right) \ ,\]</div>
-<p class="sd-card-text">that is consistent with the <strong>exact solution</strong> <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact">(54.1)</a> of the prolem, using characteristics.</p>
+<p class="sd-card-text">that is consistent with the <strong>exact solution</strong> <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact-characteristics">(54.1)</a> of the prolem, using characteristics.</p>
 <p class="sd-card-text"><strong>Remark.</strong> The characteristic method provides the same exact solution as the Riemann problem when the solution is continuous (besides the initial state at most), with two rarefaction waves connecting three states, while it fails to exactly represent a solution where shocks occur: this is not surprising, since the characteristic method finds a solution of the differential equations, and so it needs the differential equations to hold. If a shock occurs, variables are not continuous and thus not differentiable across it, and thus differential equations fail. If shocks are <strong>weak</strong>, characteristic method can provide an approximate solution, as show in the box <strong>Details S-S</strong> with the polynomial expansion of the exact solution in terms of powers of <span class="math notranslate nohighlight">\(\tfrac{u}{a}\)</span>.</p>
 </div>
 </details></div>
@@ -853,16 +844,100 @@ Details E-E<div class="sd-summary-down docutils">
 <h5><span class="section-number">54.7.2.2.1.3. </span>Inflow/outflow<a class="headerlink" href="#inflow-outflow" title="Permalink to this heading">#</a></h5>
 <p>Always talking about the right boundary of the domain. Generalization immediately follows using normal component of the velocity, positive if pointing outwards.</p>
 <p><strong>Supersonic inflow</strong> <span class="math notranslate nohighlight">\(u \lt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1,2} \lt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(u \lt -a\)</span>. Two families of characteristics entering the domain.</p>
-<p><strong>Subsonic inflow</strong> <span class="math notranslate nohighlight">\(u \lt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1} \lt 0\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 \gt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(0 \gt u \gt -a\)</span>. One family of characteristics entering and one leaving the domain.</p>
-<p><strong>Subsonic outflow</strong> <span class="math notranslate nohighlight">\(u \gt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1} \lt 0\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 \gt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(0 \lt u \lt a\)</span>. One family of characteristics entering and one leaving the domain.</p>
-<p><strong>Supersonic outflow</strong> <span class="math notranslate nohighlight">\(u \gt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1} \gt 0\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 \gt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(u \gt a\)</span>. Two families of characteristics leaving the domain.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
-Implementation using ghost cell in FVM<div class="sd-summary-down docutils">
+Method 1. State at boundary<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
 <div class="sd-summary-up docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
 </summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Two characteristics enters the domain. The entire state at the boundary must be defined, <span class="math notranslate nohighlight">\(\mathbf{u}^{\partial} = \mathbf{u}^{\rm ext}\)</span>, and the flux at the boundary is evaluated as <span class="math notranslate nohighlight">\(\mathbf{F}(\mathbf{u}^\partial) = \mathbf{F}(\mathbf{u}^{\rm ext})\)</span>.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 2. Ghost cell method<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Set the entire state in the ghost cell, <span class="math notranslate nohighlight">\(\mathbf{u}^{\rm g} = \mathbf{u}^{\rm ext}\)</span>, and then evaluate the numerical flux <span class="math notranslate nohighlight">\(\mathbf{F}^{\rm num}(\mathbf{u}^i, \mathbf{u}^{\rm g})\)</span>. If both families of characteristics enter the domain, the state at the interface is the state in the external ghost cell, <span class="math notranslate nohighlight">\(\mathbf{u}^{\rm g}\)</span>. Thus the flux is (or should be?) equal to <span class="math notranslate nohighlight">\(\mathbf{F}(\mathbf{u}^{\rm g}) = \mathbf{F}(\mathbf{u}^{\rm ext})\)</span>.</p>
+</div>
+</details><p><strong>Subsonic inflow</strong> <span class="math notranslate nohighlight">\(u \lt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1} \lt 0\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 \gt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(0 \gt u \gt -a\)</span>. One family of characteristics entering and one leaving the domain.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 1. State at boundary<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The characteristics with <span class="math notranslate nohighlight">\(\lambda_1 = u - a\)</span> enters the domain, while the characteristics with <span class="math notranslate nohighlight">\(\lambda_2 = u + a\)</span> leaves it. W/o any reaction term, the characteristic variable <span class="math notranslate nohighlight">\(v_2\)</span> is conserved along the characteristics of family <span class="math notranslate nohighlight">\(2\)</span>, and thus</p>
+<div class="math notranslate nohighlight">
+\[\ln \frac{\rho^\partial}{\rho^i} = \frac{u^i - u^\partial}{a} \ .\]</div>
+<p class="sd-card-text"><strong>If</strong> the value of the <strong>velocity is prescribed</strong> <span class="math notranslate nohighlight">\(u^\partial = u^{\rm ext}\)</span>, then the density is <span class="math notranslate nohighlight">\(\rho^\partial = \rho^i \exp\left( \frac{u^i - u^{\rm ext}}{a} \right)\)</span>, so that the conservative variables at the boundary state are</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{u}^{\partial} = \left( \rho^\partial, \rho^\partial u^\partial \right) = \rho^i \exp\left(\frac{u^i - u^{\rm ext}}{a} \right) \cdot \left( 1, u^{\rm ext}\right) \ .\]</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 2. Ghost cell method<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Need to set the state of a ghost cell, so that a Riemann solver gets the desired interface state. E.g. using rarefaction-rarefaction solution, requiring <span class="math notranslate nohighlight">\(u^i \le u_1 \le u^{\rm g}\)</span>, and that the intermediate state <span class="math notranslate nohighlight">\(u_1\)</span> is also the desired interface state (families of characteristics have velocity <span class="math notranslate nohighlight">\(\lambda_{1,2} = u_1 \mp a\)</span>, and thus <span class="math notranslate nohighlight">\(u_1\)</span> needs to satisfy the condition <span class="math notranslate nohighlight">\(|u_1| &lt; a\)</span>),</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  u_1 - u^i &amp; = - a \ln \frac{\rho_1}{\rho^i} \\
+  u^{\rm g} - u_1 &amp; = a \ln \frac{\rho^{\rm g}}{\rho_1} \ .
+\end{aligned} \right.\end{split}\]</div>
+<p class="sd-card-text">In order to have a vanishing wave connecting the intermediate state <span class="math notranslate nohighlight">\(\mathbf{u}_1\)</span> and the right state <span class="math notranslate nohighlight">\(\mathbf{u}^{\rm g}\)</span> in the Riemann problem between inner cell <span class="math notranslate nohighlight">\(i\)</span> and ghost cell <span class="math notranslate nohighlight">\(g\)</span>, the states <span class="math notranslate nohighlight">\(\mathbf{u}_1\)</span> and <span class="math notranslate nohighlight">\(\mathbf{u}^{\rm g}\)</span> must coincide; if the velocity at the boundary is prescribed, and equal to <span class="math notranslate nohighlight">\(u^{ext}\)</span>, the density of the ghost cell is</p>
+<div class="math notranslate nohighlight">
+\[\rho^{\rm g} = \rho^i \exp\left( \frac{u^i - u^{\rm ext}}{a} \right) \ ,\]</div>
+<p class="sd-card-text">and the state in the ghost cell is</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{u}^{\rm g} = \mathbf{u}_1 = \rho^i \exp\left( \frac{u^i - u^{\rm ext}}{a} \right) \cdot \left( 1, u^{\rm ext} \right) \ .\]</div>
+</div>
+</details><p><strong>Subsonic outflow</strong> <span class="math notranslate nohighlight">\(u \gt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1} \lt 0\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 \gt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(0 \lt u \lt a\)</span>. One family of characteristics entering and one leaving the domain.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 1. State at boundary<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>A. Velocity from the inside.</strong> If the state at boundary is required to inherit the velocity from the interior of the domain, then <span class="math notranslate nohighlight">\(u^\partial = u^i\)</span>. Moving along the characteristics <span class="math notranslate nohighlight">\(2\)</span> leaving the domain, it follows that <span class="math notranslate nohighlight">\(u^\partial = u^i\)</span> forces the condition <span class="math notranslate nohighlight">\(\tfrac{\rho^\partial}{\rho^i} = 1\)</span>.</p>
+<p class="sd-card-text"><strong>B. Prescribed pressure.</strong> If the pressure <span class="math notranslate nohighlight">\(p^\partial = a^2 \rho^\partial = p^{\rm ext}\)</span> is prescribed, then <span class="math notranslate nohighlight">\(\rho^{\partial} = \tfrac{p^{\rm ext}}{a^2}\)</span>. Moving along the characteristics <span class="math notranslate nohighlight">\(2\)</span> leaving the domain,</p>
+<div class="math notranslate nohighlight">
+\[u^{\partial} = u^i - a \ln\frac{p^{\rm ext}}{\rho^i a^2} \ .\]</div>
+<p class="sd-card-text"><strong>C. Prescribed total pressure.</strong> <span class="math notranslate nohighlight">\(\Pi^{\rm ext} = \rho^\partial \left( \frac{1}{2} \left( u^\partial \right)^2 + a^2\right)\)</span>. Moving along the characteristics <span class="math notranslate nohighlight">\(2\)</span> provides the second equation of a system of 2 equations and 2 unknowns <span class="math notranslate nohighlight">\(u^\partial - u_i = - a \ln \frac{\rho^\partial}{\rho^i}\)</span></p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 2. Ghost cell method<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">See comments in other boxes about ghost cell method.</p>
+</div>
+</details><p><strong>Supersonic outflow</strong> <span class="math notranslate nohighlight">\(u \gt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1} \gt 0\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 \gt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(u \gt a\)</span>. Two families of characteristics leaving the domain.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 1. State at boundary<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Two characteristics leaves the domain. The state at the boundary only contains information from the interior of the domain. If the system has no reaction term, then <span class="math notranslate nohighlight">\(\mathbf{u}^\partial = \mathbf{u}^i\)</span> (or <span class="math notranslate nohighlight">\(\simeq\)</span>?).</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 2. Ghost cell method<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Extrapolate the state of the ghost cell from the interior, <span class="math notranslate nohighlight">\(\mathbf{u}^{\rm g} = \mathbf{u}^i\)</span>, and then evaluate the numerical flux <span class="math notranslate nohighlight">\(\mathbf{F}^{\rm num}(\mathbf{u}^i, \mathbf{u}^{\rm g})\)</span>.</p>
 </div>
 </details></div>
 </div>
