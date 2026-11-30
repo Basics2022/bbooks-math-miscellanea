@@ -168,7 +168,7 @@ $$(\rho^\partial, m^\partial) = (\rho^\partial, 0)$$
 
 with
 
-$$\rho^\partial = \left\{ \begin{aligned} & \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 && , \ \text{S-S} \\ & \dots && , \ \text{E-E} \end{aligned}\right.$$
+$$\rho^\partial = \left\{ \begin{aligned} & \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 && , \ \text{S-S} \\ & \rho^i \exp\left( \frac{u^i}{a} \right) && , \ \text{E-E} \end{aligned}\right.$$
 
 ```{dropdown} Details S-S
 
