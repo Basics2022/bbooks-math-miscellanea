@@ -738,8 +738,8 @@ Method 1. State at boundary<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
 </summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">Let <span class="math notranslate nohighlight">\(\mathbf{u}^i\)</span> the state in the cell with a face on the boundary. Then the state at the boundary consistent with the characteristic structure of the problem is</p>
-<div class="math notranslate nohighlight">
-\[\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-hyperbolic-bc-p-sys-wall-exact">
+<span class="eqno">(54.1)<a class="headerlink" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact" title="Permalink to this equation">#</a></span>\[\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .\]</div>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 Details<div class="sd-summary-down docutils">
@@ -751,8 +751,8 @@ Details<div class="sd-summary-down docutils">
 <div class="math notranslate nohighlight">
 \[\rho^\partial = \rho^i \exp\left( - \frac{u^\partial - u^i}{a} \right) \ .\]</div>
 <p class="sd-card-text">If on the boundary <span class="math notranslate nohighlight">\(m^\partial = 0\)</span>, then <span class="math notranslate nohighlight">\(u^\partial = 0\)</span> and thus</p>
-<div class="math notranslate nohighlight" id="equation-eq-hyperbolic-bc-p-sys-wall-exact">
-<span class="eqno">(54.1)<a class="headerlink" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact" title="Permalink to this equation">#</a></span>\[\rho^\partial = \rho^i \exp\left( \frac{u^i}{a} \right) \ .\]</div>
+<div class="math notranslate nohighlight">
+\[\rho^\partial = \rho^i \exp\left( \frac{u^i}{a} \right) \ .\]</div>
 <p class="sd-card-text">For small values of <span class="math notranslate nohighlight">\(u^i\)</span>, the exponent is approximately <span class="math notranslate nohighlight">\(\exp\left( \tfrac{u^i}{a} \right) \sim 1 + \tfrac{u^i}{a}\)</span>, so that <span class="math notranslate nohighlight">\(\rho^\partial \sim \rho^i \left( 1 + \tfrac{u^i}{a} \right)\)</span>. This approximation provides the same result <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-ie">(54.3)</a> of an (Euler) implicit integration of the discrete version of the ODEs along the characteristic line of family 2, as shown below. A <strong>discrete version</strong> of conservation of characteristic variables on the characteristic lines gives</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
@@ -838,6 +838,14 @@ Details E-E<div class="sd-summary-down docutils">
 <div class="sd-summary-up docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
 </summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The jump condition across the first wave reads</p>
+<div class="math notranslate nohighlight">
+\[u = a \ln \frac{\rho^\partial}{\rho} \ ,\]</div>
+<p class="sd-card-text">so that the solution for the density in the intermediate state of the Riemann solver (and thus, the boundary state) is</p>
+<div class="math notranslate nohighlight">
+\[\rho^\partial = \rho \exp\left( \frac{u}{a} \right) \ ,\]</div>
+<p class="sd-card-text">that is consistent with the <strong>exact solution</strong> <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact">(54.1)</a> of the prolem, using characteristics.</p>
+<p class="sd-card-text"><strong>Remark.</strong> The characteristic method provides the same exact solution as the Riemann problem when the solution is continuous (besides the initial state at most), with two rarefaction waves connecting three states, while it fails to exactly represent a solution where shocks occur: this is not surprising, since the characteristic method finds a solution of the differential equations, and so it needs the differential equations to hold. If a shock occurs, variables are not continuous and thus not differentiable across it, and thus differential equations fail. If shocks are <strong>weak</strong>, characteristic method can provide an approximate solution, as show in the box <strong>Details S-S</strong> with the polynomial expansion of the exact solution in terms of powers of <span class="math notranslate nohighlight">\(\tfrac{u}{a}\)</span>.</p>
 </div>
 </details></div>
 </details></div>

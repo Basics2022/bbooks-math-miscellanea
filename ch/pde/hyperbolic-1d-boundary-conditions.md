@@ -107,7 +107,7 @@ Boundary conditions are usually prescribed through the value of flux at boundari
 
 Let $\mathbf{u}^i$ the state in the cell with a face on the boundary. Then the state at the boundary consistent with the characteristic structure of the problem is
 
-$$\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .$$
+$$\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .$$ (eq:hyperbolic:bc:p-sys:wall:exact)
 
 ```{dropdown} Details
 
@@ -117,7 +117,7 @@ $$\rho^\partial = \rho^i \exp\left( - \frac{u^\partial - u^i}{a} \right) \ .$$
 
 If on the boundary $m^\partial = 0$, then $u^\partial = 0$ and thus 
 
-$$\rho^\partial = \rho^i \exp\left( \frac{u^i}{a} \right) \ .$$ (eq:hyperbolic:bc:p-sys:wall:exact)
+$$\rho^\partial = \rho^i \exp\left( \frac{u^i}{a} \right) \ .$$ 
 
 For small values of $u^i$, the exponent is approximately $\exp\left( \tfrac{u^i}{a} \right) \sim 1 + \tfrac{u^i}{a}$, so that $\rho^\partial \sim \rho^i \left( 1 + \tfrac{u^i}{a} \right)$. This approximation provides the same result {eq}`eq:hyperbolic:bc:p-sys:wall:ie` of an (Euler) implicit integration of the discrete version of the ODEs along the characteristic line of family 2, as shown below. A **discrete version** of conservation of characteristic variables on the characteristic lines gives
 
@@ -198,6 +198,19 @@ and thus is consistent with the boundary state evaluated with a first-order imli
 
 ```{dropdown} Details E-E
 :open:
+
+The jump condition across the first wave reads 
+
+$$u = a \ln \frac{\rho^\partial}{\rho} \ ,$$
+
+so that the solution for the density in the intermediate state of the Riemann solver (and thus, the boundary state) is
+
+$$\rho^\partial = \rho \exp\left( \frac{u}{a} \right) \ ,$$
+
+that is consistent with the **exact solution** {eq}`eq:hyperbolic:bc:p-sys:wall:exact` of the prolem, using characteristics.
+
+**Remark.** The characteristic method provides the same exact solution as the Riemann problem when the solution is continuous (besides the initial state at most), with two rarefaction waves connecting three states, while it fails to exactly represent a solution where shocks occur: this is not surprising, since the characteristic method finds a solution of the differential equations, and so it needs the differential equations to hold. If a shock occurs, variables are not continuous and thus not differentiable across it, and thus differential equations fail. If shocks are **weak**, characteristic method can provide an approximate solution, as show in the box **Details S-S** with the polynomial expansion of the exact solution in terms of powers of $\tfrac{u}{a}$.
+
 
 ```
 
