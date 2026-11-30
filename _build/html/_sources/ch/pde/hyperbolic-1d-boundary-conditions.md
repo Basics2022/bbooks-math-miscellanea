@@ -87,7 +87,7 @@ being $( \cdot )_{0}$ a reference state on a characteristic line.
 
 Boundary conditions are usually prescribed through the value of flux at boundaries of the domain. (At least) two methods can be used to prescribe boundary conditions:
 
-1. **State at boundary**: evaluate boundary state $\mathbf{u}^{\partial}$, exploiting the characteristic structure of the problem, and then use the boundary state to compute flux at boundary $\mathbf{F}(\mathbf{u}^\partial)$
+1. **State at boundary**: evaluate boundary state $\mathbf{u}^{\partial}$, exploiting the characteristic structure of the problem, and then use the boundary state to compute flux at boundary $\mathbf{F}(\mathbf{u}^\partial)$.
 
 2. **Ghost cell**: an extra cell is defined outside the domain and a Riemann problem at the boundary is solved. The state of the ghost cell is evaluated, consistently with the characteristic structure of the problem, in order to match the flux prescribed by the desired boundary condition. **Pros.** This method usually exploits the same numerical flux as the one used for inner cells in finite volume solvers. 
 
@@ -107,7 +107,7 @@ Boundary conditions are usually prescribed through the value of flux at boundari
 
 Let $\mathbf{u}^i$ the state in the cell with a face on the boundary. Then the state at the boundary consistent with the characteristic structure of the problem is
 
-$$\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .$$ (eq:hyperbolic:bc:p-sys:wall:exact)
+$$\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .$$ (eq:hyperbolic:bc:p-sys:wall:exact-characteristics)
 
 ```{dropdown} Details
 
@@ -153,7 +153,7 @@ Using:
 ```
 ````
 
-````{dropdown} Ghost cell method
+````{dropdown} Method 2. Ghost cell method
 :open:
 
 The state in the ghost cell is defined mirroring the normal component of the velocity, $(\mathbf{u}^{\rm g} - \mathbf{u}_{\rm wall}) \cdot \hat{\mathbf{n}} = - (\mathbf{u}^i - \mathbf{u}_{\rm wall}) \cdot \hat{\mathbf{n}}$, and copying all the other variables (tangential component in multi-dimensional domains, thermodynamic variables,...).
@@ -161,14 +161,14 @@ The velocity in the ghost cell thus reads
 
 $$\mathbf{u}^{\rm g} = \mathbf{u}^i - 2 ( \mathbf{u}^i - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} \, \hat{\mathbf{n}} \ .$$
 
-For a 1-dimensional problem, there's no tangential component of the velocity, and the velocity in the ghost cell is $u^{\rm g} = - u^i + 2 u_{\rm wall}$. For a solid wall at rest, $\left( \rho^{\rm g}, m^{\rm g} \right) = \left( \rho_i, -m_i \right)$.
+For a 1-dimensional problem, there's no tangential component of the velocity, and the velocity in the ghost cell is $u^{\rm g} = - u^i + 2 u_{\rm wall}$. For a solid wall at rest, $\left( \rho^{\rm g}, m^{\rm g} \right) = \left( \rho_i, -m_i \right)$; for a moving boundary, the boundary condition has the same expression using relative velocity w.r.t. the velocity of the boundary.
 The solution of the Riemann problem between these two states, see [Fluid Mechanics: Compressible Fluid Mechanics: Riemann problem: P-system](https://basics2022.github.io/bbooks-fluid-mechanics/ch/compressible/riemann-problem-psys.html#compressible-riemann-problem-psys) is either an **expansion-expansion** (if $u_i \lt 0$) or a **shock-shock** (if $u_i \gt 0$), producing the boundary state for $z = 0$, local coordinate of the interface, equal to the intermediate state, 
 
 $$(\rho^\partial, m^\partial) = (\rho^\partial, 0)$$
 
 with
 
-$$\rho^\partial = \left\{ \begin{aligned} & \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 && , \ \text{S-S} \\ & \rho^i \exp\left( \frac{u^i}{a} \right) && , \ \text{E-E} \end{aligned}\right.$$
+$$\rho^\partial = \left\{ \begin{aligned} & \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 && , \ \text{S-S} \\ & \rho^i \exp\left( \frac{u^i}{a} \right) && , \ \text{E-E} \end{aligned}\right.$$ (eq:hyperbolic:bc:p-sys:wall:exact-riemann)
 
 ```{dropdown} Details S-S
 
@@ -197,7 +197,6 @@ and thus is consistent with the boundary state evaluated with a first-order imli
 ```
 
 ```{dropdown} Details E-E
-:open:
 
 The jump condition across the first wave reads 
 
@@ -207,7 +206,7 @@ so that the solution for the density in the intermediate state of the Riemann so
 
 $$\rho^\partial = \rho \exp\left( \frac{u}{a} \right) \ ,$$
 
-that is consistent with the **exact solution** {eq}`eq:hyperbolic:bc:p-sys:wall:exact` of the prolem, using characteristics.
+that is consistent with the **exact solution** {eq}`eq:hyperbolic:bc:p-sys:wall:exact-characteristics` of the prolem, using characteristics.
 
 **Remark.** The characteristic method provides the same exact solution as the Riemann problem when the solution is continuous (besides the initial state at most), with two rarefaction waves connecting three states, while it fails to exactly represent a solution where shocks occur: this is not surprising, since the characteristic method finds a solution of the differential equations, and so it needs the differential equations to hold. If a shock occurs, variables are not continuous and thus not differentiable across it, and thus differential equations fail. If shocks are **weak**, characteristic method can provide an approximate solution, as show in the box **Details S-S** with the polynomial expansion of the exact solution in terms of powers of $\tfrac{u}{a}$.
 
@@ -222,14 +221,95 @@ Always talking about the right boundary of the domain. Generalization immediatel
 
 **Supersonic inflow** $u \lt 0$, with $\lambda_{1,2} \lt 0$, i.e. $u \lt -a$. Two families of characteristics entering the domain.
 
+```{dropdown} Method 1. State at boundary
+:open:
+
+Two characteristics enters the domain. The entire state at the boundary must be defined, $\mathbf{u}^{\partial} = \mathbf{u}^{\rm ext}$, and the flux at the boundary is evaluated as $\mathbf{F}(\mathbf{u}^\partial) = \mathbf{F}(\mathbf{u}^{\rm ext})$.
+
+
+```
+
+```{dropdown} Method 2. Ghost cell method
+:open:
+
+Set the entire state in the ghost cell, $\mathbf{u}^{\rm g} = \mathbf{u}^{\rm ext}$, and then evaluate the numerical flux $\mathbf{F}^{\rm num}(\mathbf{u}^i, \mathbf{u}^{\rm g})$. If both families of characteristics enter the domain, the state at the interface is the state in the external ghost cell, $\mathbf{u}^{\rm g}$. Thus the flux is (or should be?) equal to $\mathbf{F}(\mathbf{u}^{\rm g}) = \mathbf{F}(\mathbf{u}^{\rm ext})$.
+
+```
+
 **Subsonic inflow** $u \lt 0$, with $\lambda_{1} \lt 0$, $\lambda_2 \gt 0$, i.e. $0 \gt u \gt -a$. One family of characteristics entering and one leaving the domain.
+
+```{dropdown} Method 1. State at boundary
+:open:
+
+The characteristics with $\lambda_1 = u - a$ enters the domain, while the characteristics with $\lambda_2 = u + a$ leaves it. W/o any reaction term, the characteristic variable $v_2$ is conserved along the characteristics of family $2$, and thus
+
+$$\ln \frac{\rho^\partial}{\rho^i} = \frac{u^i - u^\partial}{a} \ .$$
+
+**If** the value of the **velocity is prescribed** $u^\partial = u^{\rm ext}$, then the density is $\rho^\partial = \rho^i \exp\left( \frac{u^i - u^{\rm ext}}{a} \right)$, so that the conservative variables at the boundary state are
+
+$$\mathbf{u}^{\partial} = \left( \rho^\partial, \rho^\partial u^\partial \right) = \rho^i \exp\left(\frac{u^i - u^{\rm ext}}{a} \right) \cdot \left( 1, u^{\rm ext}\right) \ .$$
+
+```
+
+```{dropdown} Method 2. Ghost cell method
+:open:
+
+Need to set the state of a ghost cell, so that a Riemann solver gets the desired interface state. E.g. using rarefaction-rarefaction solution, requiring $u^i \le u_1 \le u^{\rm g}$, and that the intermediate state $u_1$ is also the desired interface state (families of characteristics have velocity $\lambda_{1,2} = u_1 \mp a$, and thus $u_1$ needs to satisfy the condition $|u_1| < a$),
+
+$$\left\{ \begin{aligned}
+  u_1 - u^i & = - a \ln \frac{\rho_1}{\rho^i} \\
+  u^{\rm g} - u_1 & = a \ln \frac{\rho^{\rm g}}{\rho_1} \ .
+\end{aligned} \right.$$
+
+In order to have a vanishing wave connecting the intermediate state $\mathbf{u}_1$ and the right state $\mathbf{u}^{\rm g}$ in the Riemann problem between inner cell $i$ and ghost cell $g$, the states $\mathbf{u}_1$ and $\mathbf{u}^{\rm g}$ must coincide; if the velocity at the boundary is prescribed, and equal to $u^{ext}$, the density of the ghost cell is
+
+$$\rho^{\rm g} = \rho^i \exp\left( \frac{u^i - u^{\rm ext}}{a} \right) \ ,$$
+
+and the state in the ghost cell is
+
+$$\mathbf{u}^{\rm g} = \mathbf{u}_1 = \rho^i \exp\left( \frac{u^i - u^{\rm ext}}{a} \right) \cdot \left( 1, u^{\rm ext} \right) \ .$$
+
+
+```
 
 **Subsonic outflow** $u \gt 0$, with $\lambda_{1} \lt 0$, $\lambda_2 \gt 0$, i.e. $0 \lt u \lt a$. One family of characteristics entering and one leaving the domain.
 
+
+```{dropdown} Method 1. State at boundary
+:open:
+
+**A. Velocity from the inside.** If the state at boundary is required to inherit the velocity from the interior of the domain, then $u^\partial = u^i$. Moving along the characteristics $2$ leaving the domain, it follows that $u^\partial = u^i$ forces the condition $\tfrac{\rho^\partial}{\rho^i} = 1$.
+
+**B. Prescribed pressure.** If the pressure $p^\partial = a^2 \rho^\partial = p^{\rm ext}$ is prescribed, then $\rho^{\partial} = \tfrac{p^{\rm ext}}{a^2}$. Moving along the characteristics $2$ leaving the domain, 
+
+$$u^{\partial} = u^i - a \ln\frac{p^{\rm ext}}{\rho^i a^2} \ .$$
+
+**C. Prescribed total pressure.** $\Pi^{\rm ext} = \rho^\partial \left( \frac{1}{2} \left( u^\partial \right)^2 + a^2\right)$. Moving along the characteristics $2$ provides the second equation of a system of 2 equations and 2 unknowns $u^\partial - u_i = - a \ln \frac{\rho^\partial}{\rho^i}$
+
+```
+
+```{dropdown} Method 2. Ghost cell method
+:open:
+
+See comments in other boxes about ghost cell method.
+
+```
+
+
 **Supersonic outflow** $u \gt 0$, with $\lambda_{1} \gt 0$, $\lambda_2 \gt 0$, i.e. $u \gt a$. Two families of characteristics leaving the domain.
 
-```{dropdown} Implementation using ghost cell in FVM
+```{dropdown} Method 1. State at boundary
 :open:
+
+Two characteristics leaves the domain. The state at the boundary only contains information from the interior of the domain. If the system has no reaction term, then $\mathbf{u}^\partial = \mathbf{u}^i$ (or $\simeq$?).
+
+
+```
+
+```{dropdown} Method 2. Ghost cell method
+:open:
+
+Extrapolate the state of the ghost cell from the interior, $\mathbf{u}^{\rm g} = \mathbf{u}^i$, and then evaluate the numerical flux $\mathbf{F}^{\rm num}(\mathbf{u}^i, \mathbf{u}^{\rm g})$.
 
 
 ```
