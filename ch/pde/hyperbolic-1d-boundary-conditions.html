@@ -626,8 +626,9 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-equation">54.7.2.1. Non-linear equation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-system">54.7.2.2. Non-linear system</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-p-sys">54.7.2.2.1. Example: P-sys</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#wall-boundary-condition">54.7.2.2.1.1. Wall boundary condition</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">54.7.2.2.1.2. Inflow/outflow</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#general-boundary-conditions">54.7.2.2.1.1. General boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#wall-boundary-condition">54.7.2.2.1.2. Wall boundary condition</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">54.7.2.2.1.3. Inflow/outflow</a></li>
 </ul>
 </li>
 </ul>
@@ -648,22 +649,28 @@ document.write(`
   <div class="tex2jax_ignore mathjax_ignore section" id="boundary-conditions">
 <span id="pde-hyperbolic-boundary-conditions"></span><h1><span class="section-number">54.7. </span>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Permalink to this heading">#</a></h1>
 <p>Boundary conditions in hyperbolic problems must take into account the direction of propagation of the information along characteristic, determined by the eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> of the advection matrix, and the charactersitic variables <span class="math notranslate nohighlight">\(\mathbf{v}_i\)</span> whose evolution along the corresponding family of characteristic lines is governed by an ODE.</p>
+<p><strong>Useful topics and links.</strong></p>
+<ul class="simple">
+<li><p>Characteristics in hyperbolic systems</p></li>
+<li><p>Riemann problem, Riemann solvers, and approximate Riemann solvers (Roe linearization)</p></li>
+<li><p>…</p></li>
+</ul>
 <div class="section" id="linear-problems">
-<h2><span class="section-number">54.7.1. </span>Linear problems<a class="headerlink" href="#linear-problems" title="Permalink to this heading">#</a></h2>
+<span id="pde-hyperbolic-boundary-conditions-linear"></span><h2><span class="section-number">54.7.1. </span>Linear problems<a class="headerlink" href="#linear-problems" title="Permalink to this heading">#</a></h2>
 <div class="section" id="linear-equation">
-<h3><span class="section-number">54.7.1.1. </span>Linear equation<a class="headerlink" href="#linear-equation" title="Permalink to this heading">#</a></h3>
+<span id="pde-hyperbolic-boundary-conditions-linear-equation"></span><h3><span class="section-number">54.7.1.1. </span>Linear equation<a class="headerlink" href="#linear-equation" title="Permalink to this heading">#</a></h3>
 </div>
 <div class="section" id="linear-system">
-<h3><span class="section-number">54.7.1.2. </span>Linear system<a class="headerlink" href="#linear-system" title="Permalink to this heading">#</a></h3>
+<span id="pde-hyperbolic-boundary-conditions-linear-system"></span><h3><span class="section-number">54.7.1.2. </span>Linear system<a class="headerlink" href="#linear-system" title="Permalink to this heading">#</a></h3>
 </div>
 </div>
 <div class="section" id="non-linear-problems">
-<h2><span class="section-number">54.7.2. </span>Non-linear problems<a class="headerlink" href="#non-linear-problems" title="Permalink to this heading">#</a></h2>
+<span id="pde-hyperbolic-boundary-conditions-nonlinear"></span><h2><span class="section-number">54.7.2. </span>Non-linear problems<a class="headerlink" href="#non-linear-problems" title="Permalink to this heading">#</a></h2>
 <div class="section" id="non-linear-equation">
-<h3><span class="section-number">54.7.2.1. </span>Non-linear equation<a class="headerlink" href="#non-linear-equation" title="Permalink to this heading">#</a></h3>
+<span id="pde-hyperbolic-boundary-conditions-nonlinear-equation"></span><h3><span class="section-number">54.7.2.1. </span>Non-linear equation<a class="headerlink" href="#non-linear-equation" title="Permalink to this heading">#</a></h3>
 </div>
 <div class="section" id="non-linear-system">
-<h3><span class="section-number">54.7.2.2. </span>Non-linear system<a class="headerlink" href="#non-linear-system" title="Permalink to this heading">#</a></h3>
+<span id="pde-hyperbolic-boundary-conditions-nonlinear-system"></span><h3><span class="section-number">54.7.2.2. </span>Non-linear system<a class="headerlink" href="#non-linear-system" title="Permalink to this heading">#</a></h3>
 <p>Hyperbolic system with reaction</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
@@ -707,22 +714,54 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\ln\tfrac{R}{R_0} = \pm \tfrac{U-U_0}{a} \ ,\]</div>
 <p>being <span class="math notranslate nohighlight">\(( \cdot )_{0}\)</span> a reference state on a characteristic line.</p>
+<div class="section" id="general-boundary-conditions">
+<h5><span class="section-number">54.7.2.2.1.1. </span>General boundary conditions<a class="headerlink" href="#general-boundary-conditions" title="Permalink to this heading">#</a></h5>
+<p>Boundary conditions are usually prescribed through the value of flux at boundaries of the domain. (At least) two methods can be used to prescribe boundary conditions:</p>
+<ol class="arabic simple">
+<li><p><strong>State at boundary</strong>: evaluate boundary state <span class="math notranslate nohighlight">\(\mathbf{u}^{\partial}\)</span>, exploiting the characteristic structure of the problem, and then use the boundary state to compute flux at boundary <span class="math notranslate nohighlight">\(\mathbf{F}(\mathbf{u}^\partial)\)</span></p></li>
+<li><p><strong>Ghost cell</strong>: an extra cell is defined outside the domain and a Riemann problem at the boundary is solved. The state of the ghost cell is evaluated, consistently with the characteristic structure of the problem, in order to match the flux prescribed by the desired boundary condition. <strong>Pros.</strong> This method usually exploits the same numerical flux as the one used for inner cells in finite volume solvers.</p></li>
+</ol>
+</div>
 <div class="section" id="wall-boundary-condition">
-<h5><span class="section-number">54.7.2.2.1.1. </span>Wall boundary condition<a class="headerlink" href="#wall-boundary-condition" title="Permalink to this heading">#</a></h5>
-<p>No mass flux across a wall at rest, <span class="math notranslate nohighlight">\(m = 0\)</span>. If <span class="math notranslate nohighlight">\(m = 0\)</span> (and the solution is smooth), then one family of characteristic is entering the domain and one is leaving. Conservation of characteristic variable on the characteristic line of the second family with <span class="math notranslate nohighlight">\(\lambda_2 = a \gt 0\)</span> gives</p>
+<h5><span class="section-number">54.7.2.2.1.2. </span>Wall boundary condition<a class="headerlink" href="#wall-boundary-condition" title="Permalink to this heading">#</a></h5>
+<p><strong>Moving wall.</strong> <span class="math notranslate nohighlight">\(( \mathbf{u}^\partial - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} = 0\)</span>. In terms of momentum, <span class="math notranslate nohighlight">\(m_n^\partial = \rho u_{n, \rm wall}\)</span>.</p>
+<ul class="simple">
+<li><p><strong>todo</strong> Add some details</p></li>
+<li><p><strong>Link</strong> ALE in FVM. <a class="reference internal" href="ale.html#pde-ale-description"><span class="std std-ref">Arbitrary Lagrangian-Eulerian description</span></a>, <a class="reference internal" href="euler-1d-ale-piston.html#pde-fvm-hyperbolic-examples-euler-1d-ale-piston"><span class="std std-ref">1-dimensional Euler equations for PIG on a moving mesh</span></a></p></li>
+</ul>
+<p><strong>Wall at rest.</strong> No mass flux across a wall at rest, <span class="math notranslate nohighlight">\(m_n^\partial = 0\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Method 1. State at boundary<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Let <span class="math notranslate nohighlight">\(\mathbf{u}^i\)</span> the state in the cell with a face on the boundary. Then the state at the boundary consistent with the characteristic structure of the problem is</p>
+<div class="math notranslate nohighlight">
+\[\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .\]</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+Details<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">If <span class="math notranslate nohighlight">\(m = 0\)</span> (and the solution is smooth), then one family of characteristic is entering the domain and one is leaving. Conservation of characteristic variable on the characteristic line of the second family with <span class="math notranslate nohighlight">\(\lambda_2 = a \gt 0\)</span> gives</p>
 <div class="math notranslate nohighlight">
 \[\rho^\partial = \rho^i \exp\left( - \frac{u^\partial - u^i}{a} \right) \ .\]</div>
-<p>If on the boundary <span class="math notranslate nohighlight">\(m^\partial = 0\)</span>, then <span class="math notranslate nohighlight">\(u^\partial = 0\)</span> and thus</p>
+<p class="sd-card-text">If on the boundary <span class="math notranslate nohighlight">\(m^\partial = 0\)</span>, then <span class="math notranslate nohighlight">\(u^\partial = 0\)</span> and thus</p>
 <div class="math notranslate nohighlight" id="equation-eq-hyperbolic-bc-p-sys-wall-exact">
 <span class="eqno">(54.1)<a class="headerlink" href="#equation-eq-hyperbolic-bc-p-sys-wall-exact" title="Permalink to this equation">#</a></span>\[\rho^\partial = \rho^i \exp\left( \frac{u^i}{a} \right) \ .\]</div>
-<p>For small values of <span class="math notranslate nohighlight">\(u^i\)</span>, the exponent is approximately <span class="math notranslate nohighlight">\(\exp\left( \tfrac{u^i}{a} \right) \sim 1 + \tfrac{u^i}{a}\)</span>, so that <span class="math notranslate nohighlight">\(\rho^\partial \sim \rho^i \left( 1 + \tfrac{u^i}{a} \right)\)</span>. This approximation provides the same result <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-ie">(54.3)</a> of an (Euler) implicit integration of the discrete version of the ODEs along the characteristic line of family 2, as shown below. A <strong>discrete version</strong> of conservation of characteristic variables on the characteristic lines gives</p>
+<p class="sd-card-text">For small values of <span class="math notranslate nohighlight">\(u^i\)</span>, the exponent is approximately <span class="math notranslate nohighlight">\(\exp\left( \tfrac{u^i}{a} \right) \sim 1 + \tfrac{u^i}{a}\)</span>, so that <span class="math notranslate nohighlight">\(\rho^\partial \sim \rho^i \left( 1 + \tfrac{u^i}{a} \right)\)</span>. This approximation provides the same result <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-ie">(54.3)</a> of an (Euler) implicit integration of the discrete version of the ODEs along the characteristic line of family 2, as shown below. A <strong>discrete version</strong> of conservation of characteristic variables on the characteristic lines gives</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
   \text{fam. 1}: &amp; \quad 0 = ( u + a ) \Delta_1 \rho - \Delta_1 m \\
   \text{fam. 2}: &amp; \quad 0 = (-u + a ) \Delta_2 \rho + \Delta_2 m \ ,
 \end{aligned}\end{split}\]</div>
-<p>with <span class="math notranslate nohighlight">\(\Delta_1 f = f^\partial - f^{\rm ext}\)</span> and <span class="math notranslate nohighlight">\(\Delta_2 = f^\partial - f^{i}\)</span>.</p>
-<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<p class="sd-card-text">with <span class="math notranslate nohighlight">\(\Delta_1 f = f^\partial - f^{\rm ext}\)</span> and <span class="math notranslate nohighlight">\(\Delta_2 = f^\partial - f^{i}\)</span>.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 Examples of discretization<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
@@ -749,17 +788,61 @@ Examples of discretization<div class="sd-summary-down docutils">
 </li>
 </ul>
 </div>
+</details></div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
-Implementation in Finite Volume Method<div class="sd-summary-down docutils">
+Ghost cell method<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The state in the ghost cell is defined mirroring the normal component of the velocity, <span class="math notranslate nohighlight">\((\mathbf{u}^{\rm g} - \mathbf{u}_{\rm wall}) \cdot \hat{\mathbf{n}} = - (\mathbf{u}^i - \mathbf{u}_{\rm wall}) \cdot \hat{\mathbf{n}}\)</span>, and copying all the other variables (tangential component in multi-dimensional domains, thermodynamic variables,…).
+The velocity in the ghost cell thus reads</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{u}^{\rm g} = \mathbf{u}^i - 2 ( \mathbf{u}^i - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} \, \hat{\mathbf{n}} \ .\]</div>
+<p class="sd-card-text">For a 1-dimensional problem, there’s no tangential component of the velocity, and the velocity in the ghost cell is <span class="math notranslate nohighlight">\(u^{\rm g} = - u^i + 2 u_{\rm wall}\)</span>. For a solid wall at rest, <span class="math notranslate nohighlight">\(\left( \rho^{\rm g}, m^{\rm g} \right) = \left( \rho_i, -m_i \right)\)</span>.
+The solution of the Riemann problem between these two states, see <a class="reference external" href="https://basics2022.github.io/bbooks-fluid-mechanics/ch/compressible/riemann-problem-psys.html#compressible-riemann-problem-psys">Fluid Mechanics: Compressible Fluid Mechanics: Riemann problem: P-system</a> is either an <strong>expansion-expansion</strong> (if <span class="math notranslate nohighlight">\(u_i \lt 0\)</span>) or a <strong>shock-shock</strong> (if <span class="math notranslate nohighlight">\(u_i \gt 0\)</span>), producing the boundary state for <span class="math notranslate nohighlight">\(z = 0\)</span>, local coordinate of the interface, equal to the intermediate state,</p>
+<div class="math notranslate nohighlight">
+\[(\rho^\partial, m^\partial) = (\rho^\partial, 0)\]</div>
+<p class="sd-card-text">with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\rho^\partial = \left\{ \begin{aligned} &amp; \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 &amp;&amp; , \ \text{S-S} \\ &amp; \dots &amp;&amp; , \ \text{E-E} \end{aligned}\right.\end{split}\]</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+Details S-S<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The jump condition across the first wave, after defining non-dimensional variables <span class="math notranslate nohighlight">\(\frac{u^i}{a} \to u\)</span>, <span class="math notranslate nohighlight">\(\frac{\rho^\partial}{\rho^i} \to \rho^\delta\)</span>, reads</p>
+<div class="math notranslate nohighlight">
+\[u = \sqrt{\rho^\partial} - \frac{1}{\sqrt{\rho^\partial}} \ ,\]</div>
+<p class="sd-card-text">produces the second degree equation,</p>
+<div class="math notranslate nohighlight">
+\[\left( \sqrt{\rho^\partial} \right)^2 - u \sqrt{\rho^\partial} - 1 = 0 \ ,\]</div>
+<p class="sd-card-text">whose solution is</p>
+<div class="math notranslate nohighlight">
+\[\left(\sqrt{\rho^\partial}\right)_{1,2} = \frac{1}{2} \left( u \mp \sqrt{ u^2 + 4 } \right) \ . \]</div>
+<p class="sd-card-text">The non-negative solution is the only feasible solution, and the density at the boundary becomes</p>
+<div class="math notranslate nohighlight">
+\[\rho^\partial = \frac{2 u^2 + 4 + 2 u \sqrt{u^2 +4}}{4} \ ,\]</div>
+<p class="sd-card-text">and for small <span class="math notranslate nohighlight">\(u\)</span>, <span class="math notranslate nohighlight">\(\rho^\partial = 1 + u + o(u)\)</span>, since <span class="math notranslate nohighlight">\(\sqrt{4+u^2} = 2 + \left.\frac{2 u}{2 \sqrt{u^2+4}}\right|_{u=0} u + o(u)\)</span>. Thus the polynomial approximation of the density in the intermediate state reads</p>
+<div class="math notranslate nohighlight">
+\[\rho^\delta = \rho^i \left( 1 + \frac{u^i}{a} \right) \ ,\]</div>
+<p class="sd-card-text">and thus is consistent with the boundary state evaluated with a first-order imlicit integration along the characteristics, <a class="reference internal" href="#equation-eq-hyperbolic-bc-p-sys-wall-ie">(54.3)</a>.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Details E-E<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
 <div class="sd-summary-up docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
 </summary><div class="sd-summary-content sd-card-body docutils">
 </div>
 </details></div>
+</details></div>
 <div class="section" id="inflow-outflow">
-<h5><span class="section-number">54.7.2.2.1.2. </span>Inflow/outflow<a class="headerlink" href="#inflow-outflow" title="Permalink to this heading">#</a></h5>
+<h5><span class="section-number">54.7.2.2.1.3. </span>Inflow/outflow<a class="headerlink" href="#inflow-outflow" title="Permalink to this heading">#</a></h5>
 <p>Always talking about the right boundary of the domain. Generalization immediately follows using normal component of the velocity, positive if pointing outwards.</p>
 <p><strong>Supersonic inflow</strong> <span class="math notranslate nohighlight">\(u \lt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1,2} \lt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(u \lt -a\)</span>. Two families of characteristics entering the domain.</p>
 <p><strong>Subsonic inflow</strong> <span class="math notranslate nohighlight">\(u \lt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1} \lt 0\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 \gt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(0 \gt u \gt -a\)</span>. One family of characteristics entering and one leaving the domain.</p>
@@ -851,8 +934,9 @@ Implementation using ghost cell in FVM<div class="sd-summary-down docutils">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-equation">54.7.2.1. Non-linear equation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-system">54.7.2.2. Non-linear system</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-p-sys">54.7.2.2.1. Example: P-sys</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#wall-boundary-condition">54.7.2.2.1.1. Wall boundary condition</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">54.7.2.2.1.2. Inflow/outflow</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#general-boundary-conditions">54.7.2.2.1.1. General boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#wall-boundary-condition">54.7.2.2.1.2. Wall boundary condition</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">54.7.2.2.1.3. Inflow/outflow</a></li>
 </ul>
 </li>
 </ul>
