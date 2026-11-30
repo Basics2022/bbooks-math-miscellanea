@@ -3,16 +3,28 @@
 
 Boundary conditions in hyperbolic problems must take into account the direction of propagation of the information along characteristic, determined by the eigenvalues $\lambda_i$ of the advection matrix, and the charactersitic variables $\mathbf{v}_i$ whose evolution along the corresponding family of characteristic lines is governed by an ODE.
 
+**Useful topics and links.**
+
+* Characteristics in hyperbolic systems
+* Riemann problem, Riemann solvers, and approximate Riemann solvers (Roe linearization)
+* ...
+
+(pde:hyperbolic:boundary-conditions:linear)=
 ## Linear problems
 
+(pde:hyperbolic:boundary-conditions:linear:equation)=
 ### Linear equation
 
+(pde:hyperbolic:boundary-conditions:linear:system)=
 ### Linear system
 
+(pde:hyperbolic:boundary-conditions:nonlinear)=
 ## Non-linear problems
 
+(pde:hyperbolic:boundary-conditions:nonlinear:equation)=
 ### Non-linear equation
 
+(pde:hyperbolic:boundary-conditions:nonlinear:system)=
 ### Non-linear system
 
 Hyperbolic system with reaction
@@ -71,11 +83,35 @@ $$\ln\tfrac{R}{R_0} = \pm \tfrac{U-U_0}{a} \ ,$$
 
 being $( \cdot )_{0}$ a reference state on a characteristic line.
 
+##### General boundary conditions
 
+Boundary conditions are usually prescribed through the value of flux at boundaries of the domain. (At least) two methods can be used to prescribe boundary conditions:
+
+1. **State at boundary**: evaluate boundary state $\mathbf{u}^{\partial}$, exploiting the characteristic structure of the problem, and then use the boundary state to compute flux at boundary $\mathbf{F}(\mathbf{u}^\partial)$
+
+2. **Ghost cell**: an extra cell is defined outside the domain and a Riemann problem at the boundary is solved. The state of the ghost cell is evaluated, consistently with the characteristic structure of the problem, in order to match the flux prescribed by the desired boundary condition. **Pros.** This method usually exploits the same numerical flux as the one used for inner cells in finite volume solvers. 
 
 ##### Wall boundary condition
 
-No mass flux across a wall at rest, $m = 0$. If $m = 0$ (and the solution is smooth), then one family of characteristic is entering the domain and one is leaving. Conservation of characteristic variable on the characteristic line of the second family with $\lambda_2 = a \gt 0$ gives
+**Moving wall.** $( \mathbf{u}^\partial - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} = 0$. In terms of momentum, $m_n^\partial = \rho u_{n, \rm wall}$.
+
+* **todo** Add some details
+* **Link** ALE in FVM. [Arbitrary Lagrangian-Eulerian description](pde:ale-description), [1-dimensional Euler equations for PIG on a moving mesh](pde:fvm:hyperbolic:examples:euler-1d-ale-piston)
+
+
+
+**Wall at rest.** No mass flux across a wall at rest, $m_n^\partial = 0$. 
+
+````{dropdown} Method 1. State at boundary
+:open:
+
+Let $\mathbf{u}^i$ the state in the cell with a face on the boundary. Then the state at the boundary consistent with the characteristic structure of the problem is
+
+$$\left( \rho^\partial, m^\partial \right) = \left( \rho^i \exp\left( \frac{u^i}{a} \right), 0 \right) \ .$$
+
+```{dropdown} Details
+
+If $m = 0$ (and the solution is smooth), then one family of characteristic is entering the domain and one is leaving. Conservation of characteristic variable on the characteristic line of the second family with $\lambda_2 = a \gt 0$ gives
 
 $$\rho^\partial = \rho^i \exp\left( - \frac{u^\partial - u^i}{a} \right) \ .$$
 
@@ -92,8 +128,9 @@ $$\begin{aligned}
 
 with $\Delta_1 f = f^\partial - f^{\rm ext}$ and $\Delta_2 = f^\partial - f^{i}$.
 
+```
+
 ```{dropdown} Examples of discretization
-:open:
 
 Using:
 
@@ -114,12 +151,57 @@ Using:
    $$ (eq:hyperbolic:bc:p-sys:wall:ie)
 
 ```
+````
 
-```{dropdown} Implementation in Finite Volume Method
+````{dropdown} Ghost cell method
 :open:
 
+The state in the ghost cell is defined mirroring the normal component of the velocity, $(\mathbf{u}^{\rm g} - \mathbf{u}_{\rm wall}) \cdot \hat{\mathbf{n}} = - (\mathbf{u}^i - \mathbf{u}_{\rm wall}) \cdot \hat{\mathbf{n}}$, and copying all the other variables (tangential component in multi-dimensional domains, thermodynamic variables,...).
+The velocity in the ghost cell thus reads
+
+$$\mathbf{u}^{\rm g} = \mathbf{u}^i - 2 ( \mathbf{u}^i - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} \, \hat{\mathbf{n}} \ .$$
+
+For a 1-dimensional problem, there's no tangential component of the velocity, and the velocity in the ghost cell is $u^{\rm g} = - u^i + 2 u_{\rm wall}$. For a solid wall at rest, $\left( \rho^{\rm g}, m^{\rm g} \right) = \left( \rho_i, -m_i \right)$.
+The solution of the Riemann problem between these two states, see [Fluid Mechanics: Compressible Fluid Mechanics: Riemann problem: P-system](https://basics2022.github.io/bbooks-fluid-mechanics/ch/compressible/riemann-problem-psys.html#compressible-riemann-problem-psys) is either an **expansion-expansion** (if $u_i \lt 0$) or a **shock-shock** (if $u_i \gt 0$), producing the boundary state for $z = 0$, local coordinate of the interface, equal to the intermediate state, 
+
+$$(\rho^\partial, m^\partial) = (\rho^\partial, 0)$$
+
+with
+
+$$\rho^\partial = \left\{ \begin{aligned} & \rho_i \left( \frac{u^i}{a} + \sqrt{ \left( \frac{u^i}{a} \right)^2 + 4} \right)^2 && , \ \text{S-S} \\ & \dots && , \ \text{E-E} \end{aligned}\right.$$
+
+```{dropdown} Details S-S
+
+The jump condition across the first wave, after defining non-dimensional variables $\frac{u^i}{a} \to u$, $\frac{\rho^\partial}{\rho^i} \to \rho^\delta$, reads
+
+$$u = \sqrt{\rho^\partial} - \frac{1}{\sqrt{\rho^\partial}} \ ,$$
+
+produces the second degree equation,
+
+$$\left( \sqrt{\rho^\partial} \right)^2 - u \sqrt{\rho^\partial} - 1 = 0 \ ,$$
+
+whose solution is
+
+$$\left(\sqrt{\rho^\partial}\right)_{1,2} = \frac{1}{2} \left( u \mp \sqrt{ u^2 + 4 } \right) \ . $$
+
+The non-negative solution is the only feasible solution, and the density at the boundary becomes
+
+$$\rho^\partial = \frac{2 u^2 + 4 + 2 u \sqrt{u^2 +4}}{4} \ ,$$
+
+and for small $u$, $\rho^\partial = 1 + u + o(u)$, since $\sqrt{4+u^2} = 2 + \left.\frac{2 u}{2 \sqrt{u^2+4}}\right|_{u=0} u + o(u)$. Thus the polynomial approximation of the density in the intermediate state reads
+
+$$\rho^\delta = \rho^i \left( 1 + \frac{u^i}{a} \right) \ ,$$
+
+and thus is consistent with the boundary state evaluated with a first-order imlicit integration along the characteristics, {eq}`eq:hyperbolic:bc:p-sys:wall:ie`.
 
 ```
+
+```{dropdown} Details E-E
+:open:
+
+```
+
+````
 
 ##### Inflow/outflow
 
