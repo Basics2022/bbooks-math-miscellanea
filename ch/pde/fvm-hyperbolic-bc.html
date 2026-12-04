@@ -37,6 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -57,6 +58,9 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js"></script>
     <script src="https://cdn.plot.ly/plotly-lates.min.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
@@ -373,6 +377,11 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="numerics.html">58. Introduction to numerical methods for PDEs</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="fem.html">59. Finite Element Method</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-18"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="fem-poisson-1d.html">59.1. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.2. Introduction to FEM in multi-dimensional domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.3. Poisson problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.4. Advection-diffusion-reaction problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.5. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.6. Navier-Stokes problem</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="fvm.html">60. Finite Volume Method</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
@@ -617,12 +626,9 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wall">60.3.1. Wall</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#domain-at-rest">60.3.1.1. Domain at rest</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-domain">60.3.1.2. Moving domain</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-based-boundary-conditions">60.3.2. Characteristic-based boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-based-boundary-conditions">60.3.1. Characteristic-based boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">60.3.2. Inflow/Outflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wall">60.3.3. Wall</a></li>
 </ul>
             </nav>
         </div>
@@ -636,36 +642,58 @@ document.write(`
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="boundary-conditions-in-hyperbolic-problems">
 <span id="pde-fvm-hyperbolic-bc"></span><h1><span class="section-number">60.3. </span>Boundary conditions in hyperbolic problems<a class="headerlink" href="#boundary-conditions-in-hyperbolic-problems" title="Permalink to this heading">#</a></h1>
+<p>This section deals with the numerical schemes and implementation of the <a class="reference internal" href="hyperbolic-1d-boundary-conditions.html#pde-hyperbolic-boundary-conditions"><span class="std std-ref">boundary conditions for hyperbolic problems</span></a>. A non-comprehensive list of types of boundary conditions may be found in the <a class="reference internal" href="hyperbolic-1d-boundary-conditions.html#pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-bcs"><span class="std std-ref">examples of boundary conditions for the P-system</span></a>: <strong>wall</strong>, <strong>inflow/outflow</strong>, <strong>zero-gradient</strong>, <em>periodic</em>, <em>symmetry</em>, <em>prescribe variables or flux</em>,…</p>
+<div class="section" id="characteristic-based-boundary-conditions">
+<span id="pde-fvm-hyperbolic-bc-characteristics"></span><h2><span class="section-number">60.3.1. </span>Characteristic-based boundary conditions<a class="headerlink" href="#characteristic-based-boundary-conditions" title="Permalink to this heading">#</a></h2>
+<p>…</p>
+</div>
+<div class="section" id="inflow-outflow">
+<span id="pde-fvm-hyperbolic-bc-inflow-outflow"></span><h2><span class="section-number">60.3.2. </span>Inflow/Outflow<a class="headerlink" href="#inflow-outflow" title="Permalink to this heading">#</a></h2>
+<p>…</p>
+</div>
 <div class="section" id="wall">
-<span id="pde-fvm-hyperbolic-bc-wall"></span><h2><span class="section-number">60.3.1. </span>Wall<a class="headerlink" href="#wall" title="Permalink to this heading">#</a></h2>
-<div class="section" id="domain-at-rest">
-<h3><span class="section-number">60.3.1.1. </span>Domain at rest<a class="headerlink" href="#domain-at-rest" title="Permalink to this heading">#</a></h3>
+<span id="pde-fvm-hyperbolic-bc-wall"></span><h2><span class="section-number">60.3.3. </span>Wall<a class="headerlink" href="#wall" title="Permalink to this heading">#</a></h2>
 <div class="proof example admonition" id="example-0">
 <p class="admonition-title"><span class="caption-number">Example 60.3 </span> (Wall for Roe flux in 1-dimensional P-sys)</p>
 <div class="example-content section" id="proof-content">
-<p><strong>Roe intermediate state for a P-sys</strong> is</p>
+<p>For a solid wall, the relative normal velocity is zero, <span class="math notranslate nohighlight">\(\left. u_{\rm rel, n} \right|_{\partial V} = 0\)</span>, so that there’s no mass flux across it. Using <em>ghost cell method</em> and the same flux of as the inner cells, then the state of the ghost cell is set: copying the thermodynamics and the tangential component of the velocity, and mirroring the normal component,</p>
+<div class="math notranslate nohighlight">
+\[( {\rm TD}^{\rm g}, \mathbf{u}^{\rm g} ) = \left( {\rm TD}^{\rm i}, \mathbf{u}^{i} - 2 \hat{\mathbf{n}} \, \hat{\mathbf{n}} \cdot \left( \mathbf{u}^i - \mathbf{u}^{\rm wall} \right) \right) \ .\]</div>
+<p>In a 1-dimensional domain, without any tangential component of the velocity, thus <span class="math notranslate nohighlight">\(u^{\rm g} = u^{i} - 2 (u^i - u^{\rm wall}) = - u^i + 2 u^{\rm wall}\)</span>, and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+  \mathbf{u}^{\rm g} &amp; = \left( \rho^i, - m^i + 2 \rho^i u^{\rm wall} \right) \ . \\
+\end{aligned}\end{split}\]</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+Details<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>Roe intermediate state for a P-sys</strong> is</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{bmatrix} \hat{\rho} \\ \hat{m} \end{bmatrix} = \begin{bmatrix} \hat{\rho} \\ \hat{\rho} \hat{u} \end{bmatrix} \ ,\end{split}\]</div>
-<p>with <span class="math notranslate nohighlight">\(\hat{\rho}\)</span> satisfying consistency (as an example <span class="math notranslate nohighlight">\(\hat{\rho} = \sqrt{\rho_L \rho_R}\)</span> or <span class="math notranslate nohighlight">\(\hat{\rho} = \frac{1}{2} \left( \rho_L + \rho_R \right)\)</span>), and</p>
+<p class="sd-card-text">with <span class="math notranslate nohighlight">\(\hat{\rho}\)</span> satisfying consistency (as an example <span class="math notranslate nohighlight">\(\hat{\rho} = \sqrt{\rho_L \rho_R}\)</span> or <span class="math notranslate nohighlight">\(\hat{\rho} = \frac{1}{2} \left( \rho_L + \rho_R \right)\)</span>), and</p>
 <div class="math notranslate nohighlight">
 \[\hat{u} = \frac{\sqrt{\rho_L} u_L + \sqrt{\rho_R} u_R}{\sqrt{\rho_L}+\sqrt{\rho_R}} \ .\]</div>
-<p>Wall boundary conditions for a P-sys implies no mass flux through the wall. The state of the ghost cell outside the domain is prescribed as</p>
+<p class="sd-card-text">Wall boundary conditions for a P-sys implies no mass flux through the wall. The state of the ghost cell outside the domain is prescribed as</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\mathbf{u}_{g} = \begin{bmatrix} \rho_{g} \\ \rho_{g} u_{g} \end{bmatrix} \ ,\end{split}\]</div>
-<p>with <span class="math notranslate nohighlight">\(\rho_{g} = \rho_{\partial}\)</span>, <span class="math notranslate nohighlight">\(u_{g} = - u_{\partial}\)</span>. Roe intermediate state across the wall boundary interface has velocity</p>
+<p class="sd-card-text">with <span class="math notranslate nohighlight">\(\rho_{g} = \rho_{\partial}\)</span>, <span class="math notranslate nohighlight">\(u_{g} = - u_{\partial}\)</span>. Roe intermediate state across the wall boundary interface has velocity</p>
 <div class="math notranslate nohighlight">
 \[\hat{u}_{\partial} = \frac{\sqrt{\rho_g} u_g + \sqrt{\rho_{\partial}} u_{\partial}}{\sqrt{\rho_g} + \sqrt{\rho_{\partial}}} = 0 \ .\]</div>
-<p><strong>Upwind matrix in Roe flux.</strong> Using the spectral decomposition of the matrix</p>
+<p class="sd-card-text"><strong>Upwind matrix in Roe flux.</strong> Using the spectral decomposition of the matrix</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\mathbf{A} = \begin{bmatrix} u &amp; \rho \\ \frac{a^2}{\rho} &amp; u  \end{bmatrix} \ ,\end{split}\]</div>
-<p>i.e.</p>
+<p class="sd-card-text">i.e.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \mathbf{R} = \begin{bmatrix} \rho &amp; \rho \\ a &amp; -a \end{bmatrix} \quad , \quad
 \boldsymbol\Lambda = \begin{bmatrix} u-a &amp; 0 \\ 0 &amp; u+a \end{bmatrix} \quad , \quad
 \mathbf{L} = \begin{bmatrix} \frac{1}{2\rho} &amp; \frac{1}{2a} \\ \frac{1}{2\rho} &amp; -\frac{1}{2a} \end{bmatrix}
 \end{split}\]</div>
-<p>the upwind matrix evaluated on the Roe intermediate state (no need for entropy fix; with entropy fix, the result doesn’t change anyway, as there’s no eigenvalue close to zero) reads</p>
+<p class="sd-card-text">the upwind matrix evaluated on the Roe intermediate state (no need for entropy fix; with entropy fix, the result doesn’t change anyway, as there’s no eigenvalue close to zero) reads</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
 |\hat{\mathbf{A}}|
@@ -674,7 +702,7 @@ document.write(`
 &amp; = \begin{bmatrix} \rho a &amp; \rho a \\ a^2 &amp; -a^2 \end{bmatrix} \begin{bmatrix} \frac{1}{2\rho} &amp; \frac{1}{2a} \\ \frac{1}{2\rho} &amp; -\frac{1}{2a} \end{bmatrix} = \\
 &amp; = \begin{bmatrix} a &amp; 0 \\ 0 &amp; a \end{bmatrix} \ . 
 \end{aligned}\end{split}\]</div>
-<p><strong>Roe flux.</strong> Putting everything together, Roe flux at wall reads</p>
+<p class="sd-card-text"><strong>Roe flux.</strong> Putting everything together, Roe flux at wall reads</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
   \mathbf{F}_{\partial} 
@@ -682,20 +710,24 @@ document.write(`
   &amp; = \frac{1}{2} \left[ \begin{bmatrix} -m_\partial \\ \rho_\partial \left( a^2 + u^2_\partial \right)  \end{bmatrix} + \begin{bmatrix} m_\partial \\ \rho_g \left( a^2 + u^2_\partial \right) \end{bmatrix} - \begin{bmatrix} a &amp; 0 \\ 0 &amp; a \end{bmatrix} \left( \begin{bmatrix} \rho_\partial \\ -m_\partial \end{bmatrix} - \begin{bmatrix} \rho_\partial \\ m_\partial \end{bmatrix} \right) \right] = \\
   &amp; = \begin{bmatrix} 0 \\ \rho_\partial ( a + u_\partial )^2 \end{bmatrix} \ ,
 \end{aligned}\end{split}\]</div>
-<p>i.e. there’s <strong>no mass flux</strong> across the wall, as the first component of the vector <span class="math notranslate nohighlight">\(\mathbf{F}_\partial\)</span> is zero.</p>
+<p class="sd-card-text">i.e. there’s <strong>no mass flux</strong> across the wall, as the first component of the vector <span class="math notranslate nohighlight">\(\mathbf{F}_\partial\)</span> is zero.</p>
 </div>
+</details></div>
 </div><div class="proof example admonition" id="example-1">
 <p class="admonition-title"><span class="caption-number">Example 60.4 </span> (Wall for Roe flux in 1-dimensional Euler equations)</p>
 <div class="example-content section" id="proof-content">
+<p>…</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Details<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">…</p>
 </div>
+</details></div>
 </div></div>
-<div class="section" id="moving-domain">
-<h3><span class="section-number">60.3.1.2. </span>Moving domain<a class="headerlink" href="#moving-domain" title="Permalink to this heading">#</a></h3>
-</div>
-</div>
-<div class="section" id="characteristic-based-boundary-conditions">
-<span id="pde-fvm-hyperbolic-bc-characteristics"></span><h2><span class="section-number">60.3.2. </span>Characteristic-based boundary conditions<a class="headerlink" href="#characteristic-based-boundary-conditions" title="Permalink to this heading">#</a></h2>
-</div>
 </div>
 
     <script type="text/x-thebe-config">
@@ -761,12 +793,9 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wall">60.3.1. Wall</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#domain-at-rest">60.3.1.1. Domain at rest</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-domain">60.3.1.2. Moving domain</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-based-boundary-conditions">60.3.2. Characteristic-based boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-based-boundary-conditions">60.3.1. Characteristic-based boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">60.3.2. Inflow/Outflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wall">60.3.3. Wall</a></li>
 </ul>
   </nav></div>
 
