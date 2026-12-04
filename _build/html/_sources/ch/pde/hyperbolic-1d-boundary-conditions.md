@@ -3,11 +3,22 @@
 
 Boundary conditions in hyperbolic problems must take into account the direction of propagation of the information along characteristic, determined by the eigenvalues $\lambda_i$ of the advection matrix, and the charactersitic variables $\mathbf{v}_i$ whose evolution along the corresponding family of characteristic lines is governed by an ODE.
 
-**Useful topics and links.**
+```{admonition} Organization of the contents of this section
+:class: warning
+
+Organization of the contents is driven by brevity, and maybe meant for someone who already has some knowledge about hyperbolic problems, and will to focus directly on the most difficult and general case, the [boundary conditions non-linear system](pde:hyperbolic:boundary-conditions:nonlinear:system), and then re-discover linear problems and non-linear equations as simpler special cases of that.
+
+```
+
+```{admonition} Useful topics and links.
+:class: tip
 
 * Characteristics in hyperbolic systems
 * Riemann problem, Riemann solvers, and approximate Riemann solvers (Roe linearization)
-* ...
+* [Numerical implementation of boundary conditions for hyperbolic equations]()
+* Examples: ...
+
+```
 
 (pde:hyperbolic:boundary-conditions:linear)=
 ## Linear problems
@@ -15,14 +26,20 @@ Boundary conditions in hyperbolic problems must take into account the direction 
 (pde:hyperbolic:boundary-conditions:linear:equation)=
 ### Linear equation
 
+...
+
 (pde:hyperbolic:boundary-conditions:linear:system)=
 ### Linear system
+
+If one understands [boundary conditions for non-linear systems](pde:hyperbolic:boundary-conditions:nonlinear:system), boundary conditions for linear systems readily follow: the convection matrix is independent from the solution, so that it may computed once for all. The relation $\mathbf{v} = \mathbf{L} \mathbf{u}$ holds for the characteristic variables, and not only the relation for the differentials $d \mathbf{v} = \mathbf{L} d \mathbf{u}$.
 
 (pde:hyperbolic:boundary-conditions:nonlinear)=
 ## Non-linear problems
 
 (pde:hyperbolic:boundary-conditions:nonlinear:equation)=
 ### Non-linear equation
+
+If one understands [boundary conditions for non-linear systems](pde:hyperbolic:boundary-conditions:nonlinear:system), boundary conditions for non-linear hyperbolic equations readily follow: there's only one characteristic line.
 
 (pde:hyperbolic:boundary-conditions:nonlinear:system)=
 ### Non-linear system
@@ -47,6 +64,7 @@ $$\frac{d V_i(t)}{dt} = \widetilde{a}_i(X_i(t),t) \ .$$
 **Right boundary.** On the right boundary of the domain, the characteristics with $\lambda_i(\mathbf{u}_r(t)) > 0$ are leaving the domain, while the characteristics with $\lambda_i(\mathbf{u}_r(t)) < 0$ are entering the domain, and thus transporting information into the domain.
 
 
+(pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys)=
 #### Example: P-sys
 
 Conservative and convective forms of the equations are
@@ -83,7 +101,20 @@ $$\ln\tfrac{R}{R_0} = \pm \tfrac{U-U_0}{a} \ ,$$
 
 being $( \cdot )_{0}$ a reference state on a characteristic line.
 
-##### General boundary conditions
+(pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:bcs)=
+##### Examples of boundary conditions
+
+Types of boundary conditions:
+
+* [**wall**](pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:wall), special case of prescribed mass flux, $0 = \left( \mathbf{u} - \mathbf{u}^{\rm wall} \right) \cdot \hat{\mathbf{n}}$,
+* [**inflow/outflow**](pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:inflow-outflow), both can be subsonic/supersonic
+* *periodic*
+* *symmetry* for domains with symmetries
+* [**zero-gradient**](pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:zero-gradient), or *Neumann-like*
+* in general, set of prescribed variables or set of perscribed components of the flux
+* ...
+
+In order to avoid undesired behavior, the **characteristic structure** of the problem must lead the prescription of boundary conditions: usually only a set of variables can be prescribed, while the remaining set is computed from the information in the domain reaching the boundary along characteristic lines.
 
 Boundary conditions are usually prescribed through the value of flux at boundaries of the domain. (At least) two methods can be used to prescribe boundary conditions:
 
@@ -91,6 +122,7 @@ Boundary conditions are usually prescribed through the value of flux at boundari
 
 2. **Ghost cell**: an extra cell is defined outside the domain and a Riemann problem at the boundary is solved. The state of the ghost cell is evaluated, consistently with the characteristic structure of the problem, in order to match the flux prescribed by the desired boundary condition. **Pros.** This method usually exploits the same numerical flux as the one used for inner cells in finite volume solvers. 
 
+(pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:wall)=
 ##### Wall boundary condition
 
 **Moving wall.** $( \mathbf{u}^\partial - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} = 0$. In terms of momentum, $m_n^\partial = \rho u_{n, \rm wall}$.
@@ -214,7 +246,7 @@ that is consistent with the **exact solution** {eq}`eq:hyperbolic:bc:p-sys:wall:
 ```
 
 ````
-
+(pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:inflow-outflow)=
 ##### Inflow/outflow
 
 Always talking about the right boundary of the domain. Generalization immediately follows using normal component of the velocity, positive if pointing outwards.
@@ -284,7 +316,7 @@ $$\mathbf{u}^{\rm g} = \mathbf{u}_1 = \rho^i \exp\left( \frac{u^i - u^{\rm ext}}
 
 $$u^{\partial} = u^i - a \ln\frac{p^{\rm ext}}{\rho^i a^2} \ .$$
 
-**C. Prescribed total pressure.** $\Pi^{\rm ext} = \rho^\partial \left( \frac{1}{2} \left( u^\partial \right)^2 + a^2\right)$. Moving along the characteristics $2$ provides the second equation of a system of 2 equations and 2 unknowns $u^\partial - u_i = - a \ln \frac{\rho^\partial}{\rho^i}$
+**C. Prescribed total pressure.** $\Pi^{\rm ext} = \rho^\partial \left( \frac{1}{2} \left( u^\partial \right)^2 + a^2\right)$. Moving along the characteristics $2$ provides the second equation of a system of 2 equations and 2 unknowns $u^\partial - u_i = - a \ln \frac{\rho^\partial}{\rho^i}$. This is a non-linear problem, whose solution $( \rho^\partial, u^\partial )$ can be computed with an iterative method.
 
 ```
 
@@ -313,5 +345,11 @@ Extrapolate the state of the ghost cell from the interior, $\mathbf{u}^{\rm g} =
 
 
 ```
+
+(pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:zero-gradient)=
+##### Zero-gradient
+
+The state on the boundary, or the state in the ghost cell is extrapolated from the state in the inner cell at the boundary. The flux is then computed either with the boundary state $\mathbf{u}^\partial = \mathbf{u}^i$, or - e.g. if using Riemann solvers - with the interface state $\mathbf{F}^{\rm int}(\mathbf{u}^i, \mathbf{u}^i)$.
+
 
 

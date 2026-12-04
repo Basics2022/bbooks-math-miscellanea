@@ -37,6 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -57,6 +58,9 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js"></script>
     <script src="https://cdn.plot.ly/plotly-lates.min.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
@@ -373,6 +377,11 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="numerics.html">58. Introduction to numerical methods for PDEs</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="fem.html">59. Finite Element Method</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-18"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="fem-poisson-1d.html">59.1. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.2. Introduction to FEM in multi-dimensional domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.3. Poisson problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.4. Advection-diffusion-reaction problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.5. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.6. Navier-Stokes problem</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -626,9 +635,10 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-equation">54.7.2.1. Non-linear equation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-system">54.7.2.2. Non-linear system</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-p-sys">54.7.2.2.1. Example: P-sys</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#general-boundary-conditions">54.7.2.2.1.1. General boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-of-boundary-conditions">54.7.2.2.1.1. Examples of boundary conditions</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#wall-boundary-condition">54.7.2.2.1.2. Wall boundary condition</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">54.7.2.2.1.3. Inflow/outflow</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-gradient">54.7.2.2.1.4. Zero-gradient</a></li>
 </ul>
 </li>
 </ul>
@@ -649,25 +659,35 @@ document.write(`
   <div class="tex2jax_ignore mathjax_ignore section" id="boundary-conditions">
 <span id="pde-hyperbolic-boundary-conditions"></span><h1><span class="section-number">54.7. </span>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Permalink to this heading">#</a></h1>
 <p>Boundary conditions in hyperbolic problems must take into account the direction of propagation of the information along characteristic, determined by the eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> of the advection matrix, and the charactersitic variables <span class="math notranslate nohighlight">\(\mathbf{v}_i\)</span> whose evolution along the corresponding family of characteristic lines is governed by an ODE.</p>
-<p><strong>Useful topics and links.</strong></p>
+<div class="warning admonition">
+<p class="admonition-title">Organization of the contents of this section</p>
+<p>Organization of the contents is driven by brevity, and maybe meant for someone who already has some knowledge about hyperbolic problems, and will to focus directly on the most difficult and general case, the <a class="reference internal" href="#pde-hyperbolic-boundary-conditions-nonlinear-system"><span class="std std-ref">boundary conditions non-linear system</span></a>, and then re-discover linear problems and non-linear equations as simpler special cases of that.</p>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Useful topics and links.</p>
 <ul class="simple">
 <li><p>Characteristics in hyperbolic systems</p></li>
 <li><p>Riemann problem, Riemann solvers, and approximate Riemann solvers (Roe linearization)</p></li>
-<li><p>…</p></li>
+<li><p><span class="xref myst">Numerical implementation of boundary conditions for hyperbolic equations</span></p></li>
+<li><p>Examples: …</p></li>
 </ul>
+</div>
 <div class="section" id="linear-problems">
 <span id="pde-hyperbolic-boundary-conditions-linear"></span><h2><span class="section-number">54.7.1. </span>Linear problems<a class="headerlink" href="#linear-problems" title="Permalink to this heading">#</a></h2>
 <div class="section" id="linear-equation">
 <span id="pde-hyperbolic-boundary-conditions-linear-equation"></span><h3><span class="section-number">54.7.1.1. </span>Linear equation<a class="headerlink" href="#linear-equation" title="Permalink to this heading">#</a></h3>
+<p>…</p>
 </div>
 <div class="section" id="linear-system">
 <span id="pde-hyperbolic-boundary-conditions-linear-system"></span><h3><span class="section-number">54.7.1.2. </span>Linear system<a class="headerlink" href="#linear-system" title="Permalink to this heading">#</a></h3>
+<p>If one understands <a class="reference internal" href="#pde-hyperbolic-boundary-conditions-nonlinear-system"><span class="std std-ref">boundary conditions for non-linear systems</span></a>, boundary conditions for linear systems readily follow: the convection matrix is independent from the solution, so that it may computed once for all. The relation <span class="math notranslate nohighlight">\(\mathbf{v} = \mathbf{L} \mathbf{u}\)</span> holds for the characteristic variables, and not only the relation for the differentials <span class="math notranslate nohighlight">\(d \mathbf{v} = \mathbf{L} d \mathbf{u}\)</span>.</p>
 </div>
 </div>
 <div class="section" id="non-linear-problems">
 <span id="pde-hyperbolic-boundary-conditions-nonlinear"></span><h2><span class="section-number">54.7.2. </span>Non-linear problems<a class="headerlink" href="#non-linear-problems" title="Permalink to this heading">#</a></h2>
 <div class="section" id="non-linear-equation">
 <span id="pde-hyperbolic-boundary-conditions-nonlinear-equation"></span><h3><span class="section-number">54.7.2.1. </span>Non-linear equation<a class="headerlink" href="#non-linear-equation" title="Permalink to this heading">#</a></h3>
+<p>If one understands <a class="reference internal" href="#pde-hyperbolic-boundary-conditions-nonlinear-system"><span class="std std-ref">boundary conditions for non-linear systems</span></a>, boundary conditions for non-linear hyperbolic equations readily follow: there’s only one characteristic line.</p>
 </div>
 <div class="section" id="non-linear-system">
 <span id="pde-hyperbolic-boundary-conditions-nonlinear-system"></span><h3><span class="section-number">54.7.2.2. </span>Non-linear system<a class="headerlink" href="#non-linear-system" title="Permalink to this heading">#</a></h3>
@@ -686,7 +706,7 @@ document.write(`
 <p><strong>Boundary conditions.</strong> Let <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\)</span> the unit normal vector at the boundary of the domain, pointing outwards. In a 1-dimensional domain, <span class="math notranslate nohighlight">\(\hat{\mathbf{n}} = -1 \, \hat{\mathbf{x}}\)</span> on the left boundary, <span class="math notranslate nohighlight">\(\hat{\mathbf{n}} = +1 \, \hat{\mathbf{x}}\)</span> on the right boundary. On a domain, the incoming characteristics transports information (the characteristic variables) into the domain.</p>
 <p><strong>Right boundary.</strong> On the right boundary of the domain, the characteristics with <span class="math notranslate nohighlight">\(\lambda_i(\mathbf{u}_r(t)) &gt; 0\)</span> are leaving the domain, while the characteristics with <span class="math notranslate nohighlight">\(\lambda_i(\mathbf{u}_r(t)) &lt; 0\)</span> are entering the domain, and thus transporting information into the domain.</p>
 <div class="section" id="example-p-sys">
-<h4><span class="section-number">54.7.2.2.1. </span>Example: P-sys<a class="headerlink" href="#example-p-sys" title="Permalink to this heading">#</a></h4>
+<span id="pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys"></span><h4><span class="section-number">54.7.2.2.1. </span>Example: P-sys<a class="headerlink" href="#example-p-sys" title="Permalink to this heading">#</a></h4>
 <p>Conservative and convective forms of the equations are</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -714,8 +734,19 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\ln\tfrac{R}{R_0} = \pm \tfrac{U-U_0}{a} \ ,\]</div>
 <p>being <span class="math notranslate nohighlight">\(( \cdot )_{0}\)</span> a reference state on a characteristic line.</p>
-<div class="section" id="general-boundary-conditions">
-<h5><span class="section-number">54.7.2.2.1.1. </span>General boundary conditions<a class="headerlink" href="#general-boundary-conditions" title="Permalink to this heading">#</a></h5>
+<div class="section" id="examples-of-boundary-conditions">
+<span id="pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-bcs"></span><h5><span class="section-number">54.7.2.2.1.1. </span>Examples of boundary conditions<a class="headerlink" href="#examples-of-boundary-conditions" title="Permalink to this heading">#</a></h5>
+<p>Types of boundary conditions:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-wall"><span class="std std-ref"><strong>wall</strong></span></a>, special case of prescribed mass flux, <span class="math notranslate nohighlight">\(0 = \left( \mathbf{u} - \mathbf{u}^{\rm wall} \right) \cdot \hat{\mathbf{n}}\)</span>,</p></li>
+<li><p><a class="reference internal" href="#pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-inflow-outflow"><span class="std std-ref"><strong>inflow/outflow</strong></span></a>, both can be subsonic/supersonic</p></li>
+<li><p><em>periodic</em></p></li>
+<li><p><em>symmetry</em> for domains with symmetries</p></li>
+<li><p><a class="reference internal" href="#pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-zero-gradient"><span class="std std-ref"><strong>zero-gradient</strong></span></a>, or <em>Neumann-like</em></p></li>
+<li><p>in general, set of prescribed variables or set of perscribed components of the flux</p></li>
+<li><p>…</p></li>
+</ul>
+<p>In order to avoid undesired behavior, the <strong>characteristic structure</strong> of the problem must lead the prescription of boundary conditions: usually only a set of variables can be prescribed, while the remaining set is computed from the information in the domain reaching the boundary along characteristic lines.</p>
 <p>Boundary conditions are usually prescribed through the value of flux at boundaries of the domain. (At least) two methods can be used to prescribe boundary conditions:</p>
 <ol class="arabic simple">
 <li><p><strong>State at boundary</strong>: evaluate boundary state <span class="math notranslate nohighlight">\(\mathbf{u}^{\partial}\)</span>, exploiting the characteristic structure of the problem, and then use the boundary state to compute flux at boundary <span class="math notranslate nohighlight">\(\mathbf{F}(\mathbf{u}^\partial)\)</span>.</p></li>
@@ -723,7 +754,7 @@ document.write(`
 </ol>
 </div>
 <div class="section" id="wall-boundary-condition">
-<h5><span class="section-number">54.7.2.2.1.2. </span>Wall boundary condition<a class="headerlink" href="#wall-boundary-condition" title="Permalink to this heading">#</a></h5>
+<span id="pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-wall"></span><h5><span class="section-number">54.7.2.2.1.2. </span>Wall boundary condition<a class="headerlink" href="#wall-boundary-condition" title="Permalink to this heading">#</a></h5>
 <p><strong>Moving wall.</strong> <span class="math notranslate nohighlight">\(( \mathbf{u}^\partial - \mathbf{u}_{\rm wall} ) \cdot \hat{\mathbf{n}} = 0\)</span>. In terms of momentum, <span class="math notranslate nohighlight">\(m_n^\partial = \rho u_{n, \rm wall}\)</span>.</p>
 <ul class="simple">
 <li><p><strong>todo</strong> Add some details</p></li>
@@ -850,7 +881,7 @@ Details E-E<div class="sd-summary-down docutils">
 </details></div>
 </details></div>
 <div class="section" id="inflow-outflow">
-<h5><span class="section-number">54.7.2.2.1.3. </span>Inflow/outflow<a class="headerlink" href="#inflow-outflow" title="Permalink to this heading">#</a></h5>
+<span id="pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-inflow-outflow"></span><h5><span class="section-number">54.7.2.2.1.3. </span>Inflow/outflow<a class="headerlink" href="#inflow-outflow" title="Permalink to this heading">#</a></h5>
 <p>Always talking about the right boundary of the domain. Generalization immediately follows using normal component of the velocity, positive if pointing outwards.</p>
 <p><strong>Supersonic inflow</strong> <span class="math notranslate nohighlight">\(u \lt 0\)</span>, with <span class="math notranslate nohighlight">\(\lambda_{1,2} \lt 0\)</span>, i.e. <span class="math notranslate nohighlight">\(u \lt -a\)</span>. Two families of characteristics entering the domain.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
@@ -918,7 +949,7 @@ Method 1. State at boundary<div class="sd-summary-down docutils">
 <p class="sd-card-text"><strong>B. Prescribed pressure.</strong> If the pressure <span class="math notranslate nohighlight">\(p^\partial = a^2 \rho^\partial = p^{\rm ext}\)</span> is prescribed, then <span class="math notranslate nohighlight">\(\rho^{\partial} = \tfrac{p^{\rm ext}}{a^2}\)</span>. Moving along the characteristics <span class="math notranslate nohighlight">\(2\)</span> leaving the domain,</p>
 <div class="math notranslate nohighlight">
 \[u^{\partial} = u^i - a \ln\frac{p^{\rm ext}}{\rho^i a^2} \ .\]</div>
-<p class="sd-card-text"><strong>C. Prescribed total pressure.</strong> <span class="math notranslate nohighlight">\(\Pi^{\rm ext} = \rho^\partial \left( \frac{1}{2} \left( u^\partial \right)^2 + a^2\right)\)</span>. Moving along the characteristics <span class="math notranslate nohighlight">\(2\)</span> provides the second equation of a system of 2 equations and 2 unknowns <span class="math notranslate nohighlight">\(u^\partial - u_i = - a \ln \frac{\rho^\partial}{\rho^i}\)</span></p>
+<p class="sd-card-text"><strong>C. Prescribed total pressure.</strong> <span class="math notranslate nohighlight">\(\Pi^{\rm ext} = \rho^\partial \left( \frac{1}{2} \left( u^\partial \right)^2 + a^2\right)\)</span>. Moving along the characteristics <span class="math notranslate nohighlight">\(2\)</span> provides the second equation of a system of 2 equations and 2 unknowns <span class="math notranslate nohighlight">\(u^\partial - u_i = - a \ln \frac{\rho^\partial}{\rho^i}\)</span>. This is a non-linear problem, whose solution <span class="math notranslate nohighlight">\(( \rho^\partial, u^\partial )\)</span> can be computed with an iterative method.</p>
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
@@ -949,6 +980,10 @@ Method 2. Ghost cell method<div class="sd-summary-down docutils">
 <p class="sd-card-text">Extrapolate the state of the ghost cell from the interior, <span class="math notranslate nohighlight">\(\mathbf{u}^{\rm g} = \mathbf{u}^i\)</span>, and then evaluate the numerical flux <span class="math notranslate nohighlight">\(\mathbf{F}^{\rm num}(\mathbf{u}^i, \mathbf{u}^{\rm g})\)</span>.</p>
 </div>
 </details></div>
+<div class="section" id="zero-gradient">
+<span id="pde-hyperbolic-boundary-conditions-nonlinear-system-example-psys-zero-gradient"></span><h5><span class="section-number">54.7.2.2.1.4. </span>Zero-gradient<a class="headerlink" href="#zero-gradient" title="Permalink to this heading">#</a></h5>
+<p>The state on the boundary, or the state in the ghost cell is extrapolated from the state in the inner cell at the boundary. The flux is then computed either with the boundary state <span class="math notranslate nohighlight">\(\mathbf{u}^\partial = \mathbf{u}^i\)</span>, or - e.g. if using Riemann solvers - with the interface state <span class="math notranslate nohighlight">\(\mathbf{F}^{\rm int}(\mathbf{u}^i, \mathbf{u}^i)\)</span>.</p>
+</div>
 </div>
 </div>
 </div>
@@ -1026,9 +1061,10 @@ Method 2. Ghost cell method<div class="sd-summary-down docutils">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-equation">54.7.2.1. Non-linear equation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-linear-system">54.7.2.2. Non-linear system</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-p-sys">54.7.2.2.1. Example: P-sys</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#general-boundary-conditions">54.7.2.2.1.1. General boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-of-boundary-conditions">54.7.2.2.1.1. Examples of boundary conditions</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#wall-boundary-condition">54.7.2.2.1.2. Wall boundary condition</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-outflow">54.7.2.2.1.3. Inflow/outflow</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-gradient">54.7.2.2.1.4. Zero-gradient</a></li>
 </ul>
 </li>
 </ul>

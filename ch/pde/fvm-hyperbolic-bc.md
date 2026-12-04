@@ -1,12 +1,34 @@
 (pde:fvm:hyperbolic:bc)=
 # Boundary conditions in hyperbolic problems
 
+This section deals with the numerical schemes and implementation of the [boundary conditions for hyperbolic problems](pde:hyperbolic:boundary-conditions). A non-comprehensive list of types of boundary conditions may be found in the [examples of boundary conditions for the P-system](pde:hyperbolic:boundary-conditions:nonlinear:system:example-psys:bcs): **wall**, **inflow/outflow**, **zero-gradient**, *periodic*, *symmetry*, *prescribe variables or flux*,...
+
+(pde:fvm:hyperbolic:bc:characteristics)=
+## Characteristic-based boundary conditions
+
+...
+
+(pde:fvm:hyperbolic:bc:inflow-outflow)=
+## Inflow/Outflow
+
+...
+
 (pde:fvm:hyperbolic:bc:wall)=
 ## Wall
 
-### Domain at rest
+````{prf:example} Wall for Roe flux in 1-dimensional P-sys
 
-```{prf:example} Wall for Roe flux in 1-dimensional P-sys
+For a solid wall, the relative normal velocity is zero, $\left. u_{\rm rel, n} \right|_{\partial V} = 0$, so that there's no mass flux across it. Using *ghost cell method* and the same flux of as the inner cells, then the state of the ghost cell is set: copying the thermodynamics and the tangential component of the velocity, and mirroring the normal component,
+
+$$( {\rm TD}^{\rm g}, \mathbf{u}^{\rm g} ) = \left( {\rm TD}^{\rm i}, \mathbf{u}^{i} - 2 \hat{\mathbf{n}} \, \hat{\mathbf{n}} \cdot \left( \mathbf{u}^i - \mathbf{u}^{\rm wall} \right) \right) \ .$$
+
+In a 1-dimensional domain, without any tangential component of the velocity, thus $u^{\rm g} = u^{i} - 2 (u^i - u^{\rm wall}) = - u^i + 2 u^{\rm wall}$, and
+
+$$\begin{aligned}
+  \mathbf{u}^{\rm g} & = \left( \rho^i, - m^i + 2 \rho^i u^{\rm wall} \right) \ . \\
+\end{aligned}$$
+
+```{dropdown} Details
 
 **Roe intermediate state for a P-sys** is
 
@@ -57,20 +79,22 @@ $$\begin{aligned}
 
 i.e. there's **no mass flux** across the wall, as the first component of the vector $\mathbf{F}_\partial$ is zero.
 
+```
 
+````
+
+````{prf:example} Wall for Roe flux in 1-dimensional Euler equations
+
+...
+
+```{dropdown} Details
+:open:
+
+...
 
 ```
 
-```{prf:example} Wall for Roe flux in 1-dimensional Euler equations
+````
 
-
-```
-
-### Moving domain
-
-
-
-(pde:fvm:hyperbolic:bc:characteristics)=
-## Characteristic-based boundary conditions
 
 
