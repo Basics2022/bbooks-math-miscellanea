@@ -666,19 +666,22 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions-in-finite-element-methods">59.4.1.4. Boundary conditions in finite element methods</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.4.2. Import libraries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.4.3. Mesh</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.4.3.1. Mesh inspection</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.4.3.2. Data handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">59.4.2. Example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.4.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.4.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.4.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.4.2.2.2. Data handling</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem">59.4.4. Problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.4.4.1. Inputs: forcing and boundary conditions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.4.4.2. Finding indices and computing values of the boundary conditions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.4.4.3. FEM equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.4.2.3. Inputs: forcing and boundary conditions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.4.2.3.1. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.4.2.3.2. FEM equations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#partition-and-solve-the-system-of-equations">59.4.2.3.3. Partition and solve the system of equations</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.4.5. Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.4.2.4. Results</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -749,8 +752,12 @@ document.write(`
 <p>Results of functional analysis about the weak formulation of PDEs often require that the test function <span class="math notranslate nohighlight">\(v(\mathbf{r})\)</span> belongs to the same functional space as the unknown function <span class="math notranslate nohighlight">\(u(\mathbf{r})\)</span>.</p>
 </div>
 </div>
+<div class="section" id="example">
+<h2><span class="section-number">59.4.2. </span>Example<a class="headerlink" href="#example" title="Permalink to this heading">#</a></h2>
+<p><strong>todo</strong></p>
+<p>describe the example shown below</p>
 <div class="section" id="import-libraries">
-<h2><span class="section-number">59.4.2. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h2>
+<h3><span class="section-number">59.4.2.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
@@ -776,7 +783,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="mesh">
-<h2><span class="section-number">59.4.3. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h2>
+<h3><span class="section-number">59.4.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
@@ -809,7 +816,7 @@ Info    : 2464 nodes 4935 elements
 </div>
 </div>
 <div class="section" id="mesh-inspection">
-<h3><span class="section-number">59.4.3.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h3>
+<h4><span class="section-number">59.4.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
@@ -844,8 +851,8 @@ Info    : 2464 nodes 4935 elements
 </div>
 </div>
 <div class="section" id="data-handling">
-<h3><span class="section-number">59.4.3.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h3>
-<p>These operations should be moved into classes and routines…</p>
+<h4><span class="section-number">59.4.2.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h4>
+<p>Build a useful dict, to prescribe boundary conditions with <span class="math notranslate nohighlight">\(\mathbb{P}_2\)</span> elements. <strong>todo</strong> These operations should be moved into classes and routines…</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Dict associating labels with node ids. &quot;domain&quot; label is removed from this dict</span>
@@ -862,10 +869,8 @@ Info    : 2464 nodes 4935 elements
 </div>
 </div>
 </div>
-<div class="section" id="problem">
-<h2><span class="section-number">59.4.4. </span>Problem<a class="headerlink" href="#problem" title="Permalink to this heading">#</a></h2>
 <div class="section" id="inputs-forcing-and-boundary-conditions">
-<h3><span class="section-number">59.4.4.1. </span>Inputs: forcing and boundary conditions<a class="headerlink" href="#inputs-forcing-and-boundary-conditions" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">59.4.2.3. </span>Inputs: forcing and boundary conditions<a class="headerlink" href="#inputs-forcing-and-boundary-conditions" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Polynomial degree of the shape functions</span>
@@ -885,9 +890,8 @@ Info    : 2464 nodes 4935 elements
 </div>
 </div>
 </div>
-</div>
 <div class="section" id="finding-indices-and-computing-values-of-the-boundary-conditions">
-<h3><span class="section-number">59.4.4.2. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h3>
+<h4><span class="section-number">59.4.2.3.1. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h4>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bnd_coords</span> <span class="o">=</span> <span class="p">[]</span>
@@ -917,7 +921,7 @@ Info    : 2464 nodes 4935 elements
 </div>
 </div>
 <div class="section" id="fem-equations">
-<h3><span class="section-number">59.4.4.3. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h3>
+<h4><span class="section-number">59.4.2.3.2. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h4>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Assemble linear system, without boundary conditions</span>
@@ -928,6 +932,9 @@ Info    : 2464 nodes 4935 elements
 </div>
 </div>
 </div>
+</div>
+<div class="section" id="partition-and-solve-the-system-of-equations">
+<h4><span class="section-number">59.4.2.3.3. </span>Partition and solve the system of equations<a class="headerlink" href="#partition-and-solve-the-system-of-equations" title="Permalink to this heading">#</a></h4>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Solve the linear system</span>
@@ -953,7 +960,7 @@ d_dofs:
 </div>
 </div>
 <div class="section" id="results">
-<h2><span class="section-number">59.4.5. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h2>
+<h3><span class="section-number">59.4.2.4. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize P2 solution on the finest unstructured mesh</span>
@@ -981,6 +988,7 @@ d_dofs:
 </div>
 <div class="cell_output docutils container">
 <img alt="../../_images/c2d6c50aa2d4d819267197537c30b890725da45d6194dad7851bb9cfea113414.png" src="../../_images/c2d6c50aa2d4d819267197537c30b890725da45d6194dad7851bb9cfea113414.png" />
+</div>
 </div>
 </div>
 </div>
@@ -1056,19 +1064,22 @@ d_dofs:
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions-in-finite-element-methods">59.4.1.4. Boundary conditions in finite element methods</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.4.2. Import libraries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.4.3. Mesh</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.4.3.1. Mesh inspection</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.4.3.2. Data handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">59.4.2. Example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.4.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.4.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.4.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.4.2.2.2. Data handling</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem">59.4.4. Problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.4.4.1. Inputs: forcing and boundary conditions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.4.4.2. Finding indices and computing values of the boundary conditions</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.4.4.3. FEM equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.4.2.3. Inputs: forcing and boundary conditions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.4.2.3.1. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.4.2.3.2. FEM equations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#partition-and-solve-the-system-of-equations">59.4.2.3.3. Partition and solve the system of equations</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.4.5. Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.4.2.4. Results</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

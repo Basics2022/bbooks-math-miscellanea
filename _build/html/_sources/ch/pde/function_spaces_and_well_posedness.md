@@ -307,7 +307,6 @@ Using $\| v \|_{L^2} \le C_P \| \nabla v \|_{L^2}$, and $\| v \|^{2}_{H^1} \le \
 
    so that there's a positive coercivity constant $\alpha$ if $\min_{\mathbf{r} \in \Omega}\{ \nu \} \ge \mu_0 C_P^2$.
 
-3. ...
 
 ```
 

@@ -25,20 +25,23 @@ class GmshTri():
             return None, None, None
 
 
-def _build_rectangular_channel_mesh(**params):
+def _build_rectangular_mesh(**params):
     """  """
 
     gmsh.initialize()
     gmsh.model.add("rect_2d")
     
     # 1. Define vertices (x, y, z, target_mesh_size)
-    lc_fine = 0.08
+    L = params.get("L", 1.0)
+    H = params.get("H", 1.0)
+
+    lc_fine = params.get("lc", .05)
     
     #> Points
     p1 = gmsh.model.geo.addPoint(0.0, 0.0, 0.0, lc_fine)  # bottom-left
-    p2 = gmsh.model.geo.addPoint(2.0, 0.0, 0.0, lc_fine)  # bottom-right
-    p3 = gmsh.model.geo.addPoint(2.0, 1.0, 0.0, lc_fine)  # top-right
-    p4 = gmsh.model.geo.addPoint(0.0, 1.0, 0.0, lc_fine)  # top-left
+    p2 = gmsh.model.geo.addPoint(  L, 0.0, 0.0, lc_fine)  # bottom-right
+    p3 = gmsh.model.geo.addPoint(  L,   H, 0.0, lc_fine)  # top-right
+    p4 = gmsh.model.geo.addPoint(0.0,   H, 0.0, lc_fine)  # top-left
     
     # 2. Define boundary sides (lines) and close the 2D domain
     l1 = gmsh.model.geo.addLine(p1, p2)  # bottom wall
@@ -54,10 +57,10 @@ def _build_rectangular_channel_mesh(**params):
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
     
     # 3. Define Physical Labels
-    region_vars = [[surf], [l1], [l3], [l2], [l4]]
-    region_dims = [2, 1, 1, 1, 1, 1]
+    region_vars = [[surf], [l1], [l2], [l3], [l4]]
+    region_dims = [2, 1, 1, 1, 1]
     region_tags = [100, 10, 20, 30, 40]
-    region_labels = ["domain", "left", "bottom", "right", "top"]
+    region_labels = ["domain", "bottom", "right", "top", "left"]
     
     for region_var, region_dim, region_tag, region_label in zip(
         region_vars, region_dims, region_tags, region_labels
