@@ -1,0 +1,1174 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>59.1. Function Spaces and Well-Posedness &#8212; basics - math</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
+  <script src="../../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
+
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js"></script>
+    <script src="https://cdn.plot.ly/plotly-lates.min.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch/pde/function_spaces_and_well_posedness';</script>
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="59.2. 1-dimensional Poisson equation" href="fem-poisson-1d.html" />
+    <link rel="prev" title="59. Finite Element Method" href="fem.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JPXX63Z3XR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JPXX63Z3XR');
+</script>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="basics - math - Home"/>
+    <script>document.write(`<img src="../../_static/logo-dark.svg" class="logo__image only-dark" alt="basics - math - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Linear Algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/intro.html">1. Introduction to Linear Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/matrices.html">2. Matrices</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../linear-algebra/matrix-factorization.html">3. Matrix factorizations</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/schur.html">3.3. Schur decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/cholesky.html">3.4. Cholesky decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/jordan.html">3.5. Jordan normal form</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/svd.html">3.6. Singular Value Decomposition</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/linear-systems.html">4. Linear Systems</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../linear-algebra/spectral.html">5. Spectral decomposition</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/spectral-symmetric.html">5.1. Spectral decomposition of symmetric matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/spectral-sensitivity.html">5.2. Sensitivity of spectral decomposition</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/cayley-hamilton.html">6. Cayley-Hamilton theorem</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Multivariable Calculus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../multivariable/intro.html">7. Introduction to multi-variable calculus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multivariable/interchange-operators.html">8. Interchanging operators</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Differential Geometry</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../differential-geometry/intro.html">9. Introduction to Differential Geometry</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/curves.html">9.1. Curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/surfaces.html">9.2. Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/curvature.html">9.3. Curvature</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Vector and Tensor Algebra and Calculus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/algebra.html">10. Tensor Algebra</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean.html">11. Tensor Calculus in Euclidean Spaces</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean-cartesian.html">11.5. Tensor Calculus in Euclidean Spaces - Cartesian coordinates in <span class="math notranslate nohighlight">\(E^3\)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean-cylindrical.html">11.6. Tensor Calculus in Euclidean Spaces - cylindrical coordinates in <span class="math notranslate nohighlight">\(E^3\)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean-spherical.html">11.7. Tensor Calculus in Euclidean Spaces - Spehrical coordinates in <span class="math notranslate nohighlight">\(E^3\)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/tensor-invariants.html">12. Tensor Invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/algebra-rotation-tensors.html">13. Unitary and rotation tensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/algebra-isotropic-tensors.html">14. Isotropic Tensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/time-derivative-of-integrals.html">15. Time derivative of integrals over moving domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/calculus-identities.html">16. Calculus identities</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../functional-analysis/intro.html">17. Introduction to Functional Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../functional-analysis/dirac-delta.html">18. Dirac’s delta</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Complex Calculus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../complex/algebra.html">19. Complex Algebra</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../complex/analysis.html">20. Complex Analysis</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../complex/series.html">20.5. Sequences and Series in the Complex Field</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../complex/laplace.html">21. Laplace Transform</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../complex/laplace-def-thm.html">21.1. Definition and Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/laplace-applications.html">21.2. Applications of Laplace Transform</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../complex/fourier.html">22. Fourier Transforms</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-series.html">22.1. Fourier Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-transform.html">22.2. Fourier Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-transforms.html">22.3. Relations between Fourier transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-practice.html">22.4. Practice on Fourier analysis on finite-time discrete-time signal</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../complex/z-transform.html">23. Z-transform</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Approximation of Functions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../function-approx/intro.html">24. Introduction to function approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-approx/lagrange-interp.html">25. Lagrange interpolation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Calculus of Variations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../calculus-variations/intro.html">26. Introduction to Calculus of Variations</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../calculus-variations/basics.html">26.1. Basics of calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calculus-variations/examples.html">26.2. Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calculus-variations/extra.html">26.3. Extra</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Ordinary Differential Equations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ode/intro.html">27. Introduction to Ordinary Differential Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/linear-equations.html">28. Linear equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/ode-linear-systems.html">29. Linear systems</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ode/integration-schemes.html">30. Integration schemes for Cauchy problems</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-9"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-foundations.html">30.1. Foundations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-common.html">30.2. Families of integration methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-stability.html">30.3. Stability of integration schemes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-simplectic.html">30.4. Simplectic integrators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-energy-conservation.html">30.5. Energy conservation of integration schemes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/time-integration-mechanical-systems.html">30.6. Time-integration of a mechanical system</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">System Theory</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/intro.html">31. Introduction to System Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/lti.html">32. Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/coordinate-transformation.html">33. Coordinate transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/lti-response.html">34. LTI system response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/lti-stability-and-feedback.html">35. LTI: stability and feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/observability-detectability.html">36. Observability and Detectability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/controllability-reachability.html">37. Reachability and Controllability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/realizations.html">38. State-space realizations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/kalman-decomposition.html">39. Kalman decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/lyapunov-equation.html">40. Lyapunov equation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../system-theory/order-reduction.html">41. Order reduction of dynamical systems</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-10"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../system-theory/order-reduction-balanced-truncation.html">41.1. Balanced truncation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/shape-filter.html">42. Shape filter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/time-delay-pade.html">43. Padé approximation of time delay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system-theory/modal-nonmodal-stability.html">44. Modal and Non-modal Stability</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Control Theory</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../control/intro.html">45. Introduction to control methods</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../control/closed-loop-requirements-performance.html">46. Closed-loop control: requirements and performance</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../control/closed-loop-requirements-performance-siso-stability.html">46.1. Stability (SISO)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/closed-loop-requirements-performance-siso-ref-tracking.html">46.2. Reference tracking (SISO)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../control/frequency-domain.html">47. Frequency domain control</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../control/optimal-control.html">48. Optimal control</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-12"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../control/optimal-control-full-state.html">48.1. Full-state feedback</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-full-state-general-ode.html">48.1.1. Generic ODE without exogenous inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-full-state-linear.html">48.1.2. Linear system without exogenous inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-full-state-linear-infinite-time.html">48.1.3. Linear system without exogenous inputs - infinite time horizon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-full-state-old.html">48.2. Full-state feedback (OLD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-margins.html">48.3. Phase and gain margin of optimal control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-observer-stochastic.html">48.4. Optimal observer for stochastic disturbance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-observer-deterministic.html">48.5. Optimal observer for deterministic disturbances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-output.html">48.6. Sub-optimal control for output feedback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-regulator-observer.html">48.7. Combination of controller and observer</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../control/optimal-control-ref-tracking.html">48.8. Optimal control for reference tracking</a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-14"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-ref-tracking-example.html">48.8.3. Example of optimal control for tracking reference input</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../control/kalman.html">48.9. Kalman filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/hjb.html">48.10. Hamilton Bellman Jacobi equation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../control/pole-placement.html">49. Pole placement</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../control/examples.html">50. Examples</a><input class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-15"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-first-order-ref-tracking.html">50.1. First order system - Reference tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-first-order-with-time-delay-ref-tracking.html">50.2. First order system w/ time delay - Reference tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-inverted-pendulum.html">50.3. Inverted pendulum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-inverted-pendulum-cart.html">50.4. Inverted pendulum on a cart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-inverted-pendulum-cart-only-force.html">50.5. Inverted pendulum on a cart - only force actuation</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Partial Differential Equations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">51. Introduction to Partial Differential Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elliptic.html">52. Elliptic equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parabolic.html">53. Parabolic equations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="hyperbolic.html">54. Hyperbolic equations</a><input class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-16"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-intro.html">54.1. Hyperbolic problems and conservation laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-dimensions.html">54.2. Hyperbolic problems - dimensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-scalar-linear.html">54.3. Scalar linear equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-vector-linear.html">54.4. Linear vector equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-scalar-nonlinear.html">54.5. Scalar non-linear equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="characteristics.html">54.6. Method of characteristics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-1d-boundary-conditions.html">54.7. Boundary conditions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="hyperbolic-nd.html">54.8. Hyperbolic problems in multi-dimensional domains</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-draft.html">54.8.1. General hyperbolic problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-psys.html">54.8.2. P-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-euler.html">54.8.3. Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hyperbolic-nd-shallow-water.html">54.8.4. Shallow water</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-riemann-pb.html">54.9. Riemann problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-entropy.html">54.10. Physical solution in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-convexity.html">54.11. Convexity in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyperbolic-non-convex.html">54.12. Non-convex hyperbolic problems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nc.html">55. Navier-Cauchy equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ns.html">56. Navier-Stokes equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ale.html">57. Arbitrary Lagrangian-Eulerian description</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Numerical Methods for PDEs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="numerics.html">58. Introduction to numerical methods for PDEs</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="fem.html">59. Finite Element Method</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-18"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">59.1. Function Spaces and Well-Posedness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-poisson-1d.html">59.2. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.3. Introduction to FEM in multi-dimensional domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.4. Poisson problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.5. Advection-diffusion-reaction problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.6. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.7. Navier-Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.8. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="fvm-poisson-1d.html">60.1. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fvm-hyperbolic-pde.html">60.2. FVM for hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fvm-hyperbolic-bc.html">60.3. Boundary conditions in hyperbolic problems</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="fvm-hyperbolic-examples.html">60.4. Examples of FVM for hyperbolic problems</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-20"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="psys-1d.html">60.4.1. 1-dimensional P-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euler-1d.html">60.4.2. 1-dimensional Euler equations for Perfect Ideal Gas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euler-quasi-1d.html">60.4.3. Quasi 1-dimensional Euler equations for Perfect Ideal Gas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euler-1d-ale-piston.html">60.4.4. 1-dimensional Euler equations for Perfect Ideal Gas on moving mesh (ALE)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bem.html">61. Boundary Element Method</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Boundary Methods for PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bem-poisson-helmholtz-waves.html">62. Green’s function method</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Optimization</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../optimization/intro.html">63. Optimization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../rl/intro.html">64. Introduction to Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp.html">65. Markov Processes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp_sol_dp_lp.html">66. Methods of solution of MPD: DP and LP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp_sol_rl.html">67. Methods of solution of MPD: RL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp_large_continuous.html">68. Large or Continuous MDPs</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Basics2022/bbooks-math-miscellanea" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Basics2022/bbooks-math-miscellanea/edit/main/ch/pde/function_spaces_and_well_posedness.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Basics2022/bbooks-math-miscellanea/issues/new?title=Issue%20on%20page%20%2Fch/pde/function_spaces_and_well_posedness.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/ch/pde/function_spaces_and_well_posedness.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Function Spaces and Well-Posedness</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lebesgue-and-sobolev-spaces">59.1.1. Lebesgue and Sobolev Spaces</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-lebesgue-space-l-2-omega">59.1.1.1. The Lebesgue Space <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-derivatives">59.1.1.2. Weak Derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sobolev-space-h-1-omega-and-trace-spaces">59.1.1.3. The Sobolev Space <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span> and Trace Spaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-valued-and-mean-zero-spaces">59.1.1.4. Vector-Valued and Mean-Zero Spaces</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-inequalities">59.1.2. Key Inequalities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract-variational-formulation-laxmilgram-theorem">59.1.3. Abstract Variational Formulation &amp; Lax–Milgram Theorem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hypotheses-for-well-posedness-and-the-lax-milgram-theorem">59.1.3.1. Hypotheses for well-posedness and the Lax-Milgram theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">59.1.3.2. Examples</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saddle-point-problems-and-the-inf-sup-lbb-condition">59.1.4. Saddle-Point Problems and the Inf-Sup (LBB) Condition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-map-pdes-to-function-spaces">59.1.5. Summary Map: PDEs to Function Spaces</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <div class="tex2jax_ignore mathjax_ignore section" id="function-spaces-and-well-posedness">
+<span id="pde-function-spaces-and-well-posedness"></span><h1><span class="section-number">59.1. </span>Function Spaces and Well-Posedness<a class="headerlink" href="#function-spaces-and-well-posedness" title="Permalink to this heading">#</a></h1>
+<hr class="docutils" />
+<p><strong>todo</strong></p>
+<p>Everything here must be checked, cleaned and/or imporoved</p>
+<hr class="docutils" />
+<p>To transition from a classical Partial Differential Equation (PDE) to a finite element approximation, we must first relax the regularity requirements on the solution. Instead of requiring derivatives to exist pointwise everywhere, we seek solutions in spaces of functions whose derivatives are integrable in an averaged (weak) sense.</p>
+<p>This section introduces the Sobolev spaces needed for second-order elliptic and mixed PDEs, defines the abstract variational problem, and states the well-posedness theorems that guarantee existence, uniqueness, and stability of both continuous and discrete solutions.</p>
+<hr class="docutils" />
+<div class="section" id="lebesgue-and-sobolev-spaces">
+<span id="pde-function-spaces-and-well-posedness-l-h-spaces"></span><h2><span class="section-number">59.1.1. </span>Lebesgue and Sobolev Spaces<a class="headerlink" href="#lebesgue-and-sobolev-spaces" title="Permalink to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(\Omega \subset \mathbb{R}^d\)</span> (<span class="math notranslate nohighlight">\(d \in \{1, 2, 3\}\)</span>; in this chapter <span class="math notranslate nohighlight">\(d = 2\)</span>) be a bounded, open domain with a Lipschitz-continuous boundary <span class="math notranslate nohighlight">\(\partial \Omega\)</span>.</p>
+<div class="section" id="the-lebesgue-space-l-2-omega">
+<span id="pde-function-spaces-and-well-posedness-l-h-spaces-l2"></span><h3><span class="section-number">59.1.1.1. </span>The Lebesgue Space <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span><a class="headerlink" href="#the-lebesgue-space-l-2-omega" title="Permalink to this heading">#</a></h3>
+<p>The space of square-integrable functions on <span class="math notranslate nohighlight">\(\Omega\)</span> is defined as</p>
+<div class="math notranslate nohighlight">
+\[
+L^2(\Omega) := \left\{ v : \Omega \to \mathbb{R} \;\middle|\; \int_{\Omega} |v(\mathbf{x})|^2 \, \mathrm{d}\mathbf{x} &lt; \infty \right\}.
+\]</div>
+<p>Equipped with the inner product and induced norm</p>
+<div class="math notranslate nohighlight">
+\[
+(u, v)_{L^2(\Omega)} := \int_{\Omega} u(\mathbf{x}) v(\mathbf{x}) \, \mathrm{d}\mathbf{x}, \qquad \|v\|_{L^2(\Omega)} := \sqrt{(v, v)_{L^2(\Omega)}},
+\]</div>
+<p><span class="math notranslate nohighlight">\(L^2(\Omega)\)</span> is a Hilbert space. Two functions are identified as equal in <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span> if they differ only on a set of measure zero.</p>
+</div>
+<div class="section" id="weak-derivatives">
+<h3><span class="section-number">59.1.1.2. </span>Weak Derivatives<a class="headerlink" href="#weak-derivatives" title="Permalink to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(C_0^\infty(\Omega)\)</span> denote the space of infinitely differentiable functions with compact support inside <span class="math notranslate nohighlight">\(\Omega\)</span> (i.e., vanishing in a neighborhood of <span class="math notranslate nohighlight">\(\partial \Omega\)</span>). For a smooth function <span class="math notranslate nohighlight">\(u \in C^1(\Omega)\)</span> and any test function <span class="math notranslate nohighlight">\(\varphi \in C_0^\infty(\Omega)\)</span>, integration by parts yields</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega} \frac{\partial u}{\partial x_i} \varphi \, \mathrm{d}\mathbf{x} = -\int_{\Omega} u \frac{\partial \varphi}{\partial x_i} \, \mathrm{d}\mathbf{x}, \qquad i = 1, \dots, d,
+\]</div>
+<p>where the boundary term vanishes because <span class="math notranslate nohighlight">\(\varphi = 0\)</span> on <span class="math notranslate nohighlight">\(\partial \Omega\)</span>. This identity motivates a generalized notion of differentiation.</p>
+<div class="proof definition admonition" id="def-weak-derivative">
+<p class="admonition-title"><span class="caption-number">Definition 59.1 </span> (Weak Derivative)</p>
+<div class="definition-content section" id="proof-content">
+<p>A locally integrable function <span class="math notranslate nohighlight">\(u\)</span> possesses a <strong>weak partial derivative</strong> <span class="math notranslate nohighlight">\(w_i \in L^2(\Omega)\)</span> with respect to <span class="math notranslate nohighlight">\(x_i\)</span> if</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{\Omega} w_i \varphi \, \mathrm{d}\mathbf{x} = -\int_{\Omega} u \frac{\partial \varphi}{\partial x_i} \, \mathrm{d}\mathbf{x} \qquad \forall \varphi \in C_0^\infty(\Omega).
+\]</div>
+<p>When such a function <span class="math notranslate nohighlight">\(w_i\)</span> exists, it is unique (up to a set of measure zero), and we denote <span class="math notranslate nohighlight">\(\partial_{x_i} u := w_i\)</span> and <span class="math notranslate nohighlight">\(\nabla u := (\partial_{x_1} u, \dots, \partial_{x_d} u)^\top\)</span>.</p>
+</div>
+</div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Intuition for Finite Elements:</strong> A continuous, piecewise linear function (such as a hat function on a 2D triangulation) has kinks across element edges and is therefore not classically differentiable everywhere. However, its piecewise constant gradient satisfies the integration-by-parts identity across shared edges, so it belongs to <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span> and is a valid weak derivative.</p>
+</div>
+</div>
+<div class="section" id="the-sobolev-space-h-1-omega-and-trace-spaces">
+<span id="pde-function-spaces-and-well-posedness-l-h-spaces-h1"></span><h3><span class="section-number">59.1.1.3. </span>The Sobolev Space <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span> and Trace Spaces<a class="headerlink" href="#the-sobolev-space-h-1-omega-and-trace-spaces" title="Permalink to this heading">#</a></h3>
+<p>For second-order PDEs such as the Poisson, heat, or advection-diffusion equations, the weak formulation involves integrals of products of first-order derivatives. This requires both the function and its gradient to be square-integrable.</p>
+<div class="proof definition admonition" id="def-h1-space">
+<p class="admonition-title"><span class="caption-number">Definition 59.2 </span> (The Sobolev Space <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span>)</p>
+<div class="definition-content section" id="proof-content">
+<p>The Sobolev space <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span> is defined as</p>
+<div class="math notranslate nohighlight">
+\[
+H^1(\Omega) := \left\{ v \in L^2(\Omega) \;\middle|\; \nabla v \in [L^2(\Omega)]^d \right\},
+\]</div>
+<p>equipped with the inner product, norm, and seminorm</p>
+<div class="math notranslate nohighlight">
+\[
+(u, v)_{H^1(\Omega)} := \int_{\Omega} \left( u v + \nabla u \cdot \nabla v \right) \mathrm{d}\mathbf{x},
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\|v\|_{H^1(\Omega)} := \left( \|v\|_{L^2(\Omega)}^2 + \|\nabla v\|_{L^2(\Omega)}^2 \right)^{1/2}, \qquad |v|_{H^1(\Omega)} := \|\nabla v\|_{L^2(\Omega)}.
+\]</div>
+</div>
+</div><p>Because functions in <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span> are only defined up to sets of measure zero, restricting an arbitrary <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span> function to the <span class="math notranslate nohighlight">\((d-1)\)</span>-dimensional boundary <span class="math notranslate nohighlight">\(\partial \Omega\)</span> is ill-defined. For <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span>, however, boundary values remain meaningful via the <strong>trace operator</strong> <span class="math notranslate nohighlight">\(\gamma_0 : H^1(\Omega) \to L^2(\partial\Omega)\)</span>, which extends the classical boundary restriction <span class="math notranslate nohighlight">\(\gamma_0(v) = v|_{\partial \Omega}\)</span> for smooth functions.</p>
+<p>This allows us to incorporate homogeneous essential (Dirichlet) boundary conditions directly into the function space:</p>
+<div class="math notranslate nohighlight">
+\[
+H_0^1(\Omega) := \left\{ v \in H^1(\Omega) \;\middle|\; v = 0 \text{ on } \partial \Omega \right\},
+\]</div>
+<p>or, on a Dirichlet subset <span class="math notranslate nohighlight">\(\Gamma_D \subseteq \partial \Omega\)</span> with positive measure (<span class="math notranslate nohighlight">\(|\Gamma_D| &gt; 0\)</span>),</p>
+<div class="math notranslate nohighlight">
+\[
+H_{\Gamma_D}^1(\Omega) := \left\{ v \in H^1(\Omega) \;\middle|\; v = 0 \text{ on } \Gamma_D \right\}.
+\]</div>
+</div>
+<div class="section" id="vector-valued-and-mean-zero-spaces">
+<h3><span class="section-number">59.1.1.4. </span>Vector-Valued and Mean-Zero Spaces<a class="headerlink" href="#vector-valued-and-mean-zero-spaces" title="Permalink to this heading">#</a></h3>
+<p>For vector-valued problems (such as velocity in Stokes/Navier-Stokes or displacement in Navier-Cauchy elasticity), we use component-wise product spaces:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}^1(\Omega) := [H^1(\Omega)]^d, \qquad \mathbf{H}_0^1(\Omega) := [H_0^1(\Omega)]^d,
+\]</div>
+<p>with inner product <span class="math notranslate nohighlight">\((\mathbf{u}, \mathbf{v})_{\mathbf{H}^1(\Omega)} := \sum_{i=1}^d (u_i, v_i)_{H^1(\Omega)}\)</span>.</p>
+<p>For incompressible fluid problems with pure Dirichlet velocity boundary conditions, the pressure is determined only up to an additive constant. We fix this constant by restricting pressure to the zero-mean subspace:</p>
+<div class="math notranslate nohighlight">
+\[
+L_0^2(\Omega) := \left\{ q \in L^2(\Omega) \;\middle|\; \int_{\Omega} q \, \mathrm{d}\mathbf{x} = 0 \right\}.
+\]</div>
+</div>
+</div>
+<div class="section" id="key-inequalities">
+<span id="pde-function-spaces-and-well-posedness-inequalities"></span><h2><span class="section-number">59.1.2. </span>Key Inequalities<a class="headerlink" href="#key-inequalities" title="Permalink to this heading">#</a></h2>
+<p>Two foundational inequalities connect norms on <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span> and govern coercivity and error analysis.</p>
+<div class="proof theorem admonition" id="thm-cauchy-schwarz">
+<p class="admonition-title"><span class="caption-number">Theorem 59.1 </span> (Cauchy–Schwarz Inequality)</p>
+<div class="theorem-content section" id="proof-content">
+<p>For any <span class="math notranslate nohighlight">\(u, v \in L^2(\Omega)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\left| \int_{\Omega} u v \, \mathrm{d}\mathbf{x} \right| \le \|u\|_{L^2(\Omega)} \|v\|_{L^2(\Omega)}.
+\]</div>
+</div>
+</div><div class="proof theorem admonition" id="thm-poincare">
+<p class="admonition-title"><span class="caption-number">Theorem 59.2 </span> (Poincaré–Friedrichs Inequality)</p>
+<div class="theorem-content section" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\Omega \subset \mathbb{R}^d\)</span> be a bounded domain with Lipschitz boundary, and let <span class="math notranslate nohighlight">\(\Gamma_D \subseteq \partial \Omega\)</span> have positive surface measure (<span class="math notranslate nohighlight">\(|\Gamma_D| &gt; 0\)</span>). Then there exists a constant <span class="math notranslate nohighlight">\(C_P &gt; 0\)</span>, depending only on <span class="math notranslate nohighlight">\(\Omega\)</span> and <span class="math notranslate nohighlight">\(\Gamma_D\)</span>, such that</p>
+<div class="math notranslate nohighlight">
+\[
+\|v\|_{L^2(\Omega)} \le C_P \|\nabla v\|_{L^2(\Omega)} \qquad \forall v \in H_{\Gamma_D}^1(\Omega).
+\]</div>
+</div>
+</div><p><strong>Consequence:</strong> On <span class="math notranslate nohighlight">\(H_{\Gamma_D}^1(\Omega)\)</span>, the seminorm <span class="math notranslate nohighlight">\(|v|_{H^1(\Omega)} = \|\nabla v\|_{L^2(\Omega)}\)</span> is equivalent to the full <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span> norm:</p>
+<div class="math notranslate nohighlight">
+\[
+\|\nabla v\|_{L^2(\Omega)} \le \|v\|_{H^1(\Omega)} \le \sqrt{1 + C_P^2} \, \|\nabla v\|_{L^2(\Omega)}.
+\]</div>
+<p>This equivalence is the primary mechanism that makes pure diffusion operators coercive once Dirichlet conditions are imposed on <span class="math notranslate nohighlight">\(\Gamma_D\)</span>.</p>
+</div>
+<div class="section" id="abstract-variational-formulation-laxmilgram-theorem">
+<span id="pde-function-spaces-and-well-posedness-variational-form"></span><h2><span class="section-number">59.1.3. </span>Abstract Variational Formulation &amp; Lax–Milgram Theorem<a class="headerlink" href="#abstract-variational-formulation-laxmilgram-theorem" title="Permalink to this heading">#</a></h2>
+<p>Many scalar and vector elliptic problems (Poisson, implicit time-stepped heat, diffusion-advection-reaction, linear elasticity) can be written in the canonical variational form:</p>
+<div class="math notranslate nohighlight">
+\[
+ \text{Find $u \in V$ s.t. } a(u, v) = \ell(v) \qquad \forall v \in V,
+ \]</div>
+<p>where <span class="math notranslate nohighlight">\(V\)</span> is a real Hilbert space equipped with norm <span class="math notranslate nohighlight">\(\|\cdot\|_V\)</span>, <span class="math notranslate nohighlight">\(a : V \times V \to \mathbb{R}\)</span> is a bilinear form, and <span class="math notranslate nohighlight">\(\ell : V \to \mathbb{R}\)</span> is a linear functional.</p>
+<div class="section" id="hypotheses-for-well-posedness-and-the-lax-milgram-theorem">
+<span id="pde-function-spaces-and-well-posedness-variational-form-lax-milgram"></span><h3><span class="section-number">59.1.3.1. </span>Hypotheses for well-posedness and the Lax-Milgram theorem<a class="headerlink" href="#hypotheses-for-well-posedness-and-the-lax-milgram-theorem" title="Permalink to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Continuity (Boundedness) of <span class="math notranslate nohighlight">\(a\)</span>:</strong> There exists <span class="math notranslate nohighlight">\(M &gt; 0\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+   |a(u, v)| \le M \|u\|_V \|v\|_V \qquad \forall u, v \in V.
+   \]</div>
+</li>
+<li><p><strong>Coercivity (Ellipticity) of <span class="math notranslate nohighlight">\(a\)</span>:</strong> There exists <span class="math notranslate nohighlight">\(\alpha &gt; 0\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+   a(v, v) \ge \alpha \|v\|_V^2 \qquad \forall v \in V.
+   \]</div>
+</li>
+<li><p><strong>Continuity of <span class="math notranslate nohighlight">\(\ell\)</span>:</strong> There exists <span class="math notranslate nohighlight">\(C_\ell &gt; 0\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+   |\ell(v)| \le C_\ell \|v\|_V \qquad \forall v \in V.
+   \]</div>
+</li>
+</ol>
+<div class="proof theorem admonition" id="thm-lax-milgram">
+<p class="admonition-title"><span class="caption-number">Theorem 59.3 </span> (Lax–Milgram Lemma)</p>
+<div class="theorem-content section" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(V\)</span> be a Hilbert space, let <span class="math notranslate nohighlight">\(a : V \times V \to \mathbb{R}\)</span> be a continuous, coercive bilinear form with constants <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(\alpha\)</span>, and let <span class="math notranslate nohighlight">\(\ell : V \to \mathbb{R}\)</span> be a continuous linear functional. Then the variational problem</p>
+<div class="math notranslate nohighlight">
+\[
+a(u, v) = \ell(v) \qquad \forall v \in V
+\]</div>
+<p>admits a <strong>unique</strong> solution <span class="math notranslate nohighlight">\(u \in V\)</span>. Moreover, the solution depends continuously on the data (a priori stability bound):</p>
+<div class="math notranslate nohighlight">
+\[
+\|u\|_V \le \frac{1}{\alpha} \|\ell\|_{V'}, \qquad \text{where } \|\ell\|_{V'} := \sup_{0 \neq v \in V} \frac{|\ell(v)|}{\|v\|_V}.
+\]</div>
+</div>
+</div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Symmetry is not required:</strong> Notice that Lax–Milgram does <strong>not</strong> require <span class="math notranslate nohighlight">\(a(u, v) = a(v, u)\)</span>. This makes it directly applicable to non-symmetric problems such as the Diffusion–Advection–Reaction equation, provided the convective term does not destroy coercivity (or is properly stabilized).</p>
+</div>
+</div>
+<div class="section" id="examples">
+<span id="pde-function-spaces-and-well-posedness-variational-form-lax-milgram-examples"></span><h3><span class="section-number">59.1.3.2. </span>Examples<a class="headerlink" href="#examples" title="Permalink to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Poisson equation<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Consider</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  &amp; -\Delta u = f &amp;&amp; \mathbf{r} \in \Omega \\
+  &amp; u = 0         &amp;&amp; \mathbf{r} \in \partial \Omega\\
+\end{aligned} \right.\end{split}\]</div>
+<p class="sd-card-text">and <span class="math notranslate nohighlight">\(f \in L^2(\Omega)\)</span>. Here <span class="math notranslate nohighlight">\(V = H_0^1(\Omega)\)</span>, <span class="math notranslate nohighlight">\(a(u, v) = \int_\Omega \nabla u \cdot \nabla v\)</span>, and <span class="math notranslate nohighlight">\(\ell(v) = \int_\Omega f v\)</span>:</p>
+<ul>
+<li><p class="sd-card-text"><strong>Continuity of <span class="math notranslate nohighlight">\(a\)</span>:</strong></p>
+<div class="math notranslate nohighlight">
+\[|a(u,v)| \le \|\nabla u\|_{L^2} \|\nabla v\|_{L^2} \le \|u\|_{H^1} \|v\|_{H^1} \quad , \quad M = 1 \]</div>
+</li>
+<li><p class="sd-card-text"><strong>Coercivity of <span class="math notranslate nohighlight">\(a\)</span>:</strong> Using Poincaré–Friedrichs (<a class="reference internal" href="#thm-poincare">Theorem 59.2</a>),</p>
+<div class="math notranslate nohighlight">
+\[
+  a(v, v) = \|\nabla v\|_{L^2(\Omega)}^2 \ge \frac{1}{1 + C_P^2} \|v\|_{H^1(\Omega)}^2 \implies \alpha = \frac{1}{1 + C_P^2} &gt; 0.
+  \]</div>
+</li>
+<li><p class="sd-card-text"><strong>Continuity of <span class="math notranslate nohighlight">\(\ell\)</span>:</strong></p>
+<div class="math notranslate nohighlight">
+\[|\ell(v)| \le \|f\|_{L^2(\Omega)} \|v\|_{L^2(\Omega)} \le \|f\|_{L^2(\Omega)} \|v\|_{H^1(\Omega)} \ .\]</div>
+</li>
+</ul>
+<p class="sd-card-text">By <a class="reference internal" href="#thm-lax-milgram">Theorem 59.3</a>, a unique weak solution <span class="math notranslate nohighlight">\(u \in H_0^1(\Omega)\)</span> exists.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Steady diffusion-advection-reaction equation<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Consider</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  &amp; - \nabla \cdot \left( \nu \nabla u \right) + \mathbf{a} \cdot \nabla u + r u = f &amp;&amp; \mathbf{r} \in \Omega \\
+  &amp; u = 0         &amp;&amp; \mathbf{r} \in \partial \Omega\\
+\end{aligned} \right.\end{split}\]</div>
+<p class="sd-card-text">and <span class="math notranslate nohighlight">\(f \in L^2(\Omega)\)</span>,… The weak formulation of the problem reads</p>
+<div class="math notranslate nohighlight">
+\[\int_{\Omega} \nu \nabla v \cdot \nabla u + \int_{\Omega} v \mathbf{a} \cdot \nabla u + \int_{\Omega} r v u = \int_{\Omega} f v\]</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Continuity of <span class="math notranslate nohighlight">\(\ a(v,u)\)</span><div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+  |a(u,v)|
+  &amp; = \left| \int_{\Omega} \left\{ \nu \nabla v \cdot \nabla u + v \mathbf{a} \cdot \nabla u + r v u \right\} \right| = \\
+  &amp; \le \text{max}_{\mathbf{r}\in\Omega}\{ | \nu | \} \| \nabla v \|_{L^2(\Omega)} \| \nabla u \|_{L^2(\Omega)} + \| v \|_{L^2(\Omega)} \| \mathbf{a} \|_{L^2(\Omega)} \| \nabla u \|_{L^2(\Omega)} + \text{max}_{\mathbf{r}\in\Omega}\{ | r | \} \| v \|_{L^2(\Omega)} \| u \|_{L^2(\Omega)} = \\
+  &amp; \le \left( \| \nu \|_{L^\infty(\Omega)} + \| \mathbf{a} \|_{L^2(\Omega)} + \| r \|_{L^\infty(\Omega)} \right) \| v \|_{H^1(\Omega)} \| u \|_{H^1(\Omega)} = \\
+  &amp; \le M  v \|_{H^1(\Omega)} \| u \|_{H^1(\Omega)} \ , 
+\end{aligned}\end{split}\]</div>
+<p class="sd-card-text">with <span class="math notranslate nohighlight">\(M \ge \| \nu \|_{L^\infty(\Omega)} + \| \mathbf{a} \|_{L^2(\Omega)} + \| r \|_{L^\infty(\Omega)}\)</span>.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Coercivity of <span class="math notranslate nohighlight">\(\ a(u,v)\)</span><div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+a(v,v)
+&amp; = \int_{\Omega} \nu \nabla v \cdot \nabla v + \int_{\Omega} v \mathbf{a} \cdot \nabla v + \int_{\Omega} r v^2 = \\
+&amp; = \int_{\Omega} \nu \nabla v \cdot \nabla v + \int_{\Omega} \mathbf{a} \cdot \nabla \frac{v^2}{2} + \int_{\Omega} r v^2 = \\
+&amp; = \int_{\Omega} \nu \nabla v \cdot \nabla v - \int_{\Omega} ( \nabla \cdot \mathbf{a} ) \frac{v^2}{2} + \int_{\Omega} r v^2 + \oint_{\partial \Omega} \hat{\mathbf{n}} \cdot \mathbf{a} \frac{v^2}{2} = \\
+&amp; \ge \min_{\mathbf{r} \in \Omega}\{ \nu \} \| \nabla v \|_{L^2(\Omega)}^2 + \max_{\mathbf{r} \in \Omega} \left( r - \frac{1}{2} \nabla \cdot \mathbf{a} \right) \| v \|_{L^2(\Omega)}^2
+\end{aligned}\end{split}\]</div>
+<p class="sd-card-text">if <span class="math notranslate nohighlight">\(\left. v \right|_{\partial \Omega} = 0\)</span>. Using Poincaré–Friedrichs (<a class="reference internal" href="#thm-poincare">Theorem 59.2</a>),</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+ a(v,v)
+ &amp; \ge \min_{\mathbf{r} \in \Omega} \{ \nu \} \| \nabla v \|_{L^2(\Omega)}^2 + \min_{\mathbf{r} \in \Omega} \left( r - \frac{1}{2} \nabla \cdot \mathbf{a} \right) \| v \|_{L^2(\Omega)}^2 = \\
+\end{aligned}\end{split}\]</div>
+<p class="sd-card-text">Using <span class="math notranslate nohighlight">\(\| v \|_{L^2} \le C_P \| \nabla v \|_{L^2}\)</span>, and <span class="math notranslate nohighlight">\(\| v \|^{2}_{H^1} \le \| v \|^2_{L^2} + \| \nabla v \|^2_{L^2} \le \left( C_P^2 + 1 \right) \| \nabla v \|^2_{L^2}\)</span>, let’s distinguish different cases:</p>
+<ol class="arabic">
+<li><p class="sd-card-text">Non-negative diffusion coefficient <span class="math notranslate nohighlight">\(\nu\)</span>, and non-negative effective reaction coefficient <span class="math notranslate nohighlight">\(r-\frac{1}{2}\nabla \cdot \mathbf{a}\)</span>, then both terms of the RHS of the inequality are positive, so not smaller than one of them. Taking the first one, and using Poicaré-Firedrichs lemma,</p>
+<div class="math notranslate nohighlight">
+\[a(v,v) \ge \min_{\mathbf{r} \in \Omega} \{ \nu \} \| \nabla u \|^2_{L^2(\Omega)} \ge \frac{\min\{ \nu \}}{1 + C_P^2} \| v \|^2_{H^1(\Omega)} \ ,\]</div>
+<p class="sd-card-text">and thus <span class="math notranslate nohighlight">\(\alpha = \frac{\min\{\nu\}}{1+C_P^2}\)</span>.</p>
+</li>
+<li><p class="sd-card-text">Non-negative diffusion coefficient <span class="math notranslate nohighlight">\(\nu\)</span>, and effective reaction coefficient <span class="math notranslate nohighlight">\(r-\frac{1}{2}\nabla \cdot \mathbf{a}\)</span> that can have both positive and negative values. Defining <span class="math notranslate nohighlight">\(\mu_0 := - \min_{\mathbf{r} \in \Omega} \left( r - \frac{1}{2} \nabla \cdot \mathbf{a} \right) &gt; 0\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+     a(v,v) 
+     &amp; \ge \min_{\mathbf{r} \in \Omega}\{ \nu \} \| \nabla v \|_{L^2(\Omega)}^2 + \max_{\mathbf{r} \in \Omega} \left( r - \frac{1}{2} \nabla \cdot \mathbf{a} \right) \| v \|_{L^2(\Omega)}^2 = \\
+     &amp; \ge \min_{\mathbf{r} \in \Omega} \{ \nu \} \| \nabla u \|^2_{L^2(\Omega)} - \mu_0 \| v \|^2_{L^2(\Omega)} = \\
+     &amp; \ge \frac{1}{1 + C_P^2} \left( \min_{\mathbf{r} \in \Omega} \{ \nu \} - \mu_0 C_P^2 \right) \| u \|^2_{H^1(\Omega)} \ .
+   \end{aligned}\end{split}\]</div>
+<p class="sd-card-text">so that there’s a positive coercivity constant <span class="math notranslate nohighlight">\(\alpha\)</span> if <span class="math notranslate nohighlight">\(\min_{\mathbf{r} \in \Omega}\{ \nu \} \ge \mu_0 C_P^2\)</span>.</p>
+</li>
+<li><p class="sd-card-text">…</p></li>
+</ol>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Continuity of <span class="math notranslate nohighlight">\(\ \ell(v)\)</span><div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[|\ell(v)| \le \ .\]</div>
+</div>
+</details><p class="sd-card-text">By <a class="reference internal" href="#thm-lax-milgram">Theorem 59.3</a>, a unique weak solution <span class="math notranslate nohighlight">\(u \in H_0^1(\Omega)\)</span> exists.</p>
+</div>
+</details></div>
+</div>
+<div class="section" id="saddle-point-problems-and-the-inf-sup-lbb-condition">
+<span id="pde-function-spaces-and-well-posedness-saddle-point-pbs"></span><h2><span class="section-number">59.1.4. </span>Saddle-Point Problems and the Inf-Sup (LBB) Condition<a class="headerlink" href="#saddle-point-problems-and-the-inf-sup-lbb-condition" title="Permalink to this heading">#</a></h2>
+<p>Incompressible flow models (Stokes and linearized Navier–Stokes) introduce a Lagrange multiplier—the pressure <span class="math notranslate nohighlight">\(p\)</span>—to enforce the divergence-free constraint <span class="math notranslate nohighlight">\(\nabla \cdot \mathbf{u} = 0\)</span>. The resulting system is not coercive on the full product space <span class="math notranslate nohighlight">\(V \times Q\)</span> because there is no coercive diagonal block for pressure.</p>
+<p>Instead, it takes the <strong>mixed saddle-point form</strong>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  \text{Find $(\mathbf{u}, p) \in V \times Q$ such that }
+  \left\{ \begin{aligned}
+  a(\mathbf{u}, \mathbf{v}) + b(\mathbf{v}, p) &amp;= \ell(\mathbf{v}) &amp;&amp; \forall \mathbf{v} \in V, \\
+  b(\mathbf{u}, q) &amp;= g(q) &amp;&amp; \forall q \in Q,
+  \end{aligned} \right.
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(V\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> are Hilbert spaces (e.g., <span class="math notranslate nohighlight">\(V = \mathbf{H}_0^1(\Omega)\)</span> and <span class="math notranslate nohighlight">\(Q = L_0^2(\Omega)\)</span>), and <span class="math notranslate nohighlight">\(b : V \times Q \to \mathbb{R}\)</span> is a continuous bilinear form (for Stokes, <span class="math notranslate nohighlight">\(b(\mathbf{v}, q) = -\int_\Omega q (\nabla \cdot \mathbf{v}) \, \mathrm{d}\mathbf{x}\)</span>).</p>
+<p>Define the kernel of the constraint operator:</p>
+<div class="math notranslate nohighlight">
+\[
+Z := \left\{ \mathbf{v} \in V \;\middle|\; b(\mathbf{v}, q) = 0 \quad \forall q \in Q \right\}.
+\]</div>
+<div class="proof theorem admonition" id="thm-babuska-brezzi">
+<p class="admonition-title"><span class="caption-number">Theorem 59.4 </span> (Babuška–Brezzi (Inf-Sup) Theorem)</p>
+<div class="theorem-content section" id="proof-content">
+<p>Suppose that:</p>
+<ol class="arabic">
+<li><p><span class="math notranslate nohighlight">\(a(\cdot, \cdot)\)</span> is continuous on <span class="math notranslate nohighlight">\(V \times V\)</span> and <strong>coercive on the kernel <span class="math notranslate nohighlight">\(Z\)</span></strong>:</p>
+<div class="math notranslate nohighlight">
+\[
+   a(\mathbf{v}, \mathbf{v}) \ge \alpha_0 \|\mathbf{v}\|_V^2 \qquad \forall \mathbf{v} \in Z.
+   \]</div>
+</li>
+<li><p><span class="math notranslate nohighlight">\(b(\cdot, \cdot)\)</span> is continuous on <span class="math notranslate nohighlight">\(V \times Q\)</span> and satisfies the <strong>inf-sup (Ladyzhenskaya–Babuška–Brezzi, LBB) condition</strong>: there exists <span class="math notranslate nohighlight">\(\beta &gt; 0\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+   \inf_{0 \neq q \in Q} \sup_{0 \neq \mathbf{v} \in V} \frac{b(\mathbf{v}, q)}{\|\mathbf{v}\|_V \|q\|_Q} \ge \beta.
+   \]</div>
+</li>
+</ol>
+<p>Then for any continuous functionals <span class="math notranslate nohighlight">\(\ell \in V'\)</span> and <span class="math notranslate nohighlight">\(g \in Q'\)</span>, there exists a unique solution <span class="math notranslate nohighlight">\((\mathbf{u}, p) \in V \times Q\)</span>, and it satisfies continuous dependence bounds in terms of <span class="math notranslate nohighlight">\(\|\ell\|_{V'}\)</span>, <span class="math notranslate nohighlight">\(\|g\|_{Q'}\)</span>, <span class="math notranslate nohighlight">\(\alpha_0\)</span>, and <span class="math notranslate nohighlight">\(\beta\)</span>.</p>
+</div>
+</div><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Why LBB Matters Numerically:</strong> While the continuous spaces <span class="math notranslate nohighlight">\((\mathbf{H}_0^1(\Omega), L_0^2(\Omega))\)</span> satisfy the inf-sup condition, choosing arbitrary finite-dimensional subspaces <span class="math notranslate nohighlight">\(V_h \subset V\)</span> and <span class="math notranslate nohighlight">\(Q_h \subset Q\)</span> (such as equal-order <span class="math notranslate nohighlight">\(\mathbb{P}_1/\mathbb{P}_1\)</span> elements) can violate the <strong>discrete</strong> inf-sup condition with a mesh-independent constant <span class="math notranslate nohighlight">\(\beta_h \ge \beta_0 &gt; 0\)</span>. When <span class="math notranslate nohighlight">\(\beta_h \to 0\)</span>, spurious “checkerboard” pressure modes pollute the discrete solution—motivating stable mixed pairs such as <strong>Taylor–Hood (<span class="math notranslate nohighlight">\(\mathbb{P}_2/\mathbb{P}_1\)</span>)</strong> in the Stokes module.</p>
+</div>
+</div>
+<div class="section" id="summary-map-pdes-to-function-spaces">
+<span id="pde-function-spaces-and-well-posedness-summary"></span><h2><span class="section-number">59.1.5. </span>Summary Map: PDEs to Function Spaces<a class="headerlink" href="#summary-map-pdes-to-function-spaces" title="Permalink to this heading">#</a></h2>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="text-left head"><p>Model Problem</p></th>
+<th class="text-left head"><p>Trial / Test Spaces</p></th>
+<th class="text-left head"><p>Bilinear Form Type</p></th>
+<th class="text-left head"><p>Well-Posedness Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Poisson</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(V = H_{\Gamma_D}^1(\Omega)\)</span></p></td>
+<td class="text-left"><p>Symmetric, coercive</p></td>
+<td class="text-left"><p>Lax–Milgram (<a class="reference internal" href="#thm-lax-milgram">Theorem 59.3</a>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Unsteady Heat</strong> <em>(per step)</em></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(V = H_{\Gamma_D}^1(\Omega)\)</span></p></td>
+<td class="text-left"><p>Symmetric, coercive (<span class="math notranslate nohighlight">\(m + \Delta t \, a\)</span>)</p></td>
+<td class="text-left"><p>Lax–Milgram (<a class="reference internal" href="#thm-lax-milgram">Theorem 59.3</a>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Diffusion–Advection–Reaction</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(V = H_{\Gamma_D}^1(\Omega)\)</span></p></td>
+<td class="text-left"><p>Non-symmetric, coercive</p></td>
+<td class="text-left"><p>Lax–Milgram (<a class="reference internal" href="#thm-lax-milgram">Theorem 59.3</a>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Stokes</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(V = \mathbf{H}_0^1(\Omega),\; Q = L_0^2(\Omega)\)</span></p></td>
+<td class="text-left"><p>Saddle-point</p></td>
+<td class="text-left"><p>Babuška–Brezzi (<a class="reference internal" href="#thm-babuska-brezzi">Theorem 59.4</a>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Navier–Stokes</strong> <em>(Oseen/Picard step)</em></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(V = \mathbf{H}_0^1(\Omega),\; Q = L_0^2(\Omega)\)</span></p></td>
+<td class="text-left"><p>Non-symmetric saddle-point</p></td>
+<td class="text-left"><p>Babuška–Brezzi (<a class="reference internal" href="#thm-babuska-brezzi">Theorem 59.4</a>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Navier–Cauchy Elasticity</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(V = \mathbf{H}_{\Gamma_D}^1(\Omega)\)</span></p></td>
+<td class="text-left"><p>Symmetric, coercive <em>(via Korn’s inequality)</em></p></td>
+<td class="text-left"><p>Lax–Milgram (<a class="reference internal" href="#thm-lax-milgram">Theorem 59.3</a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch/pde"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fem.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">59. </span>Finite Element Method</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fem-poisson-1d.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">59.2. </span>1-dimensional Poisson equation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lebesgue-and-sobolev-spaces">59.1.1. Lebesgue and Sobolev Spaces</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-lebesgue-space-l-2-omega">59.1.1.1. The Lebesgue Space <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-derivatives">59.1.1.2. Weak Derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sobolev-space-h-1-omega-and-trace-spaces">59.1.1.3. The Sobolev Space <span class="math notranslate nohighlight">\(H^1(\Omega)\)</span> and Trace Spaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-valued-and-mean-zero-spaces">59.1.1.4. Vector-Valued and Mean-Zero Spaces</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-inequalities">59.1.2. Key Inequalities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract-variational-formulation-laxmilgram-theorem">59.1.3. Abstract Variational Formulation &amp; Lax–Milgram Theorem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hypotheses-for-well-posedness-and-the-lax-milgram-theorem">59.1.3.1. Hypotheses for well-posedness and the Lax-Milgram theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">59.1.3.2. Examples</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saddle-point-problems-and-the-inf-sup-lbb-condition">59.1.4. Saddle-Point Problems and the Inf-Sup (LBB) Condition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-map-pdes-to-function-spaces">59.1.5. Summary Map: PDEs to Function Spaces</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By basics
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
