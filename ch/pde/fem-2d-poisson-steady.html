@@ -749,7 +749,25 @@ document.write(`
 </div>
 <div class="section" id="boundary-conditions-in-finite-element-methods">
 <h3><span class="section-number">59.4.1.4. </span>Boundary conditions in finite element methods<a class="headerlink" href="#boundary-conditions-in-finite-element-methods" title="Permalink to this heading">#</a></h3>
-<p>Results of functional analysis about the weak formulation of PDEs often require that the test function <span class="math notranslate nohighlight">\(v(\mathbf{r})\)</span> belongs to the same functional space as the unknown function <span class="math notranslate nohighlight">\(u(\mathbf{r})\)</span>.</p>
+<p><strong>Method 1.</strong> Results of functional analysis about the weak formulation of PDEs often require that the test function <span class="math notranslate nohighlight">\(v(\mathbf{r})\)</span> belongs to the same functional space as the unknown function <span class="math notranslate nohighlight">\(u(\mathbf{r})\)</span>. If the test function <span class="math notranslate nohighlight">\(v(\mathbf{r}) = 0\)</span> on the Dirichlet boundary <span class="math notranslate nohighlight">\(S_D\)</span>, then the test function <span class="math notranslate nohighlight">\(v\)</span> belongs to the function space <span class="math notranslate nohighlight">\(V_{S_D}\)</span>. In order to find an unknown function belonging to the same function space, the unknown function <span class="math notranslate nohighlight">\(u(\mathbf{r})\)</span> must be decomposed as the sum of two terms, one that only fits the essential boundary conditions and one belonging to <span class="math notranslate nohighlight">\(V_{S_D}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[u(\mathbf{r}) = u_0(\mathbf{r}) + u_{S_D}(\mathbf{r}) \ ,\]</div>
+<p>with <span class="math notranslate nohighlight">\(u_{S_D}(\mathbf{r}) = g(\mathbf{r})\)</span>, for <span class="math notranslate nohighlight">\(\mathbf{r} \in S_D\)</span>, and zero otherwise.</p>
+<ul class="simple">
+<li><p>This method should test the equations only against functions that are zero at Dirichlet boundary, doesn’t it?</p></li>
+<li><p><strong>todo</strong> <em>Add the FEM discretization of this condition. <span class="math notranslate nohighlight">\(u_{S_D}\)</span> is non-zero only in the elements that have a boundary ond the Dirichlet boundary, so it’s non-zero in a “belt” at Dirichlet boundary</em></p></li>
+<li><p>What’s the “continuous” limit of this method? If a function is non-zero only at the boundary, its gradient at the boundary contains a Dirac delta…</p></li>
+<li><p>Can this method retrieve the reactions at Dirichlet boundary?</p></li>
+</ul>
+<p><strong>Method 2.</strong> Test against test functions that are non-zero also at Dirichlet boundary. Then, the value of the function at Dirichlet boundary is prescribed. The problem is solved partitioning the system,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} \mathbf{A}_{uu} &amp; \mathbf{A}_{ud} \\ \mathbf{A}_{du} &amp; \mathbf{A}_{dd} \end{bmatrix}\begin{bmatrix} \mathbf{u}_u \\ \mathbf{u}_d \end{bmatrix} = \begin{bmatrix} \mathbf{f}_u \\ \mathbf{f}_d \end{bmatrix} \ ,\end{split}\]</div>
+<p>with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+  \mathbf{A}_{uu} \mathbf{u}_u &amp; = \mathbf{f}_u - \mathbf{A}_{ud} \mathbf{u}_d \\
+  \mathbf{f}_{d} &amp; = \mathbf{A}_{du} \mathbf{u}_u + \mathbf{A}_{dd} \mathbf{u}_d \ .
+\end{aligned}\end{split}\]</div>
 </div>
 </div>
 <div class="section" id="example">
