@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>59.1. 1-dimensional Poisson equation &#8212; basics - math</title>
+    <title>59.2. 1-dimensional Poisson equation &#8212; basics - math</title>
   
   
   
@@ -75,8 +75,8 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="shortcut icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="59.2. Introduction to FEM in multi-dimensional domains" href="fem-nd-introduction.html" />
-    <link rel="prev" title="59. Finite Element Method" href="fem.html" />
+    <link rel="next" title="59.3. Introduction to FEM in multi-dimensional domains" href="fem-nd-introduction.html" />
+    <link rel="prev" title="59.1. Function Spaces and Well-Posedness" href="function_spaces_and_well_posedness.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -376,12 +376,14 @@ const thebe_selector_output = ".output, .cell_output"
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="numerics.html">58. Introduction to numerical methods for PDEs</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="fem.html">59. Finite Element Method</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-18"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">59.1. 1-dimensional Poisson equation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.2. Introduction to FEM in multi-dimensional domains</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.3. Poisson problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.4. Advection-diffusion-reaction problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.5. Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.6. Navier-Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function_spaces_and_well_posedness.html">59.1. Function Spaces and Well-Posedness</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">59.2. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.3. Introduction to FEM in multi-dimensional domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.4. Poisson problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.5. Advection-diffusion-reaction problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.6. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.7. Navier-Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.8. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -657,12 +659,12 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-form-of-the-problem">59.1.1. Strong form of the problem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-form-of-the-problem">59.1.2. Weak form of the problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#poisson-equation-with-dirichlet-boundary-conditions">59.1.2.1. Poisson equation with Dirichlet boundary conditions</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">59.1.2.1.1. Finite element method</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-the-linear-system">59.1.2.1.2. Slicing the linear system</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#augmenting-the-linear-system">59.1.2.1.3. Augmenting the linear system</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-form-of-the-problem">59.2.1. Strong form of the problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-form-of-the-problem">59.2.2. Weak form of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#poisson-equation-with-dirichlet-boundary-conditions">59.2.2.1. Poisson equation with Dirichlet boundary conditions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">59.2.2.1.1. Finite element method</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-the-linear-system">59.2.2.1.2. Slicing the linear system</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#augmenting-the-linear-system">59.2.2.1.3. Augmenting the linear system</a></li>
 </ul>
 </li>
 </ul>
@@ -679,9 +681,9 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="dimensional-poisson-equation">
-<span id="pde-fem-poisson-1d"></span><h1><span class="section-number">59.1. </span>1-dimensional Poisson equation<a class="headerlink" href="#dimensional-poisson-equation" title="Permalink to this heading">#</a></h1>
+<span id="pde-fem-poisson-1d"></span><h1><span class="section-number">59.2. </span>1-dimensional Poisson equation<a class="headerlink" href="#dimensional-poisson-equation" title="Permalink to this heading">#</a></h1>
 <div class="section" id="strong-form-of-the-problem">
-<h2><span class="section-number">59.1.1. </span>Strong form of the problem<a class="headerlink" href="#strong-form-of-the-problem" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.2.1. </span>Strong form of the problem<a class="headerlink" href="#strong-form-of-the-problem" title="Permalink to this heading">#</a></h2>
 <div class="math notranslate nohighlight">
 \[
   -\left( \nu u'(x) \right)' = f(x) \quad , \qquad x \in [a, b] 
@@ -694,7 +696,7 @@ document.write(`
 </ul>
 </div>
 <div class="section" id="weak-form-of-the-problem">
-<h2><span class="section-number">59.1.2. </span>Weak form of the problem<a class="headerlink" href="#weak-form-of-the-problem" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.2.2. </span>Weak form of the problem<a class="headerlink" href="#weak-form-of-the-problem" title="Permalink to this heading">#</a></h2>
 <p>For <span class="math notranslate nohighlight">\(\forall w(x) \in \mathscr{H}^1([a,b])\)</span><a class="footnote-reference brackets" href="#functional-space" id="id1">1</a> ,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
@@ -704,7 +706,7 @@ document.write(`
 \end{aligned}\end{split}\]</div>
 <p>Boundary conditions…</p>
 <div class="section" id="poisson-equation-with-dirichlet-boundary-conditions">
-<h3><span class="section-number">59.1.2.1. </span>Poisson equation with Dirichlet boundary conditions<a class="headerlink" href="#poisson-equation-with-dirichlet-boundary-conditions" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">59.2.2.1. </span>Poisson equation with Dirichlet boundary conditions<a class="headerlink" href="#poisson-equation-with-dirichlet-boundary-conditions" title="Permalink to this heading">#</a></h3>
 <p>By definition, test functions are identically zero on Dirichlet boundary conditions <span class="math notranslate nohighlight">\(\left.w\right|_{S_D} = 0\)</span>.</p>
 <p>Thus the weak form becomes</p>
 <div class="math notranslate nohighlight">
@@ -713,7 +715,7 @@ document.write(`
 \]</div>
 <p>along with the essential boundary conditions <span class="math notranslate nohighlight">\(u(a) = u_a\)</span>, <span class="math notranslate nohighlight">\(u(b) = u_b\)</span>.</p>
 <div class="section" id="finite-element-method">
-<h4><span class="section-number">59.1.2.1.1. </span>Finite element method<a class="headerlink" href="#finite-element-method" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">59.2.2.1.1. </span>Finite element method<a class="headerlink" href="#finite-element-method" title="Permalink to this heading">#</a></h4>
 <p><strong>Discretization of the domain.</strong> The domain <span class="math notranslate nohighlight">\([a,b] =: \Omega\)</span>, is divided into elements <span class="math notranslate nohighlight">\(\Omega_i\)</span> s.t.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
@@ -827,7 +829,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="slicing-the-linear-system">
-<h4><span class="section-number">59.1.2.1.2. </span>Slicing the linear system<a class="headerlink" href="#slicing-the-linear-system" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">59.2.2.1.2. </span>Slicing the linear system<a class="headerlink" href="#slicing-the-linear-system" title="Permalink to this heading">#</a></h4>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Apply essential boundary conditions, solve the linear system and retrieve the solution</span>
@@ -895,7 +897,7 @@ document.write(`
 </div>
 </div>
 <div class="section" id="augmenting-the-linear-system">
-<h4><span class="section-number">59.1.2.1.3. </span>Augmenting the linear system<a class="headerlink" href="#augmenting-the-linear-system" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">59.2.2.1.3. </span>Augmenting the linear system<a class="headerlink" href="#augmenting-the-linear-system" title="Permalink to this heading">#</a></h4>
 <p>See discussion at the end of the <a class="reference internal" href="fvm-poisson-1d.html#pde-fvm-poisson-1d"><span class="std std-ref">script implementing a basic finite volume method solution of 1-dimensional Poisson equation</span></a>.</p>
 <!--
 $$-\left(\nu \, u'(x) \right)' = f(x) \ , \quad x \in [a,b]$$
@@ -950,12 +952,12 @@ $$-\left(\nu \, u'(x) \right)' = f(x) \ , \quad x \in [a,b]$$
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="fem.html"
+       href="function_spaces_and_well_posedness.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">59. </span>Finite Element Method</p>
+        <p class="prev-next-title"><span class="section-number">59.1. </span>Function Spaces and Well-Posedness</p>
       </div>
     </a>
     <a class="right-next"
@@ -963,7 +965,7 @@ $$-\left(\nu \, u'(x) \right)' = f(x) \ , \quad x \in [a,b]$$
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">59.2. </span>Introduction to FEM in multi-dimensional domains</p>
+        <p class="prev-next-title"><span class="section-number">59.3. </span>Introduction to FEM in multi-dimensional domains</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -982,12 +984,12 @@ $$-\left(\nu \, u'(x) \right)' = f(x) \ , \quad x \in [a,b]$$
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-form-of-the-problem">59.1.1. Strong form of the problem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-form-of-the-problem">59.1.2. Weak form of the problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#poisson-equation-with-dirichlet-boundary-conditions">59.1.2.1. Poisson equation with Dirichlet boundary conditions</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">59.1.2.1.1. Finite element method</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-the-linear-system">59.1.2.1.2. Slicing the linear system</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#augmenting-the-linear-system">59.1.2.1.3. Augmenting the linear system</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-form-of-the-problem">59.2.1. Strong form of the problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-form-of-the-problem">59.2.2. Weak form of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#poisson-equation-with-dirichlet-boundary-conditions">59.2.2.1. Poisson equation with Dirichlet boundary conditions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">59.2.2.1.1. Finite element method</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-the-linear-system">59.2.2.1.2. Slicing the linear system</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#augmenting-the-linear-system">59.2.2.1.3. Augmenting the linear system</a></li>
 </ul>
 </li>
 </ul>

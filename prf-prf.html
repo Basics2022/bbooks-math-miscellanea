@@ -379,13 +379,14 @@ const thebe_selector_output = ".output, .cell_output"
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="ch/pde/numerics.html">58. Introduction to numerical methods for PDEs</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="ch/pde/fem.html">59. Finite Element Method</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-18"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-poisson-1d.html">59.1. 1-dimensional Poisson equation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-nd-introduction.html">59.2. Introduction to FEM in multi-dimensional domains</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-poisson-steady.html">59.3. Poisson problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-advection-diffusion-reaction-steady.html">59.4. Advection-diffusion-reaction problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-stokes-steady.html">59.5. Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-navier-stokes-steady.html">59.6. Navier-Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch/pde/navier_stokes_P2P1_cilindro.html">59.7. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/function_spaces_and_well_posedness.html">59.1. Function Spaces and Well-Posedness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-poisson-1d.html">59.2. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-nd-introduction.html">59.3. Introduction to FEM in multi-dimensional domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-poisson-steady.html">59.4. Poisson problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-advection-diffusion-reaction-steady.html">59.5. Advection-diffusion-reaction problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-stokes-steady.html">59.6. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/fem-2d-navier-stokes-steady.html">59.7. Navier-Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch/pde/navier_stokes_P2P1_cilindro.html">59.8. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="ch/pde/fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -577,10 +578,12 @@ document.write(`
    <a href="#cap-coordinate-field-commutation"><strong>coordinate-field-commutation</strong></a> | 
    <a href="#cap-def-arc-length"><strong>def-arc-length</strong></a> | 
    <a href="#cap-def-differential-geometry-riemann-tensor"><strong>def-differential-geometry-riemann-tensor</strong></a> | 
+   <a href="#cap-def-h1-space"><strong>def-h1-space</strong></a> | 
    <a href="#cap-def-minimal-phase"><strong>def-minimal-phase</strong></a> | 
    <a href="#cap-def-osculator-circle"><strong>def-osculator-circle</strong></a> | 
    <a href="#cap-def-tensor"><strong>def-tensor</strong></a> | 
    <a href="#cap-def-tensor-isotropic"><strong>def-tensor-isotropic</strong></a> | 
+   <a href="#cap-def-weak-derivative"><strong>def-weak-derivative</strong></a> | 
    <a href="#cap-def:controllability-gramian"><strong>def:controllability-gramian</strong></a> | 
    <a href="#cap-def:observability-gramian"><strong>def:observability-gramian</strong></a> | 
    <a href="#cap-def:optimal-value-fcns"><strong>def:optimal-value-fcns</strong></a> | 
@@ -624,8 +627,12 @@ document.write(`
    <a href="#cap-theorem-0"><strong>theorem-0</strong></a> | 
    <a href="#cap-theorem-2"><strong>theorem-2</strong></a> | 
    <a href="#cap-theorem-6"><strong>theorem-6</strong></a> | 
+   <a href="#cap-thm-babuska-brezzi"><strong>thm-babuska-brezzi</strong></a> | 
    <a href="#cap-thm-bode"><strong>thm-bode</strong></a> | 
+   <a href="#cap-thm-cauchy-schwarz"><strong>thm-cauchy-schwarz</strong></a> | 
+   <a href="#cap-thm-lax-milgram"><strong>thm-lax-milgram</strong></a> | 
    <a href="#cap-thm-nyquist"><strong>thm-nyquist</strong></a> | 
+   <a href="#cap-thm-poincare"><strong>thm-poincare</strong></a> | 
    <a href="#cap-thm-shannon-nyquist"><strong>thm-shannon-nyquist</strong></a> | 
    <a href="#cap-thm:pi"><strong>thm:pi</strong></a> | 
    <a href="#cap-transform:fourier:convolution"><strong>transform:fourier:convolution</strong></a>
@@ -681,6 +688,14 @@ document.write(`
        <a href="ch/differential-geometry/curvature.html#def-differential-geometry-riemann-tensor"><code class="xref">def-differential-geometry-riemann-tensor</code></a> <em>(ch/differential-geometry/curvature)</em></td><td>
        <em>definition</em></td></tr>
      <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
+     <tr class="cap" id="cap-def-h1-space"><td></td><td>
+       <strong>def-h1-space</strong></td><td></td></tr>
+     <tr>
+       <td></td>
+       <td>
+       <a href="ch/pde/function_spaces_and_well_posedness.html#def-h1-space"><code class="xref">def-h1-space</code></a> <em>(ch/pde/function_spaces_and_well_posedness)</em></td><td>
+       <em>definition</em></td></tr>
+     <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
      <tr class="cap" id="cap-def-minimal-phase"><td></td><td>
        <strong>def-minimal-phase</strong></td><td></td></tr>
      <tr>
@@ -711,6 +726,14 @@ document.write(`
        <td></td>
        <td>
        <a href="ch/tensor-algebra-calculus/algebra-isotropic-tensors.html#def-tensor-isotropic"><code class="xref">def-tensor-isotropic</code></a> <em>(ch/tensor-algebra-calculus/algebra-isotropic-tensors)</em></td><td>
+       <em>definition</em></td></tr>
+     <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
+     <tr class="cap" id="cap-def-weak-derivative"><td></td><td>
+       <strong>def-weak-derivative</strong></td><td></td></tr>
+     <tr>
+       <td></td>
+       <td>
+       <a href="ch/pde/function_spaces_and_well_posedness.html#def-weak-derivative"><code class="xref">def-weak-derivative</code></a> <em>(ch/pde/function_spaces_and_well_posedness)</em></td><td>
        <em>definition</em></td></tr>
      <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
      <tr class="cap" id="cap-def:controllability-gramian"><td></td><td>
@@ -1057,6 +1080,14 @@ document.write(`
        <a href="ch/complex/analysis.html#theorem-6"><code class="xref">theorem-6</code></a> <em>(ch/complex/analysis)</em></td><td>
        <em>theorem</em></td></tr>
      <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
+     <tr class="cap" id="cap-thm-babuska-brezzi"><td></td><td>
+       <strong>thm-babuska-brezzi</strong></td><td></td></tr>
+     <tr>
+       <td></td>
+       <td>
+       <a href="ch/pde/function_spaces_and_well_posedness.html#thm-babuska-brezzi"><code class="xref">thm-babuska-brezzi</code></a> <em>(ch/pde/function_spaces_and_well_posedness)</em></td><td>
+       <em>theorem</em></td></tr>
+     <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
      <tr class="cap" id="cap-thm-bode"><td></td><td>
        <strong>thm-bode</strong></td><td></td></tr>
      <tr>
@@ -1065,12 +1096,36 @@ document.write(`
        <a href="ch/control/frequency-domain.html#thm-bode"><code class="xref">thm-bode</code></a> <em>(ch/control/frequency-domain)</em></td><td>
        <em>theorem</em></td></tr>
      <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
+     <tr class="cap" id="cap-thm-cauchy-schwarz"><td></td><td>
+       <strong>thm-cauchy-schwarz</strong></td><td></td></tr>
+     <tr>
+       <td></td>
+       <td>
+       <a href="ch/pde/function_spaces_and_well_posedness.html#thm-cauchy-schwarz"><code class="xref">thm-cauchy-schwarz</code></a> <em>(ch/pde/function_spaces_and_well_posedness)</em></td><td>
+       <em>theorem</em></td></tr>
+     <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
+     <tr class="cap" id="cap-thm-lax-milgram"><td></td><td>
+       <strong>thm-lax-milgram</strong></td><td></td></tr>
+     <tr>
+       <td></td>
+       <td>
+       <a href="ch/pde/function_spaces_and_well_posedness.html#thm-lax-milgram"><code class="xref">thm-lax-milgram</code></a> <em>(ch/pde/function_spaces_and_well_posedness)</em></td><td>
+       <em>theorem</em></td></tr>
+     <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
      <tr class="cap" id="cap-thm-nyquist"><td></td><td>
        <strong>thm-nyquist</strong></td><td></td></tr>
      <tr>
        <td></td>
        <td>
        <a href="ch/control/frequency-domain.html#thm-nyquist"><code class="xref">thm-nyquist</code></a> <em>(ch/control/frequency-domain)</em></td><td>
+       <em>theorem</em></td></tr>
+     <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
+     <tr class="cap" id="cap-thm-poincare"><td></td><td>
+       <strong>thm-poincare</strong></td><td></td></tr>
+     <tr>
+       <td></td>
+       <td>
+       <a href="ch/pde/function_spaces_and_well_posedness.html#thm-poincare"><code class="xref">thm-poincare</code></a> <em>(ch/pde/function_spaces_and_well_posedness)</em></td><td>
        <em>theorem</em></td></tr>
      <tr class="pcap"><td></td><td>&#160;</td><td></td></tr>
      <tr class="cap" id="cap-thm-shannon-nyquist"><td></td><td>
