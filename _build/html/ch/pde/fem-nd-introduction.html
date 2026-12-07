@@ -69,6 +69,8 @@ const thebe_selector_input = "pre"
 const thebe_selector_output = ".output, .cell_output"
 </script>
     <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch/pde/fem-nd-introduction';</script>
     <link rel="shortcut icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -659,7 +661,54 @@ document.write(`
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="introduction-to-fem-in-multi-dimensional-domains">
 <span id="pde-fem-nd-introduction"></span><h1><span class="section-number">59.2. </span>Introduction to FEM in multi-dimensional domains<a class="headerlink" href="#introduction-to-fem-in-multi-dimensional-domains" title="Permalink to this heading">#</a></h1>
-<p>…</p>
+<p><strong>Theoretical foundation of FEM</strong></p>
+<ul class="simple">
+<li><p><strong>Strong and weak formulation</strong></p></li>
+<li><p><strong>Function spaces and well-posedness</strong> Sobolev spaces, linear and bilinear forms, coercivity, continuity, <strong>Lax-Milgram theorem</strong></p></li>
+<li><p><strong>Galerkin projection and FE spaces</strong> Mesh, reference to physical element mapping (and local to global connectivity), Lagrange polynomials and nodal dofs, shape functions and their gradients, Gauss quadrature rules for exact polynomial integration,…</p></li>
+<li><p><strong>FEM blueprint</strong>: general FEM approach to PDEs: structure of data and routines,…</p></li>
+</ul>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="text-left head"><p>Equation/Model</p></th>
+<th class="text-left head"><p>Features</p></th>
+<th class="text-left head"><p>FEM</p></th>
+<th class="text-left head"><p>Physics</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Poisson</p></td>
+<td class="text-left"><p>Elliptic scalar in <span class="math notranslate nohighlight">\(\Omega\)</span></p></td>
+<td class="text-left"><p>Stiffness matrix, natural and essential bcs</p></td>
+<td class="text-left"><p>Steady heat equation,…</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Unsteady heat equation</p></td>
+<td class="text-left"><p>Parabolic problem in <span class="math notranslate nohighlight">\(\Omega \times [0, T]\)</span></p></td>
+<td class="text-left"><p>Mass matrix</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Diffusion-advection-reaction</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Stokes</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Navier-Stokes</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Navier-Cauchy</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+</tbody>
+</table>
 </div>
 
     <script type="text/x-thebe-config">

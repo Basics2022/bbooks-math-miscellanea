@@ -632,7 +632,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -648,6 +650,26 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.3.1. Import libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.3.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.3.2.1. Mesh inspection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.3.2.2. Data handling</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem">59.3.3. Problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.3.3.1. Inputs: forcing and boundary conditions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.3.3.2. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.3.3.3. FEM equations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.3.4. Results</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -660,6 +682,241 @@ document.write(`
   <div class="tex2jax_ignore mathjax_ignore section" id="poisson-problem">
 <span id="pde-fem-nd-poisson"></span><h1><span class="section-number">59.3. </span>Poisson problem<a class="headerlink" href="#poisson-problem" title="Permalink to this heading">#</a></h1>
 <p>…</p>
+<div class="section" id="import-libraries">
+<h2><span class="section-number">59.3.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">matplotlib.tri</span> <span class="k">as</span> <span class="nn">mtri</span>
+
+<span class="kn">from</span> <span class="nn">mesh.examples</span> <span class="kn">import</span> <span class="n">GmshTri</span>
+<span class="kn">from</span> <span class="nn">fem.p1p2_mesh</span> <span class="kn">import</span> <span class="n">TriMesh</span>
+<span class="kn">from</span> <span class="nn">fem.p1p2_fem_matrices</span> <span class="kn">import</span> <span class="n">assemble_stiffness_matrix</span><span class="p">,</span> <span class="n">assemble_rhs</span>
+<span class="kn">from</span> <span class="nn">fem.boundary_conditions</span> <span class="kn">import</span> <span class="n">solve_dirichlet_partitioned</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
+
+<span class="n">mesh_label</span> <span class="o">=</span> <span class="s2">&quot;cylinder in channel&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="mesh">
+<h2><span class="section-number">59.3.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
+<span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
+<span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">)</span>
+<span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+
+<span class="c1">#&gt; Convert to P1-P2 mesh</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">TriMesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 20%] Meshing curve 2 (Line)
+Info    : [ 30%] Meshing curve 3 (Line)
+Info    : [ 40%] Meshing curve 4 (Line)
+Info    : [ 60%] Meshing curve 5 (Circle)
+Info    : [ 70%] Meshing curve 6 (Circle)
+Info    : [ 80%] Meshing curve 7 (Circle)
+Info    : [ 90%] Meshing curve 8 (Circle)
+Info    : Done meshing 1D (Wall 0.00533817s, CPU 0.006238s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Delaunay)
+Info    : Done meshing 2D (Wall 0.0611832s, CPU 0.061363s)
+Info    : 2464 nodes 4935 elements
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="mesh-inspection">
+<h3><span class="section-number">59.3.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
+<span class="c1"># while all the others entities collect the borders of the domain</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39;])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">physical_entities</span><span class="p">[</span><span class="s2">&quot;walls&quot;</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">physical_entities</span><span class="p">[</span><span class="s2">&quot;walls&quot;</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Delaunay Mesh (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/47f9c1d743072a44fa2738fcc3878273ddccbb231a57bb3c6f557851735806a4.png" src="../../_images/47f9c1d743072a44fa2738fcc3878273ddccbb231a57bb3c6f557851735806a4.png" />
+</div>
+</div>
+</div>
+<div class="section" id="data-handling">
+<h3><span class="section-number">59.3.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h3>
+<p>These operations should be moved into classes and routines…</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Dict associating labels with node ids. &quot;domain&quot; label is removed from this dict</span>
+<span class="n">p2_bnd_nodes_entity</span> <span class="o">=</span> <span class="p">{</span> <span class="n">entity</span><span class="p">:</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_boundary_dofs</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">entity</span><span class="o">=</span><span class="n">entity</span><span class="p">,</span> <span class="n">marker_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="p">}</span>
+<span class="n">p2_bnd_nodes_entity</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;domain&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 9613, 9614, 9615], shape=(9616,))
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="problem">
+<h2><span class="section-number">59.3.3. </span>Problem<a class="headerlink" href="#problem" title="Permalink to this heading">#</a></h2>
+<div class="section" id="inputs-forcing-and-boundary-conditions">
+<h3><span class="section-number">59.3.3.1. </span>Inputs: forcing and boundary conditions<a class="headerlink" href="#inputs-forcing-and-boundary-conditions" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Polynomial degree of the shape functions</span>
+<span class="n">degree</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="c1">#&gt; Forcing</span>
+<span class="n">f_rhs</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mi">0</span> <span class="o">*</span> <span class="n">x</span> <span class="c1"># 2 * (np.pi**2) * np.sin(np.pi * x) * np.sin(np.pi * y)</span>
+<span class="n">u_bc_inflow</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mf">1.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="c1">#&gt; Boundary conditions</span>
+<span class="c1"># homogeneous Neumann (natural) bcs can be skipped, as they introduce no forcing into the problem</span>
+<span class="n">boundary_conditions</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;inflow&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Dirichlet&quot;</span><span class="p">,</span> <span class="s2">&quot;fun_value&quot;</span><span class="p">:</span> <span class="n">u_bc_inflow</span> <span class="p">},</span>
+    <span class="s2">&quot;outflow&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Dirichlet&quot;</span><span class="p">,</span> <span class="s2">&quot;fun_value&quot;</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mf">0.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="finding-indices-and-computing-values-of-the-boundary-conditions">
+<h3><span class="section-number">59.3.3.2. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bnd_coords</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">bnd_dofs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">bnd_vals</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">entity_label</span><span class="p">,</span> <span class="n">entity_bc</span> <span class="ow">in</span> <span class="n">boundary_conditions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">entity_bc</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Dirichlet&quot;</span><span class="p">:</span>
+        <span class="c1"># bnd_dofs = p2_bnd_nodes_entity[entity_label]</span>
+        <span class="n">bnd_nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">p2_bnd_nodes_entity</span><span class="p">[</span><span class="n">entity_label</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="c1"># if ( debug_level &gt; debug_checks ):  print(entity_label, bnd_nodes)</span>
+        <span class="n">coords_bnd</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_dof_coords</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="n">degree</span><span class="p">)[</span><span class="n">bnd_nodes</span><span class="p">]</span>
+        <span class="n">bnd_coords</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">coords_bnd</span> <span class="p">)</span>
+        <span class="n">bnd_dofs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">bnd_nodes</span> <span class="p">)</span>
+        <span class="n">bnd_vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entity_bc</span><span class="p">[</span><span class="s2">&quot;fun_value&quot;</span><span class="p">](</span><span class="n">coords_bnd</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords_bnd</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]))</span>
+
+<span class="n">bnd_dofs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">bnd_dofs</span><span class="p">)</span>
+<span class="n">bnd_vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">bnd_vals</span><span class="p">)</span>
+
+<span class="c1"># get unique values, even for nodes at extreme points of sides, belonging to two</span>
+<span class="c1"># sides of the boundary</span>
+<span class="n">dirichlet_dofs</span><span class="p">,</span> <span class="n">first_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">bnd_dofs</span><span class="p">,</span> <span class="n">return_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dirichlet_vals</span> <span class="o">=</span> <span class="n">bnd_vals</span><span class="p">[</span><span class="n">first_idx</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="fem-equations">
+<h3><span class="section-number">59.3.3.3. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Assemble linear system, without boundary conditions</span>
+<span class="c1"># A, b = assemble_stiffness_and_rhs(mesh, degree=deg, rhs_fn=f_rhs)</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">assemble_stiffness_matrix</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="n">degree</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">assemble_rhs</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="n">degree</span><span class="p">,</span> <span class="n">rhs_fn</span><span class="o">=</span><span class="n">f_rhs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Solve the linear system</span>
+<span class="c1"># Could it be useful to have a routine that returns the partitioned system, w/o</span>
+<span class="c1"># solving the problem?</span>
+<span class="n">u_h</span><span class="p">,</span> <span class="n">f_d</span><span class="p">,</span> <span class="n">iu</span><span class="p">,</span> <span class="nb">id</span> <span class="o">=</span> <span class="n">solve_dirichlet_partitioned</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">dirichlet_dofs</span><span class="p">,</span> <span class="n">dirichlet_vals</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>u_dofs: 
+ [   4    5    6 ... 9613 9614 9615]
+d_dofs: 
+ [   0    1    2    3   76   77   78   79   80   81   82   83   84   85
+   86   87   88   89   90   91  160  161  162  163  164  165  166  167
+  168  169  170  171  172  173  174  175 2464 2467 2469 2473 2709 2712
+ 2715 2718 2722 2726 2728 2732 2735 2738 2741 2744 2747 2750 2753 2976
+ 2980 2983 2986 2989 2992 2995 2998 3001 3004 3007 3010 3013 3016 3019]
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="results">
+<h2><span class="section-number">59.3.4. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize P2 solution on the finest unstructured mesh</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">triang</span> <span class="o">=</span> <span class="n">mtri</span><span class="o">.</span><span class="n">Triangulation</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="c1"># ax[0].plot(mesh.p2_nodes[iu,0],mesh.p2_nodes[iu,1], &#39;o&#39;, ms=2)</span>
+<span class="c1"># ax[0].plot(mesh.p2_nodes[id,0],mesh.p2_nodes[id,1], &#39;o&#39;, ms=2)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Unstructured Mesh ($N=32$)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">&#39;equal&#39;</span><span class="p">)</span>
+
+<span class="n">tcf</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tricontourf</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">u_h</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">)],</span> <span class="n">levels</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">tcf</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\mathbb</span><span class="si">{P}</span><span class="s2">_2$ Solution $u_h$&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">&#39;equal&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/c2d6c50aa2d4d819267197537c30b890725da45d6194dad7851bb9cfea113414.png" src="../../_images/c2d6c50aa2d4d819267197537c30b890725da45d6194dad7851bb9cfea113414.png" />
+</div>
+</div>
+</div>
 </div>
 
     <script type="text/x-thebe-config">
@@ -716,6 +973,32 @@ document.write(`
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.3.1. Import libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.3.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.3.2.1. Mesh inspection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.3.2.2. Data handling</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem">59.3.3. Problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.3.3.1. Inputs: forcing and boundary conditions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.3.3.2. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.3.3.3. FEM equations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.3.4. Results</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
