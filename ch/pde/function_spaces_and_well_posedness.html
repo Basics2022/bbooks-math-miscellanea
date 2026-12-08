@@ -381,9 +381,10 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.3. Introduction to FEM in multi-dimensional domains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.4. Poisson problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.5. Advection-diffusion-reaction problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.6. Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.7. Navier-Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.8. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-stokes-navier-stokes-intro.html">59.6. Introduction to Stokes and Navier-Stokes problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.7. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.8. Navier-Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.9. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -827,7 +828,30 @@ a(u, v) = \ell(v) \qquad \forall v \in V
 <p class="admonition-title">Note</p>
 <p><strong>Symmetry is not required:</strong> Notice that Lax–Milgram does <strong>not</strong> require <span class="math notranslate nohighlight">\(a(u, v) = a(v, u)\)</span>. This makes it directly applicable to non-symmetric problems such as the Diffusion–Advection–Reaction equation, provided the convective term does not destroy coercivity (or is properly stabilized).</p>
 </div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Banach fixed-point theorem<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>todo</strong> <span class="math notranslate nohighlight">\((X,d)\)</span> non-empty complete metric space.</p>
+<p class="sd-card-text">Let <span class="math notranslate nohighlight">\(T: X \to X\)</span> be a strict contraction on <span class="math notranslate nohighlight">\(X\)</span>, i.e. <span class="math notranslate nohighlight">\(\exists \theta \in [0, 1)\)</span> s.t. <span class="math notranslate nohighlight">\(d(T(x),t(y)) \le \theta d(x,y)\)</span>, <span class="math notranslate nohighlight">\(\forall x,y \in X\)</span>. Then <span class="math notranslate nohighlight">\(T\)</span> has a <strong>unique</strong> fixed point <span class="math notranslate nohighlight">\(x^* \in X\)</span>, i.e. there is only one <span class="math notranslate nohighlight">\(x^* \in X\)</span> s.t. <span class="math notranslate nohighlight">\(T(x*) = x^*\)</span>.</p>
+<p class="sd-card-text"><strong>Uniqueness.</strong> If one assumes that there is more than one solution, <span class="math notranslate nohighlight">\(x^* = T(x^*)\)</span>, <span class="math notranslate nohighlight">\(y^* = T(y^*)\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[d(x^*, y^*) = d(T(x^*), T(y^*)) \le \theta  d(x^*, y^*) \ . \]</div>
+<p class="sd-card-text">After recasting this inequality as <span class="math notranslate nohighlight">\(0 \ge ( 1 - \theta ) d(x^*, y^*)\)</span>, with <span class="math notranslate nohighlight">\(\theta &lt; 1\)</span>, the first term is always positive. In order to satisfy the inequality, the distance (non-negative) <span class="math notranslate nohighlight">\(d(x^*, y^*)\)</span> must be zero, and thus <span class="math notranslate nohighlight">\(x^* = y^*\)</span> (zero distance between two elements implies that these two elements coincide).</p>
+<p class="sd-card-text"><strong>Existence.</strong> Building a Cauchy sequence <span class="math notranslate nohighlight">\(\left( x_n \right)\)</span></p>
 </div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Proof of Lax-Milgran theorem<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+</div>
+</details></div>
 <div class="section" id="examples">
 <span id="pde-function-spaces-and-well-posedness-variational-form-lax-milgram-examples"></span><h3><span class="section-number">59.1.3.2. </span>Examples<a class="headerlink" href="#examples" title="Permalink to this heading">#</a></h3>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
