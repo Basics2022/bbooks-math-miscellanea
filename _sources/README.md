@@ -23,8 +23,8 @@ Quite a practical approach to miscallaneous topics:
 
 Add the pyproject.toml, and run the last line to build the personal libraries
 
-> python3 -m pip install --user wheel
-> python3 -m pip install --no-build-isolation --user -e .
+> python3.11 -m pip install --user wheel
+> python3.11 -m pip install --no-build-isolation --user -e .
 
 For using the last updates of the libraries from a notebook, add these two lines at the begiinning of the notebook
 

@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>44.1. Incompressible flow on the backward facing step &#8212; basics - math</title>
+    <title>44.2. Incompressible flow on the backward facing step &#8212; basics - math</title>
   
   
   
@@ -76,7 +76,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="45. Introduction to control methods" href="../control/intro.html" />
-    <link rel="prev" title="44. Modal and Non-modal Stability" href="modal-nonmodal-stability.html" />
+    <link rel="prev" title="44.1. Incompressible flow arounda a cylinder" href="modal-nonmodal-ns-cylinder.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -301,7 +301,8 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="shape-filter.html">42. Shape filter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time-delay-pade.html">43. Padé approximation of time delay</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="modal-nonmodal-stability.html">44. Modal and Non-modal Stability</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">44.1. Incompressible flow on the backward facing step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modal-nonmodal-ns-cylinder.html">44.1. Incompressible flow arounda a cylinder</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">44.2. Incompressible flow on the backward facing step</a></li>
 </ul>
 </li>
 </ul>
@@ -663,31 +664,31 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation-of-the-problem">44.1.1. Mathematical formulation of the problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state">44.1.1.1. Steady state</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-equations">44.1.1.2. Linearized equations</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-stability-analyses">44.1.1.3. Modal stability analyses</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-stability-analyses">44.1.1.4. Non-modal response stability analyses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation-of-the-problem">44.2.1. Mathematical formulation of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state">44.2.1.1. Steady state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-equations">44.2.1.2. Linearized equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-stability-analyses">44.2.1.3. Modal stability analyses</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-stability-analyses">44.2.1.4. Non-modal response stability analyses</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-methods">44.1.2. Numerical methods</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">44.1.2.1. Import libraries</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">44.1.2.2. Mesh</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">44.1.2.2.1. Mesh inspection</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">44.1.2.2.2. Data handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-methods">44.2.2. Numerical methods</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">44.2.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">44.2.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">44.2.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">44.2.2.2.2. Data handling</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-solution">44.1.2.3. Steady-state solution</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-the-stokes-problem">44.1.2.3.1. Solution of the Stokes problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">44.1.2.3.1.1. Finding indices and computing values of the boundary conditions</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">44.1.2.3.1.2. FEM equations</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#results">44.1.2.3.1.3. Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-solution">44.2.2.3. Steady-state solution</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-the-stokes-problem">44.2.2.3.1. Solution of the Stokes problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">44.2.2.3.1.1. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">44.2.2.3.1.2. FEM equations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#results">44.2.2.3.1.3. Results</a></li>
 </ul>
 </li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-method-for-navier-stokes-steady-equations">44.1.2.3.2. Newton method for Navier-Stokes steady equations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-method-for-navier-stokes-steady-equations">44.2.2.3.2. Newton method for Navier-Stokes steady equations</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.1.2.4. Modal analysis of the steady state flow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.2.2.4. Modal analysis of the steady state flow</a></li>
 </ul>
 </li>
 </ul>
@@ -702,7 +703,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="incompressible-flow-on-the-backward-facing-step">
-<span id="system-theory-modal-non-modal-stability-ns-backward-facing-step"></span><h1><span class="section-number">44.1. </span>Incompressible flow on the backward facing step<a class="headerlink" href="#incompressible-flow-on-the-backward-facing-step" title="Permalink to this heading">#</a></h1>
+<span id="system-theory-modal-non-modal-stability-ns-backward-facing-step"></span><h1><span class="section-number">44.2. </span>Incompressible flow on the backward facing step<a class="headerlink" href="#incompressible-flow-on-the-backward-facing-step" title="Permalink to this heading">#</a></h1>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
 Contents<div class="sd-summary-down docutils">
@@ -721,9 +722,9 @@ Contents<div class="sd-summary-down docutils">
 </ul>
 </div>
 </details><div class="section" id="mathematical-formulation-of-the-problem">
-<h2><span class="section-number">44.1.1. </span>Mathematical formulation of the problem<a class="headerlink" href="#mathematical-formulation-of-the-problem" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">44.2.1. </span>Mathematical formulation of the problem<a class="headerlink" href="#mathematical-formulation-of-the-problem" title="Permalink to this heading">#</a></h2>
 <div class="section" id="steady-state">
-<h3><span class="section-number">44.1.1.1. </span>Steady state<a class="headerlink" href="#steady-state" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.1.1. </span>Steady state<a class="headerlink" href="#steady-state" title="Permalink to this heading">#</a></h3>
 <div class="math notranslate nohighlight">
 \[\begin{split}\left\{ \begin{aligned}
   &amp; \left( \mathbf{U} \cdot \nabla \right) \mathbf{U} - \frac{1}{\rm Re} \nabla^2 \mathbf{U} + \nabla P = \mathbf{0} \\
@@ -734,7 +735,7 @@ Contents<div class="sd-summary-down docutils">
 \[\mathbf{U}\Big|_{S_{\rm inflow}} = \mathbf{U}_i \quad , \quad \mathbf{U}\Big|_{S_{\rm wall}} = \mathbf{0} \quad , \quad \frac{1}{\rm Re} \left( \hat{\mathbf{n}} \cdot \nabla \mathbf{U} - P \hat{\mathbf{n}} \right) \Big|_{S_N} = \mathbf{0}\]</div>
 </div>
 <div class="section" id="linearized-equations">
-<h3><span class="section-number">44.1.1.2. </span>Linearized equations<a class="headerlink" href="#linearized-equations" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.1.2. </span>Linearized equations<a class="headerlink" href="#linearized-equations" title="Permalink to this heading">#</a></h3>
 <p><strong>Time domain.</strong></p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\left\{ \begin{aligned}
@@ -758,7 +759,7 @@ Contents<div class="sd-summary-down docutils">
 \[\dots\]</div>
 </div>
 <div class="section" id="modal-stability-analyses">
-<h3><span class="section-number">44.1.1.3. </span>Modal stability analyses<a class="headerlink" href="#modal-stability-analyses" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.1.3. </span>Modal stability analyses<a class="headerlink" href="#modal-stability-analyses" title="Permalink to this heading">#</a></h3>
 <p>The free-response of the linear system is governed by its spectral decomposition. …</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\left\{ \begin{aligned}
@@ -769,7 +770,7 @@ Contents<div class="sd-summary-down docutils">
 \[\widetilde{\mathbf{u}}_i\Big|_{S_{\rm inflow}} = \mathbf{0} \quad , \quad \widetilde{\mathbf{u}}_i\Big|_{S_{\rm wall}} = \mathbf{0} \quad , \quad \frac{1}{\rm Re} \left( \hat{\mathbf{n}} \cdot \nabla \widetilde{\mathbf{u}}_i - \widetilde{p}_i \hat{\mathbf{n}} \right) \Big|_{S_N} = \mathbf{0}\]</div>
 </div>
 <div class="section" id="non-modal-response-stability-analyses">
-<h3><span class="section-number">44.1.1.4. </span>Non-modal response stability analyses<a class="headerlink" href="#non-modal-response-stability-analyses" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.1.4. </span>Non-modal response stability analyses<a class="headerlink" href="#non-modal-response-stability-analyses" title="Permalink to this heading">#</a></h3>
 <p>For asymptotically stable steady states, those with <span class="math notranslate nohighlight">\(\max\{\text{Re}\{s_i\}\} &lt; 0\)</span>, non-modal response stability analyses deal with the amplification of disturbances.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\left\{ \begin{aligned}
@@ -781,9 +782,9 @@ Contents<div class="sd-summary-down docutils">
 </div>
 </div>
 <div class="section" id="numerical-methods">
-<h2><span class="section-number">44.1.2. </span>Numerical methods<a class="headerlink" href="#numerical-methods" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">44.2.2. </span>Numerical methods<a class="headerlink" href="#numerical-methods" title="Permalink to this heading">#</a></h2>
 <div class="section" id="import-libraries">
-<h3><span class="section-number">44.1.2.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.2.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h3>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -810,7 +811,7 @@ Contents<div class="sd-summary-down docutils">
 </div>
 </div>
 <div class="section" id="mesh">
-<h3><span class="section-number">44.1.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -868,7 +869,7 @@ Info    : 1667 nodes 3338 elements
 </details>
 </div>
 <div class="section" id="mesh-inspection">
-<h4><span class="section-number">44.1.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">44.2.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -928,7 +929,7 @@ domain
 </div>
 </div>
 <div class="section" id="data-handling">
-<h4><span class="section-number">44.1.2.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">44.2.2.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h4>
 <p>Build a useful dict, to prescribe boundary conditions with <span class="math notranslate nohighlight">\(\mathbb{P}_2\)</span> elements. <strong>todo</strong> These operations should be moved into classes and routines…</p>
 <div class="cell tag_hide-output tag_hide-input docutils container">
 <details class="hide above-input">
@@ -959,9 +960,9 @@ domain
 </div>
 </div>
 <div class="section" id="steady-state-solution">
-<h3><span class="section-number">44.1.2.3. </span>Steady-state solution<a class="headerlink" href="#steady-state-solution" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.2.3. </span>Steady-state solution<a class="headerlink" href="#steady-state-solution" title="Permalink to this heading">#</a></h3>
 <div class="section" id="solution-of-the-stokes-problem">
-<h4><span class="section-number">44.1.2.3.1. </span>Solution of the Stokes problem<a class="headerlink" href="#solution-of-the-stokes-problem" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">44.2.2.3.1. </span>Solution of the Stokes problem<a class="headerlink" href="#solution-of-the-stokes-problem" title="Permalink to this heading">#</a></h4>
 <p>Stokes problem is a linear problem, and thus it has only one solution if the problem is well-defined. For low-<span class="math notranslate nohighlight">\(\rm Re\)</span> incompressible flows, the solution of Stokes problem can be used as the initial guess of Newton’s method for the solution of Navier-Stokes problem.</p>
 <p>For moderate-<span class="math notranslate nohighlight">\(\rm Re\)</span> flows, the solution of the Stokes problem can be far enough from the solution of the Navier-Stokes problem that Newton’s method doesn’t converge.</p>
 <div class="cell tag_hide-input docutils container">
@@ -992,7 +993,7 @@ domain
 </details>
 </div>
 <div class="section" id="finding-indices-and-computing-values-of-the-boundary-conditions">
-<h5><span class="section-number">44.1.2.3.1.1. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h5>
+<h5><span class="section-number">44.2.2.3.1.1. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h5>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1032,7 +1033,7 @@ domain
 </div>
 </div>
 <div class="section" id="fem-equations">
-<h5><span class="section-number">44.1.2.3.1.2. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h5>
+<h5><span class="section-number">44.2.2.3.1.2. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h5>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1106,7 +1107,7 @@ domain
 </div>
 </div>
 <div class="section" id="results">
-<h5><span class="section-number">44.1.2.3.1.3. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h5>
+<h5><span class="section-number">44.2.2.3.1.3. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h5>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1165,7 +1166,7 @@ domain
 </div>
 </div>
 <div class="section" id="newton-method-for-navier-stokes-steady-equations">
-<h4><span class="section-number">44.1.2.3.2. </span>Newton method for Navier-Stokes steady equations<a class="headerlink" href="#newton-method-for-navier-stokes-steady-equations" title="Permalink to this heading">#</a></h4>
+<h4><span class="section-number">44.2.2.3.2. </span>Newton method for Navier-Stokes steady equations<a class="headerlink" href="#newton-method-for-navier-stokes-steady-equations" title="Permalink to this heading">#</a></h4>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1284,7 +1285,7 @@ Iteration 10
 </div>
 </div>
 <div class="section" id="modal-analysis-of-the-steady-state-flow">
-<h3><span class="section-number">44.1.2.4. </span>Modal analysis of the steady state flow<a class="headerlink" href="#modal-analysis-of-the-steady-state-flow" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">44.2.2.4. </span>Modal analysis of the steady state flow<a class="headerlink" href="#modal-analysis-of-the-steady-state-flow" title="Permalink to this heading">#</a></h3>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -1427,12 +1428,12 @@ Iteration 10
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="modal-nonmodal-stability.html"
+       href="modal-nonmodal-ns-cylinder.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">44. </span>Modal and Non-modal Stability</p>
+        <p class="prev-next-title"><span class="section-number">44.1. </span>Incompressible flow arounda a cylinder</p>
       </div>
     </a>
     <a class="right-next"
@@ -1459,31 +1460,31 @@ Iteration 10
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation-of-the-problem">44.1.1. Mathematical formulation of the problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state">44.1.1.1. Steady state</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-equations">44.1.1.2. Linearized equations</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-stability-analyses">44.1.1.3. Modal stability analyses</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-stability-analyses">44.1.1.4. Non-modal response stability analyses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation-of-the-problem">44.2.1. Mathematical formulation of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state">44.2.1.1. Steady state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-equations">44.2.1.2. Linearized equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-stability-analyses">44.2.1.3. Modal stability analyses</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-stability-analyses">44.2.1.4. Non-modal response stability analyses</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-methods">44.1.2. Numerical methods</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">44.1.2.1. Import libraries</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">44.1.2.2. Mesh</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">44.1.2.2.1. Mesh inspection</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">44.1.2.2.2. Data handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-methods">44.2.2. Numerical methods</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">44.2.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">44.2.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">44.2.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">44.2.2.2.2. Data handling</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-solution">44.1.2.3. Steady-state solution</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-the-stokes-problem">44.1.2.3.1. Solution of the Stokes problem</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">44.1.2.3.1.1. Finding indices and computing values of the boundary conditions</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">44.1.2.3.1.2. FEM equations</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#results">44.1.2.3.1.3. Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-solution">44.2.2.3. Steady-state solution</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-the-stokes-problem">44.2.2.3.1. Solution of the Stokes problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">44.2.2.3.1.1. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">44.2.2.3.1.2. FEM equations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#results">44.2.2.3.1.3. Results</a></li>
 </ul>
 </li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-method-for-navier-stokes-steady-equations">44.1.2.3.2. Newton method for Navier-Stokes steady equations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-method-for-navier-stokes-steady-equations">44.2.2.3.2. Newton method for Navier-Stokes steady equations</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.1.2.4. Modal analysis of the steady state flow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.2.2.4. Modal analysis of the steady state flow</a></li>
 </ul>
 </li>
 </ul>
