@@ -69,6 +69,8 @@ const thebe_selector_input = "pre"
 const thebe_selector_output = ".output, .cell_output"
 </script>
     <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch/pde/fem-2d-stokes-steady';</script>
     <link rel="shortcut icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -634,7 +636,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
 </div></div>
       
     </div>
@@ -650,6 +654,39 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation">59.6.1. Mathematical formulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-formulation">59.6.1.1. Strong formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation">59.6.1.2. Weak formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">59.6.1.3. Finite element method</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions">59.6.1.4. Boundary conditions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">59.6.2. Example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.6.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.6.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.6.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.6.2.2.2. Data handling</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.6.2.3. Inputs: forcing and boundary conditions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.6.2.3.1. Finding indices and computing values of the boundary conditions</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.6.2.4. FEM equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#global-matrix-assembly">59.6.2.4.1. Global matrix assembly</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#system-partition-and-solution">59.6.2.4.2. System partition and solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.6.2.5. Results</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -661,7 +698,375 @@ document.write(`
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="stokes-problem">
 <span id="pde-fem-nd-stokes"></span><h1><span class="section-number">59.6. </span>Stokes problem<a class="headerlink" href="#stokes-problem" title="Permalink to this heading">#</a></h1>
-<p>…</p>
+<div class="section" id="mathematical-formulation">
+<h2><span class="section-number">59.6.1. </span>Mathematical formulation<a class="headerlink" href="#mathematical-formulation" title="Permalink to this heading">#</a></h2>
+<div class="section" id="strong-formulation">
+<h3><span class="section-number">59.6.1.1. </span>Strong formulation<a class="headerlink" href="#strong-formulation" title="Permalink to this heading">#</a></h3>
+<p>The unsteady Stokes problem is governed by the PDEs</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+&amp; \partial_t \mathbf{u} - \nabla \cdot \left( \nu \nabla \mathbf{u} \right) + \nabla P = \mathbf{f} \\
+&amp; \nabla \cdot \mathbf{u} = 0
+\end{aligned}\right.\end{split}\]</div>
+<p>supplied with proper boundary and initial conditions. The stationary problem immediately reads</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+&amp; - \nabla \cdot \left( \nu \nabla \mathbf{u} \right) + \nabla P = \mathbf{f} \\
+&amp; \nabla \cdot \mathbf{u} = 0 \ ,
+\end{aligned}\right.\end{split}\]</div>
+<p>with no need for initial conditions.</p>
+<p><strong>Some remarks.</strong> Maybe an introduction to Stokes and N-S equations could be a good idea, to introduce the problem, show some remarks, and link them to numerical schemes for the solution (i.e. pressure as a projector using fractional-step algorithms, like Chorin method, alternatively solving an elliptical equation for the pressure field and a parabolic equation for the velocity field)</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+Diffusion term and viscous stress<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The Laplacian term comes from the divergence of the viscous stress, that for an incompressible Newtonian fluid reads <span class="math notranslate nohighlight">\(\mathbb{S} = \mu \left( \nabla \mathbf{u} + \nabla^T \mathbf{u} \right)\)</span>, whose Cartesian components read <span class="math notranslate nohighlight">\(S_{ij} = \mu \left( \partial_i u_j + \partial_j u_i \right)\)</span>. For fluids with uniform properties (and thus the dynamic viscoisty coefficient <span class="math notranslate nohighlight">\(\mu\)</span> is independent from space), the divergence of the viscous stress tensor is</p>
+<div class="math notranslate nohighlight">
+\[ \left[ \nabla \cdot \mathbb{S} \right]_j = \mu \partial_i \left( \partial_i u_j + \partial_j u_i \right) = \mu \left[ \nabla^2 \mathbf{u} + \nabla ( \nabla \cdot \mathbf{u} ) \right]_j \ ,\]</div>
+<p class="sd-card-text">that reduces to <span class="math notranslate nohighlight">\(\mu \nabla^2 \mathbf{u}\)</span> for incompressible flows.</p>
+<p class="sd-card-text">The implementation of the diffusion term induces the expression of the natural boundary conditions, as a result of the integration by parts. The implementation of the viscous terms as the divergence of the viscous stress tensor naturally provides the stress on the boundary,</p>
+<div class="math notranslate nohighlight">
+\[-\int_{\Omega} \mathbf{v} \cdot \left( \nabla \cdot \mathbb{S} - \nabla P \right) = \int_{\Omega} \nabla \mathbf{v} : \mathbb{S} - \int_{\Omega} \nabla \cdot \mathbf{v} \, P + \oint_{\partial \Omega} \mathbf{v} \cdot \mathbf{t}_{\hat{\mathbf{n}}} \ ,\]</div>
+<p class="sd-card-text">with <span class="math notranslate nohighlight">\(\mathbf{t}_{\hat{\mathbf{n}}} = \hat{\mathbf{n}} \cdot \mathbb{T}\)</span>, with the stress tensor <span class="math notranslate nohighlight">\(\mathbb{T} = -P \mathbb{I} + \mathbb{S}\)</span>.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+Compatibility condition, if <span class="math notranslate nohighlight">\(\ \partial \Omega = S_D\)</span><div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">If Dirichlet boundary condition is assigned on the entire boundary of the domain, <span class="math notranslate nohighlight">\(S_D = \partial \Omega\)</span>, then incompressibility constraint inside the boundary forces a <strong>compatibility condition</strong> on the velocity on the boundary,</p>
+<div class="math notranslate nohighlight">
+\[0 = \int_{\Omega} \nabla \cdot \mathbf{u} = \oint_{\partial \Omega}\hat{\mathbf{n}} \cdot \mathbf{u} \ ,\]</div>
+<p class="sd-card-text">i.e. the velocity on the boundary, <span class="math notranslate nohighlight">\(\mathbf{u}|_{\partial \Omega} = \mathbf{u}_d\)</span>, needs to satisfy the compatibility condition</p>
+<div class="math notranslate nohighlight">
+\[\oint_{\partial \Omega} \mathbf{u}_d \cdot \hat{\mathbf{n}} = 0 \ .\]</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+Pressure as a Lagrange multiplier to prescribe incompressibility<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Incompressibility constraint breaks the thermodynamics apart. Pressure field loses its thermodynamic nature and acts as a Lagrange multiplier to prescribe incompressibility constraint.</p>
+<p class="sd-card-text"><strong>Link:</strong> <a class="reference external" href="https://physics.stackexchange.com/q/735232">Physics Stack Exchange. Answer to: NS equations. Operator P projects any vector field onto its divergence-free part</a>.</p>
+</div>
+</details></div>
+<div class="section" id="weak-formulation">
+<h3><span class="section-number">59.6.1.2. </span>Weak formulation<a class="headerlink" href="#weak-formulation" title="Permalink to this heading">#</a></h3>
+<p>Find <span class="math notranslate nohighlight">\((\mathbf{u}, P) \in V_{\mathbf{u}} \times V_{P}\)</span> s.t.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+ &amp; \int_\Omega \mathbf{v} \cdot \partial_t \mathbf{u} + \int_{\Omega} \nu \nabla \mathbf{v} : \nabla \mathbf{u} - \int_\Omega  \nabla \cdot \mathbf{v} \, P = \int_\Omega \mathbf{v} \cdot \mathbf{f} + \oint_{\partial \Omega} \mathbf{v} \cdot \left( \nu \hat{\mathbf{n}} \nabla \mathbf{u} - P \hat{\mathbf{n}} \right) \\
+ &amp; \int_{\Omega} q \nabla \cdot \mathbf{u} = 0
+\end{aligned} \right.\end{split}\]</div>
+<p>holds for <span class="math notranslate nohighlight">\(\forall (\mathbf{v}, q) \in V_{\mathbf{v}} \times V_{q}\)</span>, where the pairs of <span class="math notranslate nohighlight">\(u\)</span>- and <span class="math notranslate nohighlight">\(v\)</span>-spaces, and <span class="math notranslate nohighlight">\(P\)</span>- and <span class="math notranslate nohighlight">\(q\)</span>-spaces are closely related except for the boundary conditions on Dirichlet boundary.</p>
+</div>
+<div class="section" id="finite-element-method">
+<h3><span class="section-number">59.6.1.3. </span>Finite element method<a class="headerlink" href="#finite-element-method" title="Permalink to this heading">#</a></h3>
+</div>
+<div class="section" id="boundary-conditions">
+<h3><span class="section-number">59.6.1.4. </span>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Permalink to this heading">#</a></h3>
+</div>
+</div>
+<div class="section" id="example">
+<h2><span class="section-number">59.6.2. </span>Example<a class="headerlink" href="#example" title="Permalink to this heading">#</a></h2>
+<div class="section" id="import-libraries">
+<h3><span class="section-number">59.6.2.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">matplotlib.tri</span> <span class="k">as</span> <span class="nn">mtri</span>
+
+<span class="kn">from</span> <span class="nn">mesh.examples</span> <span class="kn">import</span> <span class="n">GmshTri</span>
+<span class="kn">from</span> <span class="nn">fem.p1p2_mesh</span> <span class="kn">import</span> <span class="n">TriMesh</span>
+<span class="kn">from</span> <span class="nn">fem.p1p2_fem_matrices</span> <span class="kn">import</span> <span class="n">assemble_stokes_p1p2</span><span class="p">,</span> <span class="n">assemble_rhs</span>
+<span class="kn">from</span> <span class="nn">fem.boundary_conditions</span> <span class="kn">import</span> <span class="n">solve_dirichlet_partitioned</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="mesh">
+<h3><span class="section-number">59.6.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
+
+<span class="n">mesh_label</span> <span class="o">=</span> <span class="s2">&quot;backward-facing step&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc&#39;</span><span class="p">:</span> <span class="mf">.02</span> <span class="p">}</span>
+<span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
+<span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
+<span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+
+<span class="c1">#&gt; Convert to P1-P2 mesh</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">TriMesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 20%] Meshing curve 2 (Line)
+Info    : [ 40%] Meshing curve 3 (Line)
+Info    : [ 60%] Meshing curve 4 (Line)
+Info    : [ 70%] Meshing curve 5 (Line)
+Info    : [ 90%] Meshing curve 6 (Line)
+Info    : Done meshing 1D (Wall 0.00196941s, CPU 0.002364s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Delaunay)
+Info    : Done meshing 2D (Wall 0.0403463s, CPU 0.040672s)
+Info    : 1667 nodes 3338 elements
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="mesh-inspection">
+<h4><span class="section-number">59.6.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
+<span class="c1"># while all the others entities collect the borders of the domain</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39;])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
+<span class="n">boundary_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">bkey</span> <span class="ow">in</span> <span class="n">boundary_keys</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">bkey</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">bkey</span> <span class="o">==</span> <span class="s2">&quot;domain&quot;</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">physical_entities</span><span class="p">[</span><span class="n">bkey</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">physical_entities</span><span class="p">[</span><span class="n">bkey</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">bkey</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Delaunay Mesh (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>walls
+outflow
+inflow
+domain
+</pre></div>
+</div>
+<img alt="../../_images/a0f2b933658f3cdc70f5b7d9c4bd8749e3e6fdd358015d7eef5b2396deae51e6.png" src="../../_images/a0f2b933658f3cdc70f5b7d9c4bd8749e3e6fdd358015d7eef5b2396deae51e6.png" />
+</div>
+</div>
+</div>
+<div class="section" id="data-handling">
+<h4><span class="section-number">59.6.2.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h4>
+<p>Build a useful dict, to prescribe boundary conditions with <span class="math notranslate nohighlight">\(\mathbb{P}_2\)</span> elements. <strong>todo</strong> These operations should be moved into classes and routines…</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Dict associating labels with node ids. &quot;domain&quot; label is removed from this dict</span>
+<span class="n">p2_bnd_nodes_entity</span> <span class="o">=</span> <span class="p">{</span> <span class="n">entity</span><span class="p">:</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_boundary_dofs</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">entity</span><span class="o">=</span><span class="n">entity</span><span class="p">,</span> <span class="n">marker_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="p">}</span>
+<span class="n">p2_bnd_nodes_entity</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;domain&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 6461, 6462, 6463], shape=(6464,))
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="inputs-forcing-and-boundary-conditions">
+<h3><span class="section-number">59.6.2.3. </span>Inputs: forcing and boundary conditions<a class="headerlink" href="#inputs-forcing-and-boundary-conditions" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Define params</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="mf">100.</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;nu&quot;</span><span class="p">:</span> <span class="n">nu</span> <span class="p">}</span>
+
+<span class="c1">#&gt; Define forcing and boundary conditions</span>
+<span class="c1"># Boundary conditions:</span>
+<span class="c1"># - walls (y = 0, y = 1): no-slip u_x = 0, u_y = 0</span>
+<span class="c1"># - inflow (x = 0): parabolic profile u_x = 4 * y * (1 - y), u_y = 0</span>
+<span class="c1"># - outflow (x = 2): natural zero-traction boundary condition</span>
+<span class="n">wall_nodes</span> <span class="o">=</span> <span class="n">p2_bnd_nodes_entity</span><span class="p">[</span><span class="s2">&quot;walls&quot;</span><span class="p">]</span>
+<span class="n">inflow_nodes</span> <span class="o">=</span> <span class="n">p2_bnd_nodes_entity</span><span class="p">[</span><span class="s2">&quot;inflow&quot;</span><span class="p">]</span>
+<span class="n">y_inflow</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">p2_nodes</span><span class="p">[</span><span class="n">inflow_nodes</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">y_step</span><span class="p">,</span> <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">y_inflow</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y_inflow</span><span class="p">)</span>
+<span class="n">ux_inflow</span> <span class="o">=</span> <span class="p">(</span> <span class="n">y_inflow</span> <span class="o">-</span> <span class="n">y_step</span> <span class="p">)</span> <span class="o">*</span> <span class="p">(</span> <span class="n">H</span> <span class="o">-</span> <span class="n">y_inflow</span> <span class="p">)</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">/</span> <span class="p">(</span> <span class="n">H</span> <span class="o">-</span> <span class="n">y_step</span> <span class="p">)</span><span class="o">**</span><span class="mi">2</span>  <span class="c1"># for backward-facing step</span>
+<span class="c1"># ux_inflow = y_inflow * ( H - y_inflow ) * 4 / H**2  # for channel</span>
+<span class="n">ux_walls</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wall_nodes</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="finding-indices-and-computing-values-of-the-boundary-conditions">
+<h4><span class="section-number">59.6.2.3.1. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_pts_2</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">p2_nodes</span><span class="p">)</span>
+<span class="n">n_pts</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+
+<span class="n">dirichlet_dofs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">wall_nodes</span><span class="p">,</span>
+        <span class="n">n_pts_2</span> <span class="o">+</span> <span class="n">wall_nodes</span><span class="p">,</span>
+        <span class="n">inflow_nodes</span><span class="p">,</span>
+        <span class="n">n_pts_2</span> <span class="o">+</span> <span class="n">inflow_nodes</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="n">dirichlet_vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">ux_walls</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wall_nodes</span><span class="p">)),</span>
+        <span class="n">ux_inflow</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">inflow_nodes</span><span class="p">)),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+
+<span class="c1"># get unique values, even for nodes at extreme points of sides, belonging to two</span>
+<span class="c1"># sides of the boundary</span>
+<span class="n">dirichlet_unique_dofs</span><span class="p">,</span> <span class="n">first_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">dirichlet_dofs</span><span class="p">,</span> <span class="n">return_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dirichlet_unique_vals</span> <span class="o">=</span> <span class="n">dirichlet_vals</span><span class="p">[</span><span class="n">first_idx</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="fem-equations">
+<h3><span class="section-number">59.6.2.4. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h3>
+<div class="section" id="global-matrix-assembly">
+<h4><span class="section-number">59.6.2.4.1. </span>Global matrix assembly<a class="headerlink" href="#global-matrix-assembly" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Assemble FEM matrices and RHS</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">assemble_stokes_p1p2</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
+<span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span> <span class="o">+</span> <span class="n">n_pts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="system-partition-and-solution">
+<h4><span class="section-number">59.6.2.4.2. </span>System partition and solution<a class="headerlink" href="#system-partition-and-solution" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># old implementation</span>
+<span class="k">def</span> <span class="nf">apply_dirichlet</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">dof_indices</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Enforce Dirichlet boundary conditions strongly on a CSR matrix.&quot;&quot;&quot;</span>
+    <span class="n">A_lil</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">tolil</span><span class="p">()</span>
+    <span class="n">rhs_mod</span> <span class="o">=</span> <span class="n">rhs</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">dof</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dof_indices</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+        <span class="n">A_lil</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">dof</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">dof</span><span class="p">]</span>
+        <span class="n">A_lil</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">dof</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span>
+        <span class="n">rhs_mod</span><span class="p">[</span><span class="n">dof</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+
+    <span class="c1"># Eliminate column contributions for symmetry/clean conditioning</span>
+    <span class="n">A_csr</span> <span class="o">=</span> <span class="n">A_lil</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">dof_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dof_indices</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">A_csr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">dof_set</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">r</span><span class="p">],</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">dof_set</span><span class="p">:</span>
+                <span class="n">rhs_mod</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">-=</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">rhs_mod</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+                <span class="n">A_csr</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">A_csr</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">A_csr</span><span class="p">,</span> <span class="n">rhs_mod</span>
+    
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">scipy.sparse.linalg</span> <span class="k">as</span> <span class="nn">spla</span>
+
+<span class="c1">#&gt; Prescribe boundary conditions</span>
+<span class="n">A_bc</span><span class="p">,</span> <span class="n">rhs_bc</span> <span class="o">=</span> <span class="n">apply_dirichlet</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">dirichlet_unique_dofs</span><span class="p">,</span> <span class="n">dirichlet_unique_vals</span><span class="p">)</span>
+
+<span class="c1">#&gt; Solve the linear system</span>
+<span class="n">sol</span> <span class="o">=</span> <span class="n">spla</span><span class="o">.</span><span class="n">spsolve</span><span class="p">(</span><span class="n">A_bc</span><span class="p">,</span> <span class="n">rhs_bc</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="results">
+<h3><span class="section-number">59.6.2.5. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Retrieve solution</span>
+<span class="n">ux</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[:</span><span class="n">n_pts_2</span><span class="p">]</span>
+<span class="n">uy</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="n">n_pts_2</span> <span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">]</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">:</span> <span class="p">]</span>
+<span class="n">speed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">triang</span> <span class="o">=</span> <span class="n">mtri</span><span class="o">.</span><span class="n">Triangulation</span><span class="p">(</span><span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">d_quiver</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="n">im0</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">speed</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[::</span><span class="n">d_quiver</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[::</span><span class="n">d_quiver</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ux</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">:</span><span class="n">d_quiver</span><span class="p">],</span> <span class="n">uy</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">:</span><span class="n">d_quiver</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.0025</span><span class="p">)</span>
+<span class="c1"># axes[0].plot(mesh.p2_nodes[inflow_nodes,0], mesh.p2_nodes[inflow_nodes,1], &#39;o&#39;)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Stokes Flow (nu=</span><span class="si">{</span><span class="n">nu</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles): Speed &amp; Vectors&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;|u|&quot;</span><span class="p">)</span>
+
+<span class="n">im1</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Pressure Field p&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;p&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/391abac2d9b9fd5ac2cc696257d0cae3fd7925f2f8bdf4ae42382da67697b36a.png" src="../../_images/391abac2d9b9fd5ac2cc696257d0cae3fd7925f2f8bdf4ae42382da67697b36a.png" />
+</div>
+</div>
+</div>
+</div>
 </div>
 
     <script type="text/x-thebe-config">
@@ -718,6 +1123,45 @@ document.write(`
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation">59.6.1. Mathematical formulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-formulation">59.6.1.1. Strong formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation">59.6.1.2. Weak formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">59.6.1.3. Finite element method</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions">59.6.1.4. Boundary conditions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">59.6.2. Example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">59.6.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">59.6.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">59.6.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">59.6.2.2.2. Data handling</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-forcing-and-boundary-conditions">59.6.2.3. Inputs: forcing and boundary conditions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">59.6.2.3.1. Finding indices and computing values of the boundary conditions</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">59.6.2.4. FEM equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#global-matrix-assembly">59.6.2.4.1. Global matrix assembly</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#system-partition-and-solution">59.6.2.4.2. System partition and solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#results">59.6.2.5. Results</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
