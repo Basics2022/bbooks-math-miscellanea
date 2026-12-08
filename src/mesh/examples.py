@@ -335,10 +335,17 @@ def _build_cylinder_in_channel_mesh(**params):
     geo = gmsh.model.geo
     
     # Parameters
-    L, H = 4., 1.
-    cx, cy, r = 1.2, .5, .2
-    lc_wall, lc_cyl, lc_far = .06, .02, .1
-    
+    L = params.get("L", 1.0)
+    H = params.get("H", 1.0)
+
+    cx = params.get("cx", 1.2)
+    cy = params.get("cy",  .5)
+    r  = params.get("r" ,  .2)
+
+    lc_wall = params.get("lc_wall", .06)
+    lc_cyl  = params.get("lc_cyl" , .02)
+    lc_far  = params.get("lc_far" , .1 )
+
     # Outer channel vertices and sides
     p1 = geo.addPoint(0.0, 0.0, 0.0, lc_wall)
     p2 = geo.addPoint(L,   0.0, 0.0, lc_wall)
