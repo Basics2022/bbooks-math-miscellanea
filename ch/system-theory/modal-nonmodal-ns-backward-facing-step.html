@@ -1,0 +1,1543 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>44.1. Incompressible flow on the backward facing step &#8212; basics - math</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
+  <script src="../../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
+
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js"></script>
+    <script src="https://cdn.plot.ly/plotly-lates.min.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script src="../../_static/giscus.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch/system-theory/modal-nonmodal-ns-backward-facing-step';</script>
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="45. Introduction to control methods" href="../control/intro.html" />
+    <link rel="prev" title="44. Modal and Non-modal Stability" href="modal-nonmodal-stability.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JPXX63Z3XR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JPXX63Z3XR');
+</script>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="basics - math - Home"/>
+    <script>document.write(`<img src="../../_static/logo-dark.svg" class="logo__image only-dark" alt="basics - math - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Linear Algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/intro.html">1. Introduction to Linear Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/matrices.html">2. Matrices</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../linear-algebra/matrix-factorization.html">3. Matrix factorizations</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/schur.html">3.3. Schur decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/cholesky.html">3.4. Cholesky decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/jordan.html">3.5. Jordan normal form</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/svd.html">3.6. Singular Value Decomposition</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/linear-systems.html">4. Linear Systems</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../linear-algebra/spectral.html">5. Spectral decomposition</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/spectral-symmetric.html">5.1. Spectral decomposition of symmetric matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra/spectral-sensitivity.html">5.2. Sensitivity of spectral decomposition</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-algebra/cayley-hamilton.html">6. Cayley-Hamilton theorem</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Multivariable Calculus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../multivariable/intro.html">7. Introduction to multi-variable calculus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multivariable/interchange-operators.html">8. Interchanging operators</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Differential Geometry</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../differential-geometry/intro.html">9. Introduction to Differential Geometry</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/curves.html">9.1. Curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/surfaces.html">9.2. Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../differential-geometry/curvature.html">9.3. Curvature</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Vector and Tensor Algebra and Calculus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/algebra.html">10. Tensor Algebra</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean.html">11. Tensor Calculus in Euclidean Spaces</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean-cartesian.html">11.5. Tensor Calculus in Euclidean Spaces - Cartesian coordinates in <span class="math notranslate nohighlight">\(E^3\)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean-cylindrical.html">11.6. Tensor Calculus in Euclidean Spaces - cylindrical coordinates in <span class="math notranslate nohighlight">\(E^3\)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tensor-algebra-calculus/calculus-euclidean-spherical.html">11.7. Tensor Calculus in Euclidean Spaces - Spehrical coordinates in <span class="math notranslate nohighlight">\(E^3\)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/tensor-invariants.html">12. Tensor Invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/algebra-rotation-tensors.html">13. Unitary and rotation tensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/algebra-isotropic-tensors.html">14. Isotropic Tensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/time-derivative-of-integrals.html">15. Time derivative of integrals over moving domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tensor-algebra-calculus/calculus-identities.html">16. Calculus identities</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../functional-analysis/intro.html">17. Introduction to Functional Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../functional-analysis/dirac-delta.html">18. Dirac’s delta</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Complex Calculus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../complex/algebra.html">19. Complex Algebra</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../complex/analysis.html">20. Complex Analysis</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../complex/series.html">20.5. Sequences and Series in the Complex Field</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../complex/laplace.html">21. Laplace Transform</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../complex/laplace-def-thm.html">21.1. Definition and Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/laplace-applications.html">21.2. Applications of Laplace Transform</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../complex/fourier.html">22. Fourier Transforms</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-series.html">22.1. Fourier Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-transform.html">22.2. Fourier Transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-transforms.html">22.3. Relations between Fourier transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complex/fourier-practice.html">22.4. Practice on Fourier analysis on finite-time discrete-time signal</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../complex/z-transform.html">23. Z-transform</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Approximation of Functions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../function-approx/intro.html">24. Introduction to function approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-approx/lagrange-interp.html">25. Lagrange interpolation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Calculus of Variations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../calculus-variations/intro.html">26. Introduction to Calculus of Variations</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../calculus-variations/basics.html">26.1. Basics of calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calculus-variations/examples.html">26.2. Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calculus-variations/extra.html">26.3. Extra</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Ordinary Differential Equations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ode/intro.html">27. Introduction to Ordinary Differential Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/linear-equations.html">28. Linear equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/ode-linear-systems.html">29. Linear systems</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ode/integration-schemes.html">30. Integration schemes for Cauchy problems</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-9"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-foundations.html">30.1. Foundations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-common.html">30.2. Families of integration methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-stability.html">30.3. Stability of integration schemes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-simplectic.html">30.4. Simplectic integrators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/integration-schemes-energy-conservation.html">30.5. Energy conservation of integration schemes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ode/time-integration-mechanical-systems.html">30.6. Time-integration of a mechanical system</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">System Theory</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">31. Introduction to System Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lti.html">32. Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coordinate-transformation.html">33. Coordinate transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lti-response.html">34. LTI system response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lti-stability-and-feedback.html">35. LTI: stability and feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="observability-detectability.html">36. Observability and Detectability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllability-reachability.html">37. Reachability and Controllability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="realizations.html">38. State-space realizations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kalman-decomposition.html">39. Kalman decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lyapunov-equation.html">40. Lyapunov equation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="order-reduction.html">41. Order reduction of dynamical systems</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-10"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="order-reduction-balanced-truncation.html">41.1. Balanced truncation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shape-filter.html">42. Shape filter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time-delay-pade.html">43. Padé approximation of time delay</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="modal-nonmodal-stability.html">44. Modal and Non-modal Stability</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">44.1. Incompressible flow on the backward facing step</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Control Theory</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../control/intro.html">45. Introduction to control methods</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../control/closed-loop-requirements-performance.html">46. Closed-loop control: requirements and performance</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-12"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../control/closed-loop-requirements-performance-siso-stability.html">46.1. Stability (SISO)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/closed-loop-requirements-performance-siso-ref-tracking.html">46.2. Reference tracking (SISO)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../control/frequency-domain.html">47. Frequency domain control</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../control/optimal-control.html">48. Optimal control</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-13"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../control/optimal-control-full-state.html">48.1. Full-state feedback</a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-14"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-full-state-general-ode.html">48.1.1. Generic ODE without exogenous inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-full-state-linear.html">48.1.2. Linear system without exogenous inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-full-state-linear-infinite-time.html">48.1.3. Linear system without exogenous inputs - infinite time horizon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-full-state-old.html">48.2. Full-state feedback (OLD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-margins.html">48.3. Phase and gain margin of optimal control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-observer-stochastic.html">48.4. Optimal observer for stochastic disturbance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-observer-deterministic.html">48.5. Optimal observer for deterministic disturbances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-output.html">48.6. Sub-optimal control for output feedback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-regulator-observer.html">48.7. Combination of controller and observer</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../control/optimal-control-ref-tracking.html">48.8. Optimal control for reference tracking</a><input class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-15"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../control/optimal-control-ref-tracking-example.html">48.8.3. Example of optimal control for tracking reference input</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../control/kalman.html">48.9. Kalman filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/hjb.html">48.10. Hamilton Bellman Jacobi equation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../control/pole-placement.html">49. Pole placement</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../control/examples.html">50. Examples</a><input class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-16"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-first-order-ref-tracking.html">50.1. First order system - Reference tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-first-order-with-time-delay-ref-tracking.html">50.2. First order system w/ time delay - Reference tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-inverted-pendulum.html">50.3. Inverted pendulum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-inverted-pendulum-cart.html">50.4. Inverted pendulum on a cart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../control/optimal-control-inverted-pendulum-cart-only-force.html">50.5. Inverted pendulum on a cart - only force actuation</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Partial Differential Equations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../pde/intro.html">51. Introduction to Partial Differential Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pde/elliptic.html">52. Elliptic equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pde/parabolic.html">53. Parabolic equations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../pde/hyperbolic.html">54. Hyperbolic equations</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-17"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-intro.html">54.1. Hyperbolic problems and conservation laws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-dimensions.html">54.2. Hyperbolic problems - dimensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-1d-scalar-linear.html">54.3. Scalar linear equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-1d-vector-linear.html">54.4. Linear vector equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-1d-scalar-nonlinear.html">54.5. Scalar non-linear equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/characteristics.html">54.6. Method of characteristics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-1d-boundary-conditions.html">54.7. Boundary conditions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../pde/hyperbolic-nd.html">54.8. Hyperbolic problems in multi-dimensional domains</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-18"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pde/hyperbolic-nd-draft.html">54.8.1. General hyperbolic problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pde/hyperbolic-nd-psys.html">54.8.2. P-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pde/hyperbolic-nd-euler.html">54.8.3. Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pde/hyperbolic-nd-shallow-water.html">54.8.4. Shallow water</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-riemann-pb.html">54.9. Riemann problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-entropy.html">54.10. Physical solution in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-convexity.html">54.11. Convexity in hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/hyperbolic-non-convex.html">54.12. Non-convex hyperbolic problems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pde/nc.html">55. Navier-Cauchy equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pde/ns.html">56. Navier-Stokes equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pde/ale.html">57. Arbitrary Lagrangian-Eulerian description</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Numerical Methods for PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../pde/numerics.html">58. Introduction to numerical methods for PDEs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../pde/fem.html">59. Finite Element Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pde/function_spaces_and_well_posedness.html">59.1. Function Spaces and Well-Posedness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fem-poisson-1d.html">59.2. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fem-nd-introduction.html">59.3. Introduction to FEM in multi-dimensional domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fem-2d-poisson-steady.html">59.4. Poisson problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fem-2d-advection-diffusion-reaction-steady.html">59.5. Advection-diffusion-reaction problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fem-stokes-navier-stokes-intro.html">59.6. Introduction to Stokes and Navier-Stokes problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fem-2d-stokes-steady.html">59.7. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fem-2d-navier-stokes-steady.html">59.8. Navier-Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/navier_stokes_P2P1_cilindro.html">59.9. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../pde/fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-20"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fvm-poisson-1d.html">60.1. 1-dimensional Poisson equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fvm-hyperbolic-pde.html">60.2. FVM for hyperbolic problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pde/fvm-hyperbolic-bc.html">60.3. Boundary conditions in hyperbolic problems</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../pde/fvm-hyperbolic-examples.html">60.4. Examples of FVM for hyperbolic problems</a><input class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-21"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pde/psys-1d.html">60.4.1. 1-dimensional P-system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pde/euler-1d.html">60.4.2. 1-dimensional Euler equations for Perfect Ideal Gas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pde/euler-quasi-1d.html">60.4.3. Quasi 1-dimensional Euler equations for Perfect Ideal Gas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pde/euler-1d-ale-piston.html">60.4.4. 1-dimensional Euler equations for Perfect Ideal Gas on moving mesh (ALE)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pde/bem.html">61. Boundary Element Method</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Boundary Methods for PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../pde/bem-poisson-helmholtz-waves.html">62. Green’s function method</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Optimization</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../optimization/intro.html">63. Optimization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../rl/intro.html">64. Introduction to Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp.html">65. Markov Processes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp_sol_dp_lp.html">66. Methods of solution of MPD: DP and LP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp_sol_rl.html">67. Methods of solution of MPD: RL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/mdp_large_continuous.html">68. Large or Continuous MDPs</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Basics2022/bbooks-math-miscellanea/blob/master/ch/system-theory/modal-nonmodal-ns-backward-facing-step.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Basics2022/bbooks-math-miscellanea" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Basics2022/bbooks-math-miscellanea/edit/main/ch/system-theory/modal-nonmodal-ns-backward-facing-step.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Basics2022/bbooks-math-miscellanea/issues/new?title=Issue%20on%20page%20%2Fch/system-theory/modal-nonmodal-ns-backward-facing-step.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/ch/system-theory/modal-nonmodal-ns-backward-facing-step.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Incompressible flow on the backward facing step</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation-of-the-problem">44.1.1. Mathematical formulation of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state">44.1.1.1. Steady state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-equations">44.1.1.2. Linearized equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-stability-analyses">44.1.1.3. Modal stability analyses</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-stability-analyses">44.1.1.4. Non-modal response stability analyses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-methods">44.1.2. Numerical methods</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">44.1.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">44.1.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">44.1.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">44.1.2.2.2. Data handling</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-solution">44.1.2.3. Steady-state solution</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-the-stokes-problem">44.1.2.3.1. Solution of the Stokes problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">44.1.2.3.1.1. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">44.1.2.3.1.2. FEM equations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#results">44.1.2.3.1.3. Results</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-method-for-navier-stokes-steady-equations">44.1.2.3.2. Newton method for Navier-Stokes steady equations</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.1.2.4. Modal analysis of the steady state flow</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <div class="tex2jax_ignore mathjax_ignore section" id="incompressible-flow-on-the-backward-facing-step">
+<span id="system-theory-modal-non-modal-stability-ns-backward-facing-step"></span><h1><span class="section-number">44.1. </span>Incompressible flow on the backward facing step<a class="headerlink" href="#incompressible-flow-on-the-backward-facing-step" title="Permalink to this heading">#</a></h1>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+Contents<div class="sd-summary-down docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
+<div class="sd-summary-up docutils">
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
+</summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text"><strong>Mathematical formulation of the problem.</strong> Steady state solution of the NS problem. Linear analyses (both modal and non-modal) of the steady state.</p></li>
+<li><p class="sd-card-text"><strong>Numerical method.</strong> FEM for the solution of the PDEs</p>
+<ul>
+<li><p class="sd-card-text"><strong>Steady-state flow.</strong> Solve steady NS equations using Newton’s method</p></li>
+<li></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><div class="section" id="mathematical-formulation-of-the-problem">
+<h2><span class="section-number">44.1.1. </span>Mathematical formulation of the problem<a class="headerlink" href="#mathematical-formulation-of-the-problem" title="Permalink to this heading">#</a></h2>
+<div class="section" id="steady-state">
+<h3><span class="section-number">44.1.1.1. </span>Steady state<a class="headerlink" href="#steady-state" title="Permalink to this heading">#</a></h3>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  &amp; \left( \mathbf{U} \cdot \nabla \right) \mathbf{U} - \frac{1}{\rm Re} \nabla^2 \mathbf{U} + \nabla P = \mathbf{0} \\
+  &amp; \nabla \cdot\mathbf{U} = 0
+\end{aligned} \right.\end{split}\]</div>
+<p>supplied with proper boundary conditions. As an example, let’s assume that the boundary conditions are</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{U}\Big|_{S_{\rm inflow}} = \mathbf{U}_i \quad , \quad \mathbf{U}\Big|_{S_{\rm wall}} = \mathbf{0} \quad , \quad \frac{1}{\rm Re} \left( \hat{\mathbf{n}} \cdot \nabla \mathbf{U} - P \hat{\mathbf{n}} \right) \Big|_{S_N} = \mathbf{0}\]</div>
+</div>
+<div class="section" id="linearized-equations">
+<h3><span class="section-number">44.1.1.2. </span>Linearized equations<a class="headerlink" href="#linearized-equations" title="Permalink to this heading">#</a></h3>
+<p><strong>Time domain.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  &amp; \partial_t \mathbf{u} + \left( \mathbf{u} \cdot \nabla \right) \mathbf{U} + \left( \mathbf{U} \cdot \nabla \right) \mathbf{u} - \frac{1}{\rm Re} \nabla^2 \mathbf{u} + \nabla p = \mathbf{0} \\
+  &amp; \nabla \cdot\mathbf{u} = 0
+\end{aligned} \right.\end{split}\]</div>
+<p>supplied with proper boundary conditions. As an example, let’s assume there’s no perturbation on the free boundary, but there could be some pertubration on the inflow <span class="math notranslate nohighlight">\(S_{\rm inflow}\)</span> (e.g. incoming perturbations), or on the wall <span class="math notranslate nohighlight">\(S_{\rm wall}\)</span> (e.g. zero frequency perturbation at wall, from geometrical imperfection or jet control),</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{u}\Big|_{S_{\rm inflow}} = \mathbf{u}_i \quad , \quad \mathbf{u}\Big|_{S_{\rm wall}} = \mathbf{u}_{\rm wall} \quad , \quad \frac{1}{\rm Re} \left( \hat{\mathbf{n}} \cdot \nabla \mathbf{u} - p \hat{\mathbf{n}} \right) \Big|_{S_N} = \mathbf{0}\]</div>
+<p>The discrete counter-part of this problem can be written as a linear system</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} \mathbf{B}_{uu} &amp; \mathbf{B}_{ud} \\ \mathbf{B}_{du} &amp; \mathbf{B}_{dd} \end{bmatrix} \dfrac{d}{dt} \begin{bmatrix} \mathbf{x}_u \\ \mathbf{x}_d \end{bmatrix} + \begin{bmatrix} \mathbf{A}_{uu} &amp; \mathbf{A}_{ud} \\ \mathbf{A}_{du} &amp; \mathbf{A}_{dd} \end{bmatrix} \begin{bmatrix} \mathbf{x}_u \\ \mathbf{x}_d \end{bmatrix} = \begin{bmatrix} \mathbf{f}_u \\ \mathbf{f}_d \end{bmatrix} \ ,\end{split}\]</div>
+<p>with known <span class="math notranslate nohighlight">\(\mathbf{f}_u(t)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{x}_d (t)\)</span>. System partitioning reads</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+  \mathbf{B}_{uu} \dot{\mathbf{x}}_u + \mathbf{A}_{uu} \mathbf{x}_u &amp; = \mathbf{f}_u - \mathbf{B}_{ud} \dot{\mathbf{x}}_d - \mathbf{A}_{ud} \mathbf{x}_d \\
+  \mathbf{f}_d &amp; = \mathbf{B}_{d,:} \, \dot{\mathbf{x}} + \mathbf{A}_{d,:} \, \mathbf{x}
+\end{aligned}\end{split}\]</div>
+<p><strong>Laplace or Fourier domains.</strong> Usually, stability to non-zero initial perturbations or (analogously) to impulsive forces is studied in Laplace domain. For asymptotically stable systems, the linear response of the system can be studied in Fourier domain, providing harmonic and stochastic response of the system.</p>
+<div class="math notranslate nohighlight">
+\[\dots\]</div>
+</div>
+<div class="section" id="modal-stability-analyses">
+<h3><span class="section-number">44.1.1.3. </span>Modal stability analyses<a class="headerlink" href="#modal-stability-analyses" title="Permalink to this heading">#</a></h3>
+<p>The free-response of the linear system is governed by its spectral decomposition. …</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  &amp; s_i \widetilde{\mathbf{u}}_i + \left( \widetilde{\mathbf{u}}_i \cdot \nabla \right) \mathbf{U} + \left( \mathbf{U} \cdot \nabla \right) \widetilde{\mathbf{u}}_i - \frac{1}{\rm Re} \nabla^2 \widetilde{\mathbf{u}}_i + \nabla \widetilde{p}_i = \mathbf{0} \\
+  &amp; \nabla \cdot \widetilde{\mathbf{u}}_i = 0
+\end{aligned} \right.\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\widetilde{\mathbf{u}}_i\Big|_{S_{\rm inflow}} = \mathbf{0} \quad , \quad \widetilde{\mathbf{u}}_i\Big|_{S_{\rm wall}} = \mathbf{0} \quad , \quad \frac{1}{\rm Re} \left( \hat{\mathbf{n}} \cdot \nabla \widetilde{\mathbf{u}}_i - \widetilde{p}_i \hat{\mathbf{n}} \right) \Big|_{S_N} = \mathbf{0}\]</div>
+</div>
+<div class="section" id="non-modal-response-stability-analyses">
+<h3><span class="section-number">44.1.1.4. </span>Non-modal response stability analyses<a class="headerlink" href="#non-modal-response-stability-analyses" title="Permalink to this heading">#</a></h3>
+<p>For asymptotically stable steady states, those with <span class="math notranslate nohighlight">\(\max\{\text{Re}\{s_i\}\} &lt; 0\)</span>, non-modal response stability analyses deal with the amplification of disturbances.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  &amp; i \omega \widetilde{\mathbf{u}} + \left( \widetilde{\mathbf{u}} \cdot \nabla \right) \mathbf{U} + \left( \mathbf{U} \cdot \nabla \right) \widetilde{\mathbf{u}} - \frac{1}{\rm Re} \nabla^2 \widetilde{\mathbf{u}} + \nabla \widetilde{p} = \mathbf{0} \\
+  &amp; \nabla \cdot \widetilde{\mathbf{u}} = 0
+\end{aligned} \right.\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\widetilde{\mathbf{u}}_i\Big|_{S_{\rm inflow}} = \mathbf{u}_{\rm inflow} \quad , \quad \widetilde{\mathbf{u}}_i\Big|_{S_{\rm wall}} = \mathbf{u}_{\rm wall} \quad , \quad \frac{1}{\rm Re} \left( \hat{\mathbf{n}} \cdot \nabla \widetilde{\mathbf{u}}_i - \widetilde{p}_i \hat{\mathbf{n}} \right) \Big|_{S_N} = \mathbf{0}\]</div>
+</div>
+</div>
+<div class="section" id="numerical-methods">
+<h2><span class="section-number">44.1.2. </span>Numerical methods<a class="headerlink" href="#numerical-methods" title="Permalink to this heading">#</a></h2>
+<div class="section" id="import-libraries">
+<h3><span class="section-number">44.1.2.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h3>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">matplotlib.tri</span> <span class="k">as</span> <span class="nn">mtri</span>
+
+<span class="kn">from</span> <span class="nn">mesh.examples</span> <span class="kn">import</span> <span class="n">GmshTri</span>
+<span class="kn">from</span> <span class="nn">fem.p1p2_mesh</span> <span class="kn">import</span> <span class="n">TriMesh</span>
+<span class="kn">from</span> <span class="nn">fem.p1p2_fem_matrices</span> <span class="kn">import</span> <span class="n">assemble_stokes_p1p2</span><span class="p">,</span> \
+                                  <span class="n">assemble_linearized_navier_stokes_p1p2</span><span class="p">,</span> \
+                                  <span class="n">assemble_mass_matrix</span><span class="p">,</span> \
+                                  <span class="n">assemble_advection_matrix</span><span class="p">,</span> \
+                                  <span class="n">assemble_rhs</span>
+<span class="kn">from</span> <span class="nn">fem.boundary_conditions</span> <span class="kn">import</span> <span class="n">solve_dirichlet_partitioned</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="section" id="mesh">
+<h3><span class="section-number">44.1.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
+<span class="n">mesh_label</span> <span class="o">=</span> <span class="s2">&quot;backward-facing step&quot;</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc&#39;</span><span class="p">:</span> <span class="mf">.02</span> <span class="p">}</span>
+<span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
+<span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
+<span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+
+<span class="c1">#&gt; Convert to P1-P2 mesh</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">TriMesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 20%] Meshing curve 2 (Line)
+Info    : [ 40%] Meshing curve 3 (Line)
+Info    : [ 60%] Meshing curve 4 (Line)
+Info    : [ 70%] Meshing curve 5 (Line)
+Info    : [ 90%] Meshing curve 6 (Line)
+Info    : Done meshing 1D (Wall 0.00226291s, CPU 0.002041s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Delaunay)
+Info    : Done meshing 2D (Wall 0.0472755s, CPU 0.046226s)
+Info    : 1667 nodes 3338 elements
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="section" id="mesh-inspection">
+<h4><span class="section-number">44.1.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
+<span class="c1"># while all the others entities collect the borders of the domain</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Labels of the physical entities: labels of the sections of the boundary + &#39;domain&#39;:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Labels of the physical entities: labels of the sections of the boundary + &#39;domain&#39;:
+dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39;])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
+<span class="n">boundary_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">bkey</span> <span class="ow">in</span> <span class="n">boundary_keys</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">bkey</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">bkey</span> <span class="o">==</span> <span class="s2">&quot;domain&quot;</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">physical_entities</span><span class="p">[</span><span class="n">bkey</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">physical_entities</span><span class="p">[</span><span class="n">bkey</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">bkey</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Delaunay Mesh (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>walls
+outflow
+inflow
+domain
+</pre></div>
+</div>
+<img alt="../../_images/a0f2b933658f3cdc70f5b7d9c4bd8749e3e6fdd358015d7eef5b2396deae51e6.png" src="../../_images/a0f2b933658f3cdc70f5b7d9c4bd8749e3e6fdd358015d7eef5b2396deae51e6.png" />
+</div>
+</div>
+</div>
+<div class="section" id="data-handling">
+<h4><span class="section-number">44.1.2.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h4>
+<p>Build a useful dict, to prescribe boundary conditions with <span class="math notranslate nohighlight">\(\mathbb{P}_2\)</span> elements. <strong>todo</strong> These operations should be moved into classes and routines…</p>
+<div class="cell tag_hide-output tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Dict associating labels with node ids. &quot;domain&quot; label is removed from this dict</span>
+<span class="n">p2_bnd_nodes_entity</span> <span class="o">=</span> <span class="p">{</span> <span class="n">entity</span><span class="p">:</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_boundary_dofs</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">entity</span><span class="o">=</span><span class="n">entity</span><span class="p">,</span> <span class="n">marker_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="p">}</span>
+<span class="n">p2_bnd_nodes_entity</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;domain&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 6461, 6462, 6463], shape=(6464,))
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="section" id="steady-state-solution">
+<h3><span class="section-number">44.1.2.3. </span>Steady-state solution<a class="headerlink" href="#steady-state-solution" title="Permalink to this heading">#</a></h3>
+<div class="section" id="solution-of-the-stokes-problem">
+<h4><span class="section-number">44.1.2.3.1. </span>Solution of the Stokes problem<a class="headerlink" href="#solution-of-the-stokes-problem" title="Permalink to this heading">#</a></h4>
+<p>Stokes problem is a linear problem, and thus it has only one solution if the problem is well-defined. For low-<span class="math notranslate nohighlight">\(\rm Re\)</span> incompressible flows, the solution of Stokes problem can be used as the initial guess of Newton’s method for the solution of Navier-Stokes problem.</p>
+<p>For moderate-<span class="math notranslate nohighlight">\(\rm Re\)</span> flows, the solution of the Stokes problem can be far enough from the solution of the Navier-Stokes problem that Newton’s method doesn’t converge.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Define params</span>
+<span class="n">Reynolds</span> <span class="o">=</span> <span class="mf">100.</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">Reynolds</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;nu&quot;</span><span class="p">:</span> <span class="n">nu</span> <span class="p">}</span>
+
+<span class="c1">#&gt; Define forcing and boundary conditions</span>
+<span class="c1"># Boundary conditions:</span>
+<span class="c1"># - walls (y = 0, y = 1): no-slip u_x = 0, u_y = 0</span>
+<span class="c1"># - inflow (x = 0): parabolic profile u_x = 4 * y * (1 - y), u_y = 0</span>
+<span class="c1"># - outflow (x = 2): natural zero-traction boundary condition</span>
+<span class="n">wall_nodes</span> <span class="o">=</span> <span class="n">p2_bnd_nodes_entity</span><span class="p">[</span><span class="s2">&quot;walls&quot;</span><span class="p">]</span>
+<span class="n">inflow_nodes</span> <span class="o">=</span> <span class="n">p2_bnd_nodes_entity</span><span class="p">[</span><span class="s2">&quot;inflow&quot;</span><span class="p">]</span>
+<span class="n">y_inflow</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">p2_nodes</span><span class="p">[</span><span class="n">inflow_nodes</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">y_step</span><span class="p">,</span> <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">y_inflow</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y_inflow</span><span class="p">)</span>
+<span class="n">ux_inflow</span> <span class="o">=</span> <span class="p">(</span> <span class="n">y_inflow</span> <span class="o">-</span> <span class="n">y_step</span> <span class="p">)</span> <span class="o">*</span> <span class="p">(</span> <span class="n">H</span> <span class="o">-</span> <span class="n">y_inflow</span> <span class="p">)</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">/</span> <span class="p">(</span> <span class="n">H</span> <span class="o">-</span> <span class="n">y_step</span> <span class="p">)</span><span class="o">**</span><span class="mi">2</span>  <span class="c1"># for backward-facing step</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="section" id="finding-indices-and-computing-values-of-the-boundary-conditions">
+<h5><span class="section-number">44.1.2.3.1.1. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h5>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_pts_2</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">p2_nodes</span><span class="p">)</span>
+<span class="n">n_pts</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+
+<span class="n">dirichlet_dofs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">inflow_nodes</span><span class="p">,</span>
+        <span class="n">n_pts_2</span> <span class="o">+</span> <span class="n">inflow_nodes</span><span class="p">,</span>
+        <span class="n">wall_nodes</span><span class="p">,</span>
+        <span class="n">n_pts_2</span> <span class="o">+</span> <span class="n">wall_nodes</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="n">dirichlet_vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">ux_inflow</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">inflow_nodes</span><span class="p">)),</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wall_nodes</span><span class="p">)),</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wall_nodes</span><span class="p">)),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+
+<span class="c1"># get unique values, even for nodes at extreme points of sides, belonging to two</span>
+<span class="c1"># sides of the boundary</span>
+<span class="n">dirichlet_unique_dofs</span><span class="p">,</span> <span class="n">first_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">dirichlet_dofs</span><span class="p">,</span> <span class="n">return_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dirichlet_unique_vals</span> <span class="o">=</span> <span class="n">dirichlet_vals</span><span class="p">[</span><span class="n">first_idx</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="section" id="fem-equations">
+<h5><span class="section-number">44.1.2.3.1.2. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h5>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Assemble FEM matrices and RHS</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">assemble_stokes_p1p2</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
+<span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span> <span class="o">+</span> <span class="n">n_pts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># old implementation</span>
+<span class="k">def</span> <span class="nf">apply_dirichlet</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">dof_indices</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Enforce Dirichlet boundary conditions strongly on a CSR matrix.&quot;&quot;&quot;</span>
+    <span class="n">A_lil</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">tolil</span><span class="p">()</span>
+    <span class="n">rhs_mod</span> <span class="o">=</span> <span class="n">rhs</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">dof</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dof_indices</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+        <span class="n">A_lil</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">dof</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">dof</span><span class="p">]</span>
+        <span class="n">A_lil</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">dof</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span>
+        <span class="n">rhs_mod</span><span class="p">[</span><span class="n">dof</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+
+    <span class="c1"># Eliminate column contributions for symmetry/clean conditioning</span>
+    <span class="n">A_csr</span> <span class="o">=</span> <span class="n">A_lil</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">dof_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dof_indices</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">A_csr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">dof_set</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">r</span><span class="p">],</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">dof_set</span><span class="p">:</span>
+                <span class="n">rhs_mod</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">-=</span> <span class="n">A_csr</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">rhs_mod</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+                <span class="n">A_csr</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">A_csr</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">A_csr</span><span class="p">,</span> <span class="n">rhs_mod</span>
+    
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">scipy.sparse.linalg</span> <span class="k">as</span> <span class="nn">spla</span>
+
+<span class="c1">#&gt; Prescribe boundary conditions</span>
+<span class="n">A_bc</span><span class="p">,</span> <span class="n">rhs_bc</span> <span class="o">=</span> <span class="n">apply_dirichlet</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">dirichlet_unique_dofs</span><span class="p">,</span> <span class="n">dirichlet_unique_vals</span><span class="p">)</span>
+
+<span class="c1">#&gt; Solve the linear system</span>
+<span class="n">sol_stokes</span> <span class="o">=</span> <span class="n">spla</span><span class="o">.</span><span class="n">spsolve</span><span class="p">(</span><span class="n">A_bc</span><span class="p">,</span> <span class="n">rhs_bc</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="section" id="results">
+<h5><span class="section-number">44.1.2.3.1.3. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h5>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Retrieve solution</span>
+<span class="n">ux</span> <span class="o">=</span> <span class="n">sol_stokes</span><span class="p">[:</span><span class="n">n_pts_2</span><span class="p">]</span>
+<span class="n">uy</span> <span class="o">=</span> <span class="n">sol_stokes</span><span class="p">[</span><span class="n">n_pts_2</span> <span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">]</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">sol_stokes</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">:</span> <span class="p">]</span>
+<span class="n">vel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">triang</span> <span class="o">=</span> <span class="n">mtri</span><span class="o">.</span><span class="n">Triangulation</span><span class="p">(</span><span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">d_quiver</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="n">im0</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">vel</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[::</span><span class="n">d_quiver</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[::</span><span class="n">d_quiver</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ux</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">:</span><span class="n">d_quiver</span><span class="p">],</span> <span class="n">uy</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">:</span><span class="n">d_quiver</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.0025</span><span class="p">)</span>
+<span class="c1"># axes[0].plot(mesh.p2_nodes[inflow_nodes,0], mesh.p2_nodes[inflow_nodes,1], &#39;o&#39;)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Stokes Flow (nu=</span><span class="si">{</span><span class="n">nu</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles): Speed &amp; Vectors&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;|u|&quot;</span><span class="p">)</span>
+
+<span class="n">im1</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Pressure Field p&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;p&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../../_images/ed75397d48f2ff5fd2b218270ee4f15cab453a6f34912e654936df5b0afd2222.png" src="../../_images/ed75397d48f2ff5fd2b218270ee4f15cab453a6f34912e654936df5b0afd2222.png" />
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="newton-method-for-navier-stokes-steady-equations">
+<h4><span class="section-number">44.1.2.3.2. </span>Newton method for Navier-Stokes steady equations<a class="headerlink" href="#newton-method-for-navier-stokes-steady-equations" title="Permalink to this heading">#</a></h4>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
+<span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-9</span>
+<span class="n">max_iter</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="k">def</span> <span class="nf">eval_res</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">sol</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mf">1e-8</span>
+
+<span class="n">sol</span> <span class="o">=</span> <span class="n">sol_stokes</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">eval_res</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">sol</span><span class="p">)</span>
+<span class="nb">iter</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">nu</span> <span class="o">=</span> <span class="mf">.01</span>
+<span class="n">params</span><span class="p">[</span><span class="s2">&quot;nu&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nu</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">eval_res</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">sol</span><span class="p">)</span>
+<span class="nb">iter</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="p">(</span> <span class="n">res</span> <span class="o">&gt;</span> <span class="n">tol</span> <span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span> <span class="nb">iter</span> <span class="o">&lt;</span> <span class="n">max_iter</span> <span class="p">):</span>
+
+    <span class="n">vel_old_x</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[:</span><span class="n">n_pts_2</span><span class="p">]</span>
+    <span class="n">vel_old_y</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="n">n_pts_2</span><span class="p">:</span><span class="mi">2</span><span class="o">*</span><span class="n">n_pts_2</span><span class="p">]</span>
+
+    <span class="n">vel_old</span> <span class="o">=</span> <span class="p">(</span> <span class="n">vel_old_x</span><span class="p">,</span> <span class="n">vel_old_y</span> <span class="p">)</span>
+
+    <span class="n">params</span><span class="p">[</span><span class="s2">&quot;vel&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vel_old</span>
+
+    <span class="c1">#&gt; Matrix of the linearized problem</span>
+    <span class="n">A_ns_lin</span> <span class="o">=</span> <span class="n">assemble_linearized_navier_stokes_p1p2</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
+
+    <span class="c1">#&gt; RHS of linearized problem in Newton iteration ( g + (u^old · nabla) u^old )</span>
+    <span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span> <span class="o">+</span> <span class="n">n_pts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">assemble_advection_matrix</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">vel_old</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">quad_order</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">rhs</span><span class="p">[:</span><span class="n">n_pts_2</span><span class="p">]</span> <span class="o">=</span> <span class="n">C</span> <span class="o">@</span> <span class="n">vel_old_x</span>
+    <span class="n">rhs</span><span class="p">[</span><span class="n">n_pts_2</span><span class="p">:</span><span class="mi">2</span><span class="o">*</span><span class="n">n_pts_2</span><span class="p">]</span> <span class="o">=</span> <span class="n">C</span> <span class="o">@</span> <span class="n">vel_old_y</span>
+
+    <span class="c1">#&gt; Prescribe boundary conditions</span>
+    <span class="n">A_ns_lin_bc</span><span class="p">,</span> <span class="n">rhs_bc</span> <span class="o">=</span> <span class="n">apply_dirichlet</span><span class="p">(</span><span class="n">A_ns_lin</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">dirichlet_unique_dofs</span><span class="p">,</span> <span class="n">dirichlet_unique_vals</span><span class="p">)</span>
+
+    <span class="c1">#&gt; Solve the linear system</span>
+    <span class="n">sol</span> <span class="o">=</span> <span class="n">spla</span><span class="o">.</span><span class="n">spsolve</span><span class="p">(</span><span class="n">A_ns_lin_bc</span><span class="p">,</span> <span class="n">rhs_bc</span><span class="p">)</span>
+
+    <span class="n">res</span> <span class="o">=</span> <span class="n">eval_res</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">sol</span><span class="p">)</span>
+    <span class="nb">iter</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Iteration: </span><span class="si">{</span><span class="nb">iter</span><span class="si">}</span><span class="s2">, |Res|: </span><span class="si">{</span><span class="kc">None</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4
+Iteration 5
+Iteration 6
+Iteration 7
+Iteration 8
+Iteration 9
+Iteration 10
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Retrieve solution</span>
+<span class="n">ux</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[:</span><span class="n">n_pts_2</span><span class="p">]</span>
+<span class="n">uy</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="n">n_pts_2</span> <span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">]</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">:</span> <span class="p">]</span>
+<span class="n">speed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">)</span>
+
+<span class="n">triang</span> <span class="o">=</span> <span class="n">mtri</span><span class="o">.</span><span class="n">Triangulation</span><span class="p">(</span><span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">d_quiver</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="n">im0</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">speed</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[::</span><span class="n">d_quiver</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[::</span><span class="n">d_quiver</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ux</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">:</span><span class="n">d_quiver</span><span class="p">],</span> <span class="n">uy</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">:</span><span class="n">d_quiver</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.0025</span><span class="p">)</span>
+<span class="c1"># axes[0].plot(mesh.p2_nodes[inflow_nodes,0], mesh.p2_nodes[inflow_nodes,1], &#39;o&#39;)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Stokes Flow (nu=</span><span class="si">{</span><span class="n">nu</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles): Speed &amp; Vectors&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;|u|&quot;</span><span class="p">)</span>
+
+<span class="n">im1</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Pressure Field p&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;p&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../../_images/7942ee5095f68dfb1efdc0791eb7e1acb3bfee1cacaa86628758b756a11b5a6c.png" src="../../_images/7942ee5095f68dfb1efdc0791eb7e1acb3bfee1cacaa86628758b756a11b5a6c.png" />
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="modal-analysis-of-the-steady-state-flow">
+<h3><span class="section-number">44.1.2.4. </span>Modal analysis of the steady state flow<a class="headerlink" href="#modal-analysis-of-the-steady-state-flow" title="Permalink to this heading">#</a></h3>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">scipy.sparse</span> <span class="k">as</span> <span class="nn">sp</span>
+<span class="kn">from</span> <span class="nn">scipy.sparse.linalg</span> <span class="kn">import</span> <span class="n">eigs</span>
+
+<span class="n">params</span><span class="p">[</span><span class="s2">&quot;vel&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span> <span class="n">ux</span><span class="p">,</span> <span class="n">uy</span> <span class="p">)</span>
+
+<span class="c1">#&gt; Matrices of the linearized problem</span>
+<span class="n">A_ns_lin</span> <span class="o">=</span> <span class="n">assemble_linearized_navier_stokes_p1p2</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
+<span class="n">M1</span> <span class="o">=</span> <span class="n">assemble_mass_matrix</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">Zuu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">n_pts_2</span><span class="p">,</span> <span class="n">n_pts_2</span><span class="p">))</span>
+<span class="n">Zup</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">n_pts_2</span><span class="p">,</span> <span class="n">n_pts</span>  <span class="p">))</span>
+<span class="n">Zpu</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">n_pts</span>  <span class="p">,</span> <span class="n">n_pts_2</span><span class="p">))</span>
+<span class="n">Zpp</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">n_pts</span>  <span class="p">,</span> <span class="n">n_pts</span>  <span class="p">))</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">bmat</span><span class="p">([</span>
+    <span class="p">[</span>  <span class="n">M1</span><span class="p">,</span> <span class="n">Zuu</span><span class="p">,</span> <span class="n">Zup</span> <span class="p">],</span>
+    <span class="p">[</span> <span class="n">Zuu</span><span class="p">,</span>  <span class="n">M1</span><span class="p">,</span> <span class="n">Zup</span> <span class="p">],</span>
+    <span class="p">[</span> <span class="n">Zpu</span><span class="p">,</span> <span class="n">Zpu</span><span class="p">,</span> <span class="n">Zpp</span> <span class="p">]</span>
+<span class="p">])</span>
+
+<span class="c1">#&gt; Prescribe homogeneous boundary conditions, and partition matrices</span>
+<span class="n">d_dofs</span> <span class="o">=</span> <span class="n">dirichlet_unique_dofs</span>
+<span class="n">is_dirichlet</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">n_pts_2</span><span class="o">+</span><span class="n">n_pts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<span class="n">is_dirichlet</span><span class="p">[</span><span class="n">d_dofs</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">u_dofs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">is_dirichlet</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">A_csr</span> <span class="o">=</span> <span class="n">A_ns_lin</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+<span class="n">B_csr</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+<span class="n">A_uu</span> <span class="o">=</span> <span class="n">A_csr</span><span class="p">[</span><span class="n">u_dofs</span><span class="p">,:][:,</span><span class="n">u_dofs</span><span class="p">]</span>
+<span class="n">B_uu</span> <span class="o">=</span> <span class="n">B_csr</span><span class="p">[</span><span class="n">u_dofs</span><span class="p">,:][:,</span><span class="n">u_dofs</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Compute spectral decomposition of the problem</span>
+<span class="c1"># Use a set of shifts to evaluate Smallest magnitude w.r.t. the shift. Shift values on the imag axis</span>
+<span class="n">sigma_vec</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">.0</span><span class="p">,</span> <span class="mf">1.</span><span class="n">j</span><span class="p">,</span> <span class="mf">2.</span><span class="n">j</span> <span class="p">]</span>
+
+<span class="c1">#&gt; Solve A @ x = w * M @ x for the 10 largest-real part eigenvalues</span>
+<span class="c1"># Something strange in the eigs() routine. If you set sigma (shift), LM goes for SM, and viceversa</span>
+<span class="n">n_eigs</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">vals</span><span class="p">,</span> <span class="n">vecs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">sigma</span> <span class="ow">in</span> <span class="n">sigma_vec</span><span class="p">:</span>
+    <span class="n">vals1</span><span class="p">,</span> <span class="n">vecs1</span> <span class="o">=</span> <span class="n">eigs</span><span class="p">(</span><span class="o">-</span><span class="n">A_uu</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_eigs</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">B_uu</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;LM&quot;</span><span class="p">)</span>
+    <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals1</span><span class="p">)</span>
+    <span class="n">vecs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vecs1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Eigenvalues with largest real part&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Eigenvalues with largest real part
+[array([-0.54655358+0.j        , -0.72090285+0.j        ,
+       -1.05938238+0.j        , -1.37236915-1.04481532j,
+       -1.37236915+1.04481532j, -1.9303519 -0.78419991j,
+       -1.9303519 +0.78419991j, -2.2161813 +0.24359582j,
+       -2.2161813 -0.24359582j, -2.64840112-0.28488926j]), array([-0.54655358+0.j        , -0.72090285+0.j        ,
+       -1.37236915+1.04481532j, -1.05938238+0.j        ,
+       -1.9303519 +0.78419991j, -2.25123586+1.44755407j,
+       -2.2161813 +0.24359583j, -1.37236915-1.04481532j,
+       -2.2161813 -0.24359583j, -1.9303519 -0.78419991j]), array([-1.37236915+1.04481532j, -1.37236915-1.04481532j,
+       -2.25123586-1.44755407j, -2.25123586+1.44755407j,
+       -2.56598363-1.9830749j , -2.56598363+1.9830749j ,
+       -2.42778685-1.27277672j, -2.42778685+1.27277672j,
+       -1.9303519 -0.78419991j, -1.9303519 +0.78419991j])]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Re(s)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Im(s)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../../_images/26daab7cdd6bc15f44b040311af5419b69be015d9b2e46ac82ea719ba5b18694.png" src="../../_images/26daab7cdd6bc15f44b040311af5419b69be015d9b2e46ac82ea719ba5b18694.png" />
+</div>
+</div>
+</div>
+</div>
+</div>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python311",
+            path: "./ch/system-theory"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python311'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="modal-nonmodal-stability.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">44. </span>Modal and Non-modal Stability</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../control/intro.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">45. </span>Introduction to control methods</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-formulation-of-the-problem">44.1.1. Mathematical formulation of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state">44.1.1.1. Steady state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-equations">44.1.1.2. Linearized equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-stability-analyses">44.1.1.3. Modal stability analyses</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-stability-analyses">44.1.1.4. Non-modal response stability analyses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-methods">44.1.2. Numerical methods</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-libraries">44.1.2.1. Import libraries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh">44.1.2.2. Mesh</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-inspection">44.1.2.2.1. Mesh inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-handling">44.1.2.2.2. Data handling</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-solution">44.1.2.3. Steady-state solution</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-the-stokes-problem">44.1.2.3.1. Solution of the Stokes problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-indices-and-computing-values-of-the-boundary-conditions">44.1.2.3.1.1. Finding indices and computing values of the boundary conditions</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#fem-equations">44.1.2.3.1.2. FEM equations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#results">44.1.2.3.1.3. Results</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-method-for-navier-stokes-steady-equations">44.1.2.3.2. Newton method for Navier-Stokes steady equations</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.1.2.4. Modal analysis of the steady state flow</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By basics
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
