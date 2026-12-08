@@ -379,9 +379,10 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.3. Introduction to FEM in multi-dimensional domains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.4. Poisson problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.5. Advection-diffusion-reaction problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.6. Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.7. Navier-Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.8. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-stokes-navier-stokes-intro.html">59.6. Introduction to Stokes and Navier-Stokes problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.7. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.8. Navier-Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.9. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -630,16 +631,55 @@ document.write(`
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="finite-element-method">
 <span id="pde-fem"></span><h1><span class="section-number">59. </span>Finite Element Method<a class="headerlink" href="#finite-element-method" title="Permalink to this heading">#</a></h1>
+<p><strong>Foundations of FEM.</strong></p>
+<ul class="simple">
+<li><p>Strong and weak formulation of PDEs</p></li>
+<li><p>Function spaces and well-posedness of the weak formulation of the problem</p></li>
+<li><p>Galerkin projection and FE method</p></li>
+<li><p>FEM blueprint</p></li>
+</ul>
+<p><strong>First example.</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="fem-poisson-1d.html#pde-fem-poisson-1d"><span class="std std-ref">Poisson problem in 1-dimensional domain</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="fem-nd-introduction.html#pde-fem-nd-introduction"><span class="std std-ref"><strong>PDEs in multi-dimensional domains</strong></span></a>.</p>
+<ul class="simple">
+<li><p>Examples of linear problems:</p>
+<ul>
+<li><p>Poisson</p></li>
+<li><p>Unsteady heat equation</p></li>
+<li><p>Diffusion-advection-reaction problem</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="fem-stokes-navier-stokes-intro.html#pde-fem-stokes-navier-stokes-intro"><span class="std std-ref">Stokes and Navier-Stokes problems</span></a>:</p>
+<ul>
+<li><p>Stokes problem</p></li>
+<li><p>Navier-Stokes problem</p></li>
+</ul>
+</li>
+<li><p>Other problems:</p>
+<ul>
+<li><p>Boussinesq equations</p></li>
+<li><p>Navier-Cauchy equations of linear elasticity</p></li>
+</ul>
+</li>
+<li><p>Limits of FEM for hyperbolic equations and conservation laws</p>
+<ul>
+<li><p>…</p></li>
+<li><p>…</p></li>
+</ul>
+</li>
+</ul>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
-Examples<div class="sd-summary-down docutils">
+Further examples<div class="sd-summary-down docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
 <div class="sd-summary-up docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
 </summary><div class="sd-summary-content sd-card-body docutils">
 <ul class="simple">
 <li><p class="sd-card-text"><a class="reference external" href="https://basics2022.github.io/bbooks-physics-continuum-mechanics/ch/solids/small-displacements-fem-beams.html">Structural mechanics of linear beam structures</a></p></li>
-<li><p class="sd-card-text"><a class="reference internal" href="fem-poisson-1d.html#pde-fem-poisson-1d"><span class="std std-ref">Poisson equation, 1D</span></a></p></li>
+<li><p class="sd-card-text">…</p></li>
 </ul>
 </div>
 </details><div class="toctree-wrapper compound">

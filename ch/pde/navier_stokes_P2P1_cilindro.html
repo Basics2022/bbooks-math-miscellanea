@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>59.8. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1 &#8212; basics - math</title>
+    <title>59.9. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1 &#8212; basics - math</title>
   
   
   
@@ -76,7 +76,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="60. Finite Volume Method" href="fvm.html" />
-    <link rel="prev" title="59.7. Navier-Stokes problem" href="fem-2d-navier-stokes-steady.html" />
+    <link rel="prev" title="59.8. Navier-Stokes problem" href="fem-2d-navier-stokes-steady.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -381,9 +381,10 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="fem-nd-introduction.html">59.3. Introduction to FEM in multi-dimensional domains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fem-2d-poisson-steady.html">59.4. Poisson problem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.5. Advection-diffusion-reaction problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.6. Stokes problem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.7. Navier-Stokes problem</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">59.8. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-stokes-navier-stokes-intro.html">59.6. Introduction to Stokes and Navier-Stokes problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-stokes-steady.html">59.7. Stokes problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.8. Navier-Stokes problem</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">59.9. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="fvm.html">60. Finite Volume Method</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-19"><i class="fa-solid fa-chevron-down"></i></label><ul>
@@ -659,23 +660,23 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flusso-attorno-a-un-cilindro-in-un-canale-benchmark-dfg-di-schafer-turek-mesh-con-gmsh">59.8.1. Flusso attorno a un cilindro in un canale (benchmark DFG di Schäfer &amp; Turek), mesh con <strong>gmsh</strong></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#il-problema">59.8.2. Il problema</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installazione">59.8.3. 1. Installazione</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-con-gmsh">59.8.4. 2. Mesh con gmsh</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elementi-finiti-p2p1-isoparametrici">59.8.5. 3. Elementi finiti P2–P1 isoparametrici</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assemblaggio">59.8.6. 4. Assemblaggio</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#condizioni-al-contorno-e-forze-sul-cilindro">59.8.7. 5. Condizioni al contorno e forze sul cilindro</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-stazionario-2d-1-re-20-metodo-di-newton">59.8.8. 6. Caso stazionario 2D-1 (Re = 20): metodo di Newton</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizzazione">59.8.8.1. Visualizzazione</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flusso-attorno-a-un-cilindro-in-un-canale-benchmark-dfg-di-schafer-turek-mesh-con-gmsh">59.9.1. Flusso attorno a un cilindro in un canale (benchmark DFG di Schäfer &amp; Turek), mesh con <strong>gmsh</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#il-problema">59.9.2. Il problema</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installazione">59.9.3. 1. Installazione</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-con-gmsh">59.9.4. 2. Mesh con gmsh</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elementi-finiti-p2p1-isoparametrici">59.9.5. 3. Elementi finiti P2–P1 isoparametrici</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assemblaggio">59.9.6. 4. Assemblaggio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#condizioni-al-contorno-e-forze-sul-cilindro">59.9.7. 5. Condizioni al contorno e forze sul cilindro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-stazionario-2d-1-re-20-metodo-di-newton">59.9.8. 6. Caso stazionario 2D-1 (Re = 20): metodo di Newton</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizzazione">59.9.8.1. Visualizzazione</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-non-stazionario-2d-2-re-100-bdf2-semi-implicito">59.8.9. 7. Caso non stazionario 2D-2 (Re = 100): BDF2 semi-implicito</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vorticita-e-animazione-della-scia">59.8.9.1. Vorticità e animazione della scia</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-non-stazionario-2d-2-re-100-bdf2-semi-implicito">59.9.9. 7. Caso non stazionario 2D-2 (Re = 100): BDF2 semi-implicito</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vorticita-e-animazione-della-scia">59.9.9.1. Vorticità e animazione della scia</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#facoltativo-caso-2d-3-inflow-variabile-nel-tempo">59.8.10. 8. (Facoltativo) Caso 2D-3: inflow variabile nel tempo</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#possibili-estensioni">59.8.11. Possibili estensioni</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#facoltativo-caso-2d-3-inflow-variabile-nel-tempo">59.9.10. 8. (Facoltativo) Caso 2D-3: inflow variabile nel tempo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#possibili-estensioni">59.9.11. Possibili estensioni</a></li>
 </ul>
             </nav>
         </div>
@@ -688,7 +689,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="navierstokes-2d-con-elementi-finiti-taylorhood-p2p1">
-<h1><span class="section-number">59.8. </span>Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1<a class="headerlink" href="#navierstokes-2d-con-elementi-finiti-taylorhood-p2p1" title="Permalink to this heading">#</a></h1>
+<h1><span class="section-number">59.9. </span>Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1<a class="headerlink" href="#navierstokes-2d-con-elementi-finiti-taylorhood-p2p1" title="Permalink to this heading">#</a></h1>
 <p>This notebook has been built by Claude Opus 5.5, as a test of its current performance. I’d say no bad at all. Anyways, this script requires some <strong>checks</strong> (especially: forces acting on teh cylinder,…) that I still haven’t found time to do. It took approximately 40 mins. I asked a friend of mine, who has access to Claude pro. This is what I texted him (well, this is the translation as I wrote to him in Italian)</p>
 <blockquote>
 <div><p>ask Claude to write a colab with a finite element solver, P1-P2 elements for Navier-Stokes equations, building the mesh of a cylinder in a rectangular channel using gmsh. Set Reynolds numebr to 100, and ask to find the steady flow and discuss its stability.</p>
@@ -701,7 +702,7 @@ document.write(`
 <div><p>I’m writing a Colab notebook that uses gmsh to create the mesh of a cylinder in a channel (benchmark DFG, Schafer-Turek). The finite element solver uses Taylor-Hood P2-P1 elements, it’s written from scratch with numpy/scipy, for the steady case (Re=20) and for the unsteady flow with Von Karman wake (Re=100). Before delivering, I’ll execute the code here to test if it works.</p>
 </div></blockquote>
 <div class="section" id="flusso-attorno-a-un-cilindro-in-un-canale-benchmark-dfg-di-schafer-turek-mesh-con-gmsh">
-<h2><span class="section-number">59.8.1. </span>Flusso attorno a un cilindro in un canale (benchmark DFG di Schäfer &amp; Turek), mesh con <strong>gmsh</strong><a class="headerlink" href="#flusso-attorno-a-un-cilindro-in-un-canale-benchmark-dfg-di-schafer-turek-mesh-con-gmsh" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.1. </span>Flusso attorno a un cilindro in un canale (benchmark DFG di Schäfer &amp; Turek), mesh con <strong>gmsh</strong><a class="headerlink" href="#flusso-attorno-a-un-cilindro-in-un-canale-benchmark-dfg-di-schafer-turek-mesh-con-gmsh" title="Permalink to this heading">#</a></h2>
 <p>Questo notebook costruisce <strong>da zero</strong> (solo <code class="docutils literal notranslate"><span class="pre">numpy</span></code> + <code class="docutils literal notranslate"><span class="pre">scipy</span></code>) un solutore agli elementi finiti per le equazioni di Navier–Stokes incomprimibili:</p>
 <ul class="simple">
 <li><p><strong>mesh</strong>: generata con l’API Python di <code class="docutils literal notranslate"><span class="pre">gmsh</span></code>, triangoli quadratici a 6 nodi (i nodi a metà lato sul cilindro stanno sul cerchio esatto → elementi <strong>isoparametrici</strong>);</p></li>
@@ -724,7 +725,7 @@ document.write(`
 <p>⏱️ <em>Tempo di esecuzione completo su Colab: circa 10–15 minuti, quasi tutto nelle sezioni 7 e 8.</em></p>
 </div>
 <div class="section" id="il-problema">
-<h2><span class="section-number">59.8.2. </span>Il problema<a class="headerlink" href="#il-problema" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.2. </span>Il problema<a class="headerlink" href="#il-problema" title="Permalink to this heading">#</a></h2>
 <p>Nel dominio <span class="math notranslate nohighlight">\(\Omega = (0, 2.2)\times(0, 0.41)\setminus B_{0.05}(0.2, 0.2)\)</span> cerchiamo <span class="math notranslate nohighlight">\((\mathbf u, p)\)</span> tali che</p>
 <div class="math notranslate nohighlight">
 \[
@@ -758,7 +759,7 @@ $<span class="math notranslate nohighlight">\(
 La condizione <em>do-nothing</em> esce gratis dall’integrazione per parti: con l’uscita libera la pressione è determinata in modo unico (niente costante da fissare).</p>
 </div>
 <div class="section" id="installazione">
-<h2><span class="section-number">59.8.3. </span>1. Installazione<a class="headerlink" href="#installazione" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.3. </span>1. Installazione<a class="headerlink" href="#installazione" title="Permalink to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">gmsh</span></code> da pip ha bisogno di alcune librerie grafiche di sistema (anche se non apriamo finestre). In locale, fuori da Colab, di solito basta <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gmsh</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -794,7 +795,7 @@ La condizione <em>do-nothing</em> esce gratis dall’integrazione per parti: con
 </div>
 </div>
 <div class="section" id="mesh-con-gmsh">
-<h2><span class="section-number">59.8.4. </span>2. Mesh con gmsh<a class="headerlink" href="#mesh-con-gmsh" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.4. </span>2. Mesh con gmsh<a class="headerlink" href="#mesh-con-gmsh" title="Permalink to this heading">#</a></h2>
 <p>Geometria con il kernel <code class="docutils literal notranslate"><span class="pre">geo</span></code> di gmsh: il rettangolo e il cerchio diviso in <strong>4 archi</strong>, così i punti <span class="math notranslate nohighlight">\((0.15, 0.2)\)</span> e <span class="math notranslate nohighlight">\((0.25, 0.2)\)</span> (davanti e dietro il cilindro, servono per <span class="math notranslate nohighlight">\(\Delta p\)</span>) sono nodi della mesh.</p>
 <p>La dimensione degli elementi è controllata da <em>campi</em> (<code class="docutils literal notranslate"><span class="pre">Distance</span></code> + <code class="docutils literal notranslate"><span class="pre">Threshold</span></code> attorno al cilindro, <code class="docutils literal notranslate"><span class="pre">Box</span></code> nella scia).
 Dopo <code class="docutils literal notranslate"><span class="pre">generate(2)</span></code> chiediamo <code class="docutils literal notranslate"><span class="pre">setOrder(2)</span></code>: gmsh aggiunge i nodi a metà lato e <strong>li proietta sulla geometria</strong>, quindi gli elementi al bordo del cilindro sono curvi.</p>
@@ -943,7 +944,7 @@ max |dist(nodo, centro) - R| sul cilindro: 2.7755575615628914e-17
 </div>
 </div>
 <div class="section" id="elementi-finiti-p2p1-isoparametrici">
-<h2><span class="section-number">59.8.5. </span>3. Elementi finiti P2–P1 isoparametrici<a class="headerlink" href="#elementi-finiti-p2p1-isoparametrici" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.5. </span>3. Elementi finiti P2–P1 isoparametrici<a class="headerlink" href="#elementi-finiti-p2p1-isoparametrici" title="Permalink to this heading">#</a></h2>
 <p>Sul triangolo di riferimento <span class="math notranslate nohighlight">\(\hat T\)</span> con coordinate baricentriche <span class="math notranslate nohighlight">\(\lambda_0 = 1-\xi-\eta,\ \lambda_1 = \xi,\ \lambda_2=\eta\)</span>:</p>
 <ul class="simple">
 <li><p><strong>P2</strong> (velocità, 6 nodi, stesso ordine di gmsh): <span class="math notranslate nohighlight">\(\varphi_i = \lambda_i(2\lambda_i - 1)\)</span> ai vertici, <span class="math notranslate nohighlight">\(\varphi_{3} = 4\lambda_0\lambda_1\)</span>, <span class="math notranslate nohighlight">\(\varphi_4 = 4\lambda_1\lambda_2\)</span>, <span class="math notranslate nohighlight">\(\varphi_5 = 4\lambda_2\lambda_0\)</span> sui lati;</p></li>
@@ -994,7 +995,7 @@ max |dist(nodo, centro) - R| sul cilindro: 2.7755575615628914e-17
 </div>
 </div>
 <div class="section" id="assemblaggio">
-<h2><span class="section-number">59.8.6. </span>4. Assemblaggio<a class="headerlink" href="#assemblaggio" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.6. </span>4. Assemblaggio<a class="headerlink" href="#assemblaggio" title="Permalink to this heading">#</a></h2>
 <p>Vettore delle incognite <span class="math notranslate nohighlight">\(\mathbf x = [\,u_x\ (N),\ u_y\ (N),\ p\ (N_p)\,]\)</span> con <span class="math notranslate nohighlight">\(N\)</span> = nodi P2, <span class="math notranslate nohighlight">\(N_p\)</span> = vertici. Matrici:</p>
 <table class="colwidths-auto table">
 <thead>
@@ -1138,7 +1139,7 @@ area mesh = 0.8941460210   area esatta = 0.8941460184  (curvi: errore ~1e-11)
 </div>
 </div>
 <div class="section" id="condizioni-al-contorno-e-forze-sul-cilindro">
-<h2><span class="section-number">59.8.7. </span>5. Condizioni al contorno e forze sul cilindro<a class="headerlink" href="#condizioni-al-contorno-e-forze-sul-cilindro" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.7. </span>5. Condizioni al contorno e forze sul cilindro<a class="headerlink" href="#condizioni-al-contorno-e-forze-sul-cilindro" title="Permalink to this heading">#</a></h2>
 <p><strong>Dirichlet</strong>: le righe dei dof vincolati vengono sostituite con l’identità (il valore imposto va nel termine noto). L’uscita <em>do-nothing</em> è naturale e non richiede nulla.</p>
 <p><strong>Resistenza e portanza (formulazione volumica).</strong> Invece di integrare lo sforzo sul bordo curvo, usiamo il <em>residuo</em> delle equazioni discrete: se <span class="math notranslate nohighlight">\(\mathbf v_h\)</span> vale <span class="math notranslate nohighlight">\(\mathbf e_x\)</span> sul cilindro e <span class="math notranslate nohighlight">\(0\)</span> sugli altri bordi di Dirichlet,
 $<span class="math notranslate nohighlight">\(
@@ -1213,7 +1214,7 @@ c_D = \frac{2F_D}{\bar U^2 D},\qquad c_L = \frac{2F_L}{\bar U^2 D},\qquad \Delta
 </div>
 </div>
 <div class="section" id="caso-stazionario-2d-1-re-20-metodo-di-newton">
-<h2><span class="section-number">59.8.8. </span>6. Caso stazionario 2D-1 (Re = 20): metodo di Newton<a class="headerlink" href="#caso-stazionario-2d-1-re-20-metodo-di-newton" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.8. </span>6. Caso stazionario 2D-1 (Re = 20): metodo di Newton<a class="headerlink" href="#caso-stazionario-2d-1-re-20-metodo-di-newton" title="Permalink to this heading">#</a></h2>
 <p>Con <span class="math notranslate nohighlight">\(U_m = 0.3\)</span> (<span class="math notranslate nohighlight">\(\bar U = 0.2\)</span>, Re = 20) il flusso è stazionario. Partendo dalla soluzione di Stokes, ad ogni iterazione risolviamo
 $<span class="math notranslate nohighlight">\(
 \begin{pmatrix} \nu K + C(\mathbf u^k) + G_{xx} &amp; G_{xy} &amp; B_x^T\\ G_{yx} &amp; \nu K + C(\mathbf u^k) + G_{yy} &amp; B_y^T\\ B_x &amp; B_y &amp; 0\end{pmatrix}\delta\mathbf x = -\mathbf R(\mathbf x^k),
@@ -1313,7 +1314,7 @@ dp          0.117592      0.117520     6.07e-04
 </div>
 <p>I valori di riferimento per 2D-1 sono quelli ad alta precisione di John &amp; Matthies (2001), coerenti con gli intervalli del benchmark originale (<span class="math notranslate nohighlight">\(c_D\in[5.57, 5.59]\)</span>, <span class="math notranslate nohighlight">\(c_L\in[0.0104, 0.0110]\)</span>, <span class="math notranslate nohighlight">\(\Delta p\in[0.1172, 0.1176]\)</span>).</p>
 <div class="section" id="visualizzazione">
-<h3><span class="section-number">59.8.8.1. </span>Visualizzazione<a class="headerlink" href="#visualizzazione" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">59.9.8.1. </span>Visualizzazione<a class="headerlink" href="#visualizzazione" title="Permalink to this heading">#</a></h3>
 <p>Per i grafici ogni triangolo P2 viene diviso in 4 sottotriangoli lineari che usano tutti i 6 nodi; la pressione P1 viene interpolata linearmente sui nodi di lato.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1361,7 +1362,7 @@ dp          0.117592      0.117520     6.07e-04
 </div>
 </div>
 <div class="section" id="caso-non-stazionario-2d-2-re-100-bdf2-semi-implicito">
-<h2><span class="section-number">59.8.9. </span>7. Caso non stazionario 2D-2 (Re = 100): BDF2 semi-implicito<a class="headerlink" href="#caso-non-stazionario-2d-2-re-100-bdf2-semi-implicito" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.9. </span>7. Caso non stazionario 2D-2 (Re = 100): BDF2 semi-implicito<a class="headerlink" href="#caso-non-stazionario-2d-2-re-100-bdf2-semi-implicito" title="Permalink to this heading">#</a></h2>
 <p>Con <span class="math notranslate nohighlight">\(U_m = 1.5\)</span> (<span class="math notranslate nohighlight">\(\bar U = 1\)</span>, Re = 100) si forma la <strong>scia di von Kármán</strong>. Discretizzazione in tempo con <strong>BDF2</strong> e linearizzazione per estrapolazione della velocità di trasporto <span class="math notranslate nohighlight">\(\mathbf u^* = 2\mathbf u^n - \mathbf u^{n-1}\)</span>:
 $<span class="math notranslate nohighlight">\(
 \frac{3\mathbf u^{n+1} - 4\mathbf u^n + \mathbf u^{n-1}}{2\Delta t} + (\mathbf u^*\cdot\nabla)\mathbf u^{n+1} - \nu\Delta\mathbf u^{n+1} + \nabla p^{n+1} = 0,\qquad \nabla\cdot\mathbf u^{n+1} = 0.
@@ -1507,7 +1508,7 @@ St           0.3067     0.3019     1.59
 </div>
 <p>Lo scostamento residuo dai valori di riferimento è dovuto soprattutto al <strong>passo temporale</strong>, non alla mesh: con <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">=</span> <span class="pre">0.01</span></code> lo schema semi-implicito sovrastima le ampiezze (cD_max ≈ 3.27, |cL| ≈ 1.06–1.10), mentre raffinare la mesh a parità di <code class="docutils literal notranslate"><span class="pre">dt</span></code> non cambia quasi nulla. Con <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">=</span> <span class="pre">0.0025</span></code> ci si avvicina ulteriormente (tempo doppio).</p>
 <div class="section" id="vorticita-e-animazione-della-scia">
-<h3><span class="section-number">59.8.9.1. </span>Vorticità e animazione della scia<a class="headerlink" href="#vorticita-e-animazione-della-scia" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">59.9.9.1. </span>Vorticità e animazione della scia<a class="headerlink" href="#vorticita-e-animazione-della-scia" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">om</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">vorticita</span><span class="p">(</span><span class="n">x_fin</span><span class="p">[:</span><span class="n">N</span><span class="p">],</span> <span class="n">x_fin</span><span class="p">[</span><span class="n">N</span><span class="p">:</span><span class="mi">2</span><span class="o">*</span><span class="n">N</span><span class="p">])</span>
@@ -9813,7 +9814,7 @@ UUUAFFFFAH//2Q==\
 </div>
 </div>
 <div class="section" id="facoltativo-caso-2d-3-inflow-variabile-nel-tempo">
-<h2><span class="section-number">59.8.10. </span>8. (Facoltativo) Caso 2D-3: inflow variabile nel tempo<a class="headerlink" href="#facoltativo-caso-2d-3-inflow-variabile-nel-tempo" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.10. </span>8. (Facoltativo) Caso 2D-3: inflow variabile nel tempo<a class="headerlink" href="#facoltativo-caso-2d-3-inflow-variabile-nel-tempo" title="Permalink to this heading">#</a></h2>
 <p>Velocità in ingresso <span class="math notranslate nohighlight">\(U_m(t) = 1.5\sin(\pi t/8)\)</span> per <span class="math notranslate nohighlight">\(t\in[0, 8]\)</span>, partendo da fluido fermo. Re varia da 0 a 100 e torna a 0: il distacco dei vortici inizia attorno a <span class="math notranslate nohighlight">\(t\approx 4\)</span> e poi si spegne.
 Si confrontano <span class="math notranslate nohighlight">\(c_{D,\max}\)</span>, <span class="math notranslate nohighlight">\(c_{L,\max}\)</span>, gli istanti in cui vengono raggiunti e <span class="math notranslate nohighlight">\(\Delta p(8)\)</span> con i valori di riferimento di John (2004) e di FEATFLOW (Q2/P1disc, livello 6, <span class="math notranslate nohighlight">\(\Delta t = 1/1600\)</span>).
 <span class="math notranslate nohighlight">\(c_{L,\max}\)</span> è la grandezza più sensibile al passo temporale: con <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">=</span> <span class="pre">0.005</span></code> resta qualche percento sopra il riferimento.</p>
@@ -9869,7 +9870,7 @@ dp(t=8)       -0.1111    -0.1116        nan
 </div>
 </div>
 <div class="section" id="possibili-estensioni">
-<h2><span class="section-number">59.8.11. </span>Possibili estensioni<a class="headerlink" href="#possibili-estensioni" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">59.9.11. </span>Possibili estensioni<a class="headerlink" href="#possibili-estensioni" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Convergenza in mesh</strong>: ripetere 2D-1 con <code class="docutils literal notranslate"><span class="pre">h_cyl</span></code> dimezzato e verificare l’ordine di convergenza di <span class="math notranslate nohighlight">\(c_D\)</span>.</p></li>
 <li><p><strong>Re diversi</strong>: cambiare <code class="docutils literal notranslate"><span class="pre">Um</span></code> (o <code class="docutils literal notranslate"><span class="pre">nu</span></code>) e cercare la soglia di distacco dei vortici (Re ≈ 47 per il cilindro libero; il confinamento del canale la sposta).</p></li>
@@ -9921,7 +9922,7 @@ dp(t=8)       -0.1111    -0.1116        nan
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">59.7. </span>Navier-Stokes problem</p>
+        <p class="prev-next-title"><span class="section-number">59.8. </span>Navier-Stokes problem</p>
       </div>
     </a>
     <a class="right-next"
@@ -9948,23 +9949,23 @@ dp(t=8)       -0.1111    -0.1116        nan
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flusso-attorno-a-un-cilindro-in-un-canale-benchmark-dfg-di-schafer-turek-mesh-con-gmsh">59.8.1. Flusso attorno a un cilindro in un canale (benchmark DFG di Schäfer &amp; Turek), mesh con <strong>gmsh</strong></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#il-problema">59.8.2. Il problema</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installazione">59.8.3. 1. Installazione</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-con-gmsh">59.8.4. 2. Mesh con gmsh</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elementi-finiti-p2p1-isoparametrici">59.8.5. 3. Elementi finiti P2–P1 isoparametrici</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assemblaggio">59.8.6. 4. Assemblaggio</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#condizioni-al-contorno-e-forze-sul-cilindro">59.8.7. 5. Condizioni al contorno e forze sul cilindro</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-stazionario-2d-1-re-20-metodo-di-newton">59.8.8. 6. Caso stazionario 2D-1 (Re = 20): metodo di Newton</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizzazione">59.8.8.1. Visualizzazione</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flusso-attorno-a-un-cilindro-in-un-canale-benchmark-dfg-di-schafer-turek-mesh-con-gmsh">59.9.1. Flusso attorno a un cilindro in un canale (benchmark DFG di Schäfer &amp; Turek), mesh con <strong>gmsh</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#il-problema">59.9.2. Il problema</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installazione">59.9.3. 1. Installazione</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-con-gmsh">59.9.4. 2. Mesh con gmsh</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elementi-finiti-p2p1-isoparametrici">59.9.5. 3. Elementi finiti P2–P1 isoparametrici</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assemblaggio">59.9.6. 4. Assemblaggio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#condizioni-al-contorno-e-forze-sul-cilindro">59.9.7. 5. Condizioni al contorno e forze sul cilindro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-stazionario-2d-1-re-20-metodo-di-newton">59.9.8. 6. Caso stazionario 2D-1 (Re = 20): metodo di Newton</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizzazione">59.9.8.1. Visualizzazione</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-non-stazionario-2d-2-re-100-bdf2-semi-implicito">59.8.9. 7. Caso non stazionario 2D-2 (Re = 100): BDF2 semi-implicito</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vorticita-e-animazione-della-scia">59.8.9.1. Vorticità e animazione della scia</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caso-non-stazionario-2d-2-re-100-bdf2-semi-implicito">59.9.9. 7. Caso non stazionario 2D-2 (Re = 100): BDF2 semi-implicito</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vorticita-e-animazione-della-scia">59.9.9.1. Vorticità e animazione della scia</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#facoltativo-caso-2d-3-inflow-variabile-nel-tempo">59.8.10. 8. (Facoltativo) Caso 2D-3: inflow variabile nel tempo</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#possibili-estensioni">59.8.11. Possibili estensioni</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#facoltativo-caso-2d-3-inflow-variabile-nel-tempo">59.9.10. 8. (Facoltativo) Caso 2D-3: inflow variabile nel tempo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#possibili-estensioni">59.9.11. Possibili estensioni</a></li>
 </ul>
   </nav></div>
 
