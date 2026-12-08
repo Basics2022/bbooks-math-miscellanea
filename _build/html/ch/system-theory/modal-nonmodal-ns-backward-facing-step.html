@@ -1335,38 +1335,61 @@ Iteration 10
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Compute spectral decomposition of the problem</span>
 <span class="c1"># Use a set of shifts to evaluate Smallest magnitude w.r.t. the shift. Shift values on the imag axis</span>
-<span class="n">sigma_vec</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">.0</span><span class="p">,</span> <span class="mf">1.</span><span class="n">j</span><span class="p">,</span> <span class="mf">2.</span><span class="n">j</span> <span class="p">]</span>
+<span class="n">sigma_vec</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">.0</span><span class="p">,</span> <span class="mf">2.</span><span class="n">j</span><span class="p">,</span> <span class="mf">4.</span><span class="n">j</span><span class="p">,</span> <span class="mf">6.</span><span class="n">j</span> <span class="p">]</span>
 
 <span class="c1">#&gt; Solve A @ x = w * M @ x for the 10 largest-real part eigenvalues</span>
 <span class="c1"># Something strange in the eigs() routine. If you set sigma (shift), LM goes for SM, and viceversa</span>
-<span class="n">n_eigs</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">n_eigs</span> <span class="o">=</span> <span class="mi">20</span>
 <span class="n">vals</span><span class="p">,</span> <span class="n">vecs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="n">isigma</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="k">for</span> <span class="n">sigma</span> <span class="ow">in</span> <span class="n">sigma_vec</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Iter: </span><span class="si">{</span><span class="n">isigma</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sigma_vec</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">, Sigma: </span><span class="si">{</span><span class="n">sigma</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="n">vals1</span><span class="p">,</span> <span class="n">vecs1</span> <span class="o">=</span> <span class="n">eigs</span><span class="p">(</span><span class="o">-</span><span class="n">A_uu</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_eigs</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">B_uu</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;LM&quot;</span><span class="p">)</span>
     <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals1</span><span class="p">)</span>
     <span class="n">vecs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vecs1</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Eigenvalues with largest real part&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
+    <span class="n">isigma</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">vals1</span><span class="p">)</span>
+
+<span class="c1"># print(&quot;Eigenvalues with largest real part&quot;)</span>
+<span class="c1"># print(vals)</span>
 </pre></div>
 </div>
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Eigenvalues with largest real part
-[array([-0.54655358+0.j        , -0.72090285+0.j        ,
-       -1.05938238+0.j        , -1.37236915-1.04481532j,
-       -1.37236915+1.04481532j, -1.9303519 -0.78419991j,
-       -1.9303519 +0.78419991j, -2.2161813 +0.24359582j,
-       -2.2161813 -0.24359582j, -2.64840112-0.28488926j]), array([-0.54655358+0.j        , -0.72090285+0.j        ,
-       -1.37236915+1.04481532j, -1.05938238+0.j        ,
-       -1.9303519 +0.78419991j, -2.25123586+1.44755407j,
-       -2.2161813 +0.24359583j, -1.37236915-1.04481532j,
-       -2.2161813 -0.24359583j, -1.9303519 -0.78419991j]), array([-1.37236915+1.04481532j, -1.37236915-1.04481532j,
-       -2.25123586-1.44755407j, -2.25123586+1.44755407j,
-       -2.56598363-1.9830749j , -2.56598363+1.9830749j ,
-       -2.42778685-1.27277672j, -2.42778685+1.27277672j,
-       -1.9303519 -0.78419991j, -1.9303519 +0.78419991j])]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iter: 0/3, Sigma: 0.0
+[-0.54655358+0.j         -0.72090285+0.j         -1.05938238+0.j
+ -1.37236915-1.04481532j -1.37236915+1.04481532j -1.9303519 -0.78419991j
+ -1.9303519 +0.78419991j -2.2161813 -0.24359583j -2.2161813 +0.24359583j
+ -2.25123585-1.44755407j -2.25123585+1.44755407j -2.64839984-0.28488703j
+ -2.64839984+0.28488703j -2.42778693-1.27277666j -2.42778693+1.27277666j
+ -2.7488088 -0.72327789j -2.7488088 +0.72327789j -2.85725432-0.97758659j
+ -2.85725432+0.97758659j -3.07277838+0.j        ]
+Iter: 1/3, Sigma: 2j
+[-1.37236915+1.04481532j -1.37236915-1.04481532j -2.25123586-1.44755407j
+ -2.25123586+1.44755407j -1.9303519 -0.78419991j -1.9303519 +0.78419991j
+ -2.42778682-1.27277658j -2.42778682+1.27277658j -2.56598363-1.9830749j
+ -2.56598363+1.9830749j  -3.00170258-2.32716353j -3.00170258+2.32716353j
+ -2.21618127-0.24359579j -2.21618127+0.24359579j -2.85722493-0.97734261j
+ -2.85722493+0.97734261j -2.74882474-0.72323536j -2.74882474+0.72323536j
+ -2.64840022-0.28488887j -2.64840022+0.28488887j]
+Iter: 2/3, Sigma: 4j
+[-3.5247538 -3.33885935j -3.5247538 +3.33885935j -3.86240738-3.94967765j
+ -3.86240738+3.94967765j -3.26121638-2.67764869j -3.26121638+2.67764869j
+ -3.00170249+2.32716354j -3.00170249-2.32716354j -4.24395709-4.52892638j
+ -4.24395709+4.52892638j -2.56598312+1.9830741j  -2.56598312-1.9830741j
+ -3.58828356-2.36321995j -3.58828356+2.36321995j -4.66857167-5.07955598j
+ -4.66857167+5.07955598j -4.14963529-2.1029804j  -4.14963529+2.1029804j
+ -3.52076843+1.51560549j -3.52076843-1.51560549j]
+Iter: 3/3, Sigma: 6j
+[-4.24395725-4.52892641j -4.24395725+4.52892641j -4.668572  -5.07955577j
+ -4.668572  +5.07955577j -3.86240851+3.94967836j -3.86240851-3.94967836j
+ -5.13972496-5.57728086j -5.13972496+5.57728086j -5.56289001-5.96073475j
+ -5.56289001+5.96073475j -3.52475973+3.33886236j -3.52475973-3.33886236j
+ -5.8724137 -6.46130531j -5.8724137 +6.46130531j -6.31553084-7.03795041j
+ -6.31553084+7.03795041j -3.2612175 +2.67763657j -3.2612175 -2.67763657j
+ -6.1508482 -3.64481147j -6.1508482 +3.64481147j]
 </pre></div>
 </div>
 </div>
@@ -1390,7 +1413,7 @@ Iteration 10
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/26daab7cdd6bc15f44b040311af5419b69be015d9b2e46ac82ea719ba5b18694.png" src="../../_images/26daab7cdd6bc15f44b040311af5419b69be015d9b2e46ac82ea719ba5b18694.png" />
+<img alt="../../_images/378caedcde0f36e55ba2e950854a5e67b601f47c15d6c5397617e19a5b23c705.png" src="../../_images/378caedcde0f36e55ba2e950854a5e67b601f47c15d6c5397617e19a5b23c705.png" />
 </div>
 </div>
 </div>
