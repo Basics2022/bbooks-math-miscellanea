@@ -4,13 +4,16 @@
 ...
 
 
+(pde:fem:stokes-navier-stokes:intro:saddle-point)=
 ## Stokes and Navier-Stokes as saddle-point problems
 
+(pde:fem:stokes-navier-stokes:intro:p-lagrange)=
 ## Pressure as Lagrange multiplier
 
 
 **Link:** [Physics Stack Exchange. Answer to: NS equations. Operator P projects any vector field onto its divergence-free part](https://physics.stackexchange.com/q/735232).
 
+(pde:fem:stokes-navier-stokes:intro:p-lagrange:fourier)=
 ### Projection in Fourier space
 
 $$\left\{ \begin{aligned}
@@ -32,6 +35,7 @@ $$i \mathbf{k} \cdot \left( \mathbb{I} - \frac{\mathbf{k}\otimes\mathbf{k}}{|\ma
 
 i.e. the Fourier transform of the divergence of the momentum equation, $\nabla \cdot \left\{ \left( \mathbf{u} \cdot \nabla \right) \mathbf{u} + \nabla P \right\} = 0$.
 
+(pde:fem:stokes-navier-stokes:intro:p-lagrange:chorin)=
 ### Fractional-step algorithm: Chorin algorithm
 
 Chorin algorithm alternatively solves a Poisson equation for the pressure field, and a non-linear advection-diffusion-reaction equation for the velocity field.
@@ -86,3 +90,10 @@ with b.c. ... (**todo**)
 **3. Velocity update.** After the solution of steps 1. and 2., the velocity update follows
 
 $$\mathbf{u}^{n+1} = \mathbf{u}^* + \Delta t \, \nabla P^{n+\frac{1}{2}} \ .$$
+
+
+(pde:fem:stokes-navier-stokes:intro:newton-method)=
+## Newton's method for Navier-Stokes equations
+
+
+

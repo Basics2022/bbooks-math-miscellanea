@@ -206,6 +206,30 @@ $$
 **Symmetry is not required:** Notice that Lax–Milgram does **not** require $a(u, v) = a(v, u)$. This makes it directly applicable to non-symmetric problems such as the Diffusion–Advection–Reaction equation, provided the convective term does not destroy coercivity (or is properly stabilized).
 ```
 
+```{dropdown} Banach fixed-point theorem
+:open:
+
+**todo** $(X,d)$ non-empty complete metric space.
+
+Let $T: X \to X$ be a strict contraction on $X$, i.e. $\exists \theta \in [0, 1)$ s.t. $d(T(x),t(y)) \le \theta d(x,y)$, $\forall x,y \in X$. Then $T$ has a **unique** fixed point $x^* \in X$, i.e. there is only one $x^* \in X$ s.t. $T(x*) = x^*$.
+
+**Uniqueness.** If one assumes that there is more than one solution, $x^* = T(x^*)$, $y^* = T(y^*)$. Then
+
+$$d(x^*, y^*) = d(T(x^*), T(y^*)) \le \theta  d(x^*, y^*) \ . $$
+
+After recasting this inequality as $0 \ge ( 1 - \theta ) d(x^*, y^*)$, with $\theta < 1$, the first term is always positive. In order to satisfy the inequality, the distance (non-negative) $d(x^*, y^*)$ must be zero, and thus $x^* = y^*$ (zero distance between two elements implies that these two elements coincide).
+
+**Existence.** Building a Cauchy sequence $\left( x_n \right)$
+
+```
+
+```{dropdown} Proof of Lax-Milgran theorem
+:open:
+
+
+```
+
+
 (pde:function-spaces-and-well-posedness:variational-form:lax-milgram-examples)=
 ### Examples
 
