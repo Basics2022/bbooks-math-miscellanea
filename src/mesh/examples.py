@@ -21,7 +21,7 @@ class GmshTri():
             return _build_cylinder_in_channel_mesh(**params)
         else:
             print("In mesh/examples/GmshTri")
-            print("label: 'rectangle', 'backward-facing step', 'bump', 'cylinder in channel'")
+            print("label: 'rectangle', 'rectangular channel', 'backward-facing step', 'bump', 'cylinder in channel'")
             return None, None, None
 
 
@@ -158,7 +158,7 @@ def _build_rectangular_channel_mesh(**params):
     return coords, triangles, physical_entities
 
 
-def _build_backward_facing_step(**params):
+def _build_backward_facing_step_mesh(**params):
     """  """
     # parameters
     L_step, L_total = 1., 6.
