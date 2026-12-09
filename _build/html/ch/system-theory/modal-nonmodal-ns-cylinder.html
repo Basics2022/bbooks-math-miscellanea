@@ -703,7 +703,7 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <div class="tex2jax_ignore mathjax_ignore section" id="incompressible-flow-arounda-a-cylinder">
-<span id="system-theory-modal-non-modal-stability-ns-backward-facing-step"></span><h1><span class="section-number">44.1. </span>Incompressible flow arounda a cylinder<a class="headerlink" href="#incompressible-flow-arounda-a-cylinder" title="Permalink to this heading">#</a></h1>
+<span id="system-theory-modal-non-modal-stability-ns-cylinder"></span><h1><span class="section-number">44.1. </span>Incompressible flow arounda a cylinder<a class="headerlink" href="#incompressible-flow-arounda-a-cylinder" title="Permalink to this heading">#</a></h1>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
 <summary class="sd-summary-title sd-card-header">
 Contents<div class="sd-summary-down docutils">
@@ -860,10 +860,10 @@ Info    : [ 60%] Meshing curve 5 (Circle)
 Info    : [ 70%] Meshing curve 6 (Circle)
 Info    : [ 80%] Meshing curve 7 (Circle)
 Info    : [ 90%] Meshing curve 8 (Circle)
-Info    : Done meshing 1D (Wall 0.00244823s, CPU 0.003374s)
+Info    : Done meshing 1D (Wall 0.00131456s, CPU 0.001694s)
 Info    : Meshing 2D...
 Info    : Meshing surface 1 (Plane, Delaunay)
-Info    : Done meshing 2D (Wall 0.138797s, CPU 0.139266s)
+Info    : Done meshing 2D (Wall 0.137454s, CPU 0.137587s)
 Info    : 5377 nodes 10761 elements
 </pre></div>
 </div>
@@ -883,6 +883,16 @@ Info    : 5377 nodes 10761 elements
 <span class="c1"># while all the others entities collect the borders of the domain</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Labels of the physical entities: labels of the sections of the boundary + &#39;domain&#39;:&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+
+<span class="c1">#&gt; On a coarser grid, to avoid large-dimensional files</span>
+<span class="n">params_coarse</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc_cyl&#39;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span> <span class="s1">&#39;lc_wall&#39;</span><span class="p">:</span> <span class="mf">.2</span><span class="p">,</span> <span class="s1">&#39;lc_far&#39;</span><span class="p">:</span> <span class="mf">.25</span><span class="p">,</span> <span class="s1">&#39;L&#39;</span><span class="p">:</span> <span class="mf">5.</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="mf">2.</span><span class="p">,</span> <span class="s1">&#39;cy&#39;</span><span class="p">:</span> <span class="mf">1.</span> <span class="p">}</span>
+
+<span class="c1"># gmsh_tri_coarse = GmshTri()</span>
+<span class="n">coords_coarse</span><span class="p">,</span> <span class="n">triangles_coarse</span><span class="p">,</span> <span class="n">physical_entities_coarse</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params_coarse</span><span class="p">)</span>
+<span class="n">coords_coarse</span> <span class="o">=</span> <span class="n">coords_coarse</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+
+<span class="c1">#&gt; Convert to P1-P2 mesh</span>
+<span class="n">mesh_coarse</span> <span class="o">=</span> <span class="n">TriMesh</span><span class="p">(</span><span class="n">coords_coarse</span><span class="p">,</span> <span class="n">triangles_coarse</span><span class="p">,</span> <span class="n">physical_entities_coarse</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -890,6 +900,20 @@ Info    : 5377 nodes 10761 elements
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Labels of the physical entities: labels of the sections of the boundary + &#39;domain&#39;:
 dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39;])
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 20%] Meshing curve 2 (Line)
+Info    : [ 30%] Meshing curve 3 (Line)
+Info    : [ 40%] Meshing curve 4 (Line)
+Info    : [ 60%] Meshing curve 5 (Circle)
+Info    : [ 70%] Meshing curve 6 (Circle)
+Info    : [ 80%] Meshing curve 7 (Circle)
+Info    : [ 90%] Meshing curve 8 (Circle)
+Info    : Done meshing 1D (Wall 0.000780584s, CPU 0.001046s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Delaunay)
+Info    : Done meshing 2D (Wall 0.0124729s, CPU 0.011392s)
+Info    : 474 nodes 955 elements
 </pre></div>
 </div>
 </div>
@@ -904,7 +928,7 @@ dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
 <span class="n">boundary_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords_coarse</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords_coarse</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles_coarse</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">bkey</span> <span class="ow">in</span> <span class="n">boundary_keys</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">bkey</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">bkey</span> <span class="o">==</span> <span class="s2">&quot;domain&quot;</span><span class="p">:</span>
@@ -926,7 +950,7 @@ inflow
 domain
 </pre></div>
 </div>
-<img alt="../../_images/e7cd984ea586111f50d1d74118d2327542f9849518d622fb67f027162e1e55d2.png" src="../../_images/e7cd984ea586111f50d1d74118d2327542f9849518d622fb67f027162e1e55d2.png" />
+<img alt="../../_images/3fd70605664def90cb11937a76b97b002060e949430fc018362b00bc1fabb575.png" src="../../_images/3fd70605664def90cb11937a76b97b002060e949430fc018362b00bc1fabb575.png" />
 </div>
 </div>
 </div>
@@ -1361,24 +1385,24 @@ Iteration: 10, |Res|: None
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iter: 0/3, Sigma: 0.0
 [-0.30136234+0.j         -0.36450308+0.j         -0.99122452+0.j
- -1.20792628+0.j         -1.58924682-0.17073416j -1.58924682+0.17073416j
- -1.61181184-0.15563527j -1.61181184+0.15563527j -1.55556155-0.9568624j
- -1.55556155+0.9568624j ]
-Iter: 0/3, Sigma: 2j
+ -1.20792628+0.j         -1.55556155-0.9568624j  -1.55556155+0.9568624j
+ -1.58924682-0.17073416j -1.58924682+0.17073416j -1.61181184-0.15563527j
+ -1.61181184+0.15563527j]
+Iter: 1/3, Sigma: 2j
 [ 0.10815581-2.48852361j  0.10815581+2.48852361j -0.83032522-2.72668302j
  -0.83032522+2.72668302j -1.64856825-2.47525105j -1.64856825+2.47525105j
  -1.80862687-3.01544481j -1.80862687+3.01544481j -1.95875063-1.76467581j
  -1.95875063+1.76467581j]
-Iter: 0/3, Sigma: 4j
+Iter: 2/3, Sigma: 4j
 [ 0.10815581+2.48852361j  0.10815581-2.48852361j -0.83032522+2.72668302j
  -0.83032522-2.72668302j -1.95586937-3.59258969j -1.95586937+3.59258969j
  -2.41774722-4.49654017j -2.41774722+4.49654017j -1.80862687+3.01544481j
  -1.80862687-3.01544481j]
-Iter: 0/3, Sigma: 6j
-[-3.00504505-5.58598041j -3.00504505+5.58598041j -3.27913072-6.85501159j
- -3.27913072+6.85501159j -2.41774722+4.49654017j -2.41774722-4.49654017j
- -3.23911169-5.17735433j -3.23911169+5.17735433j -3.51495906-8.18744906j
- -3.51495906+8.18744906j]
+Iter: 3/3, Sigma: 6j
+[-3.27913072-6.85501159j -3.27913072+6.85501159j -3.00504505-5.58598041j
+ -3.00504505+5.58598041j -2.41774722+4.49654017j -2.41774722-4.49654017j
+ -3.51495906-8.18744906j -3.51495906+8.18744906j -3.23911169-5.17735433j
+ -3.23911169+5.17735433j]
 </pre></div>
 </div>
 </div>
@@ -1420,21 +1444,24 @@ Iter: 0/3, Sigma: 6j
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(40,)
-[-0.30136234+0.j         -0.36450308+0.j         -0.99122452+0.j
- -1.20792628+0.j         -1.58924682-0.17073416j -1.58924682+0.17073416j
- -1.61181184-0.15563527j -1.61181184+0.15563527j -1.55556155-0.9568624j
- -1.55556155+0.9568624j   0.10815581-2.48852361j  0.10815581+2.48852361j
- -0.83032522-2.72668302j -0.83032522+2.72668302j -1.64856825-2.47525105j
- -1.64856825+2.47525105j -1.80862687-3.01544481j -1.80862687+3.01544481j
- -1.95875063-1.76467581j -1.95875063+1.76467581j  0.10815581+2.48852361j
-  0.10815581-2.48852361j -0.83032522+2.72668302j -0.83032522-2.72668302j
- -1.95586937-3.59258969j -1.95586937+3.59258969j -2.41774722-4.49654017j
- -2.41774722+4.49654017j -1.80862687+3.01544481j -1.80862687-3.01544481j
- -3.00504505-5.58598041j -3.00504505+5.58598041j -3.27913072-6.85501159j
- -3.27913072+6.85501159j -2.41774722+4.49654017j -2.41774722-4.49654017j
- -3.23911169-5.17735433j -3.23911169+5.17735433j -3.51495906-8.18744906j
- -3.51495906+8.18744906j]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(46718, 10)
+[array([-0.30136234+0.j        , -0.36450308+0.j        ,
+       -0.99122452+0.j        , -1.20792628+0.j        ,
+       -1.55556155-0.9568624j , -1.55556155+0.9568624j ,
+       -1.58924682-0.17073416j, -1.58924682+0.17073416j,
+       -1.61181184-0.15563527j, -1.61181184+0.15563527j]), array([ 0.10815581-2.48852361j,  0.10815581+2.48852361j,
+       -0.83032522-2.72668302j, -0.83032522+2.72668302j,
+       -1.64856825-2.47525105j, -1.64856825+2.47525105j,
+       -1.80862687-3.01544481j, -1.80862687+3.01544481j,
+       -1.95875063-1.76467581j, -1.95875063+1.76467581j]), array([ 0.10815581+2.48852361j,  0.10815581-2.48852361j,
+       -0.83032522+2.72668302j, -0.83032522-2.72668302j,
+       -1.95586937-3.59258969j, -1.95586937+3.59258969j,
+       -2.41774722-4.49654017j, -2.41774722+4.49654017j,
+       -1.80862687+3.01544481j, -1.80862687-3.01544481j]), array([-3.27913072-6.85501159j, -3.27913072+6.85501159j,
+       -3.00504505-5.58598041j, -3.00504505+5.58598041j,
+       -2.41774722+4.49654017j, -2.41774722-4.49654017j,
+       -3.51495906-8.18744906j, -3.51495906+8.18744906j,
+       -3.23911169-5.17735433j, -3.23911169+5.17735433j])]
 </pre></div>
 </div>
 </div>
@@ -1445,30 +1472,10 @@ Iter: 0/3, Sigma: 6j
 <span class="collapsed">Show code cell source</span>
 <span class="expanded">Hide code cell source</span>
 </summary>
-<div class="cell_input above-output-prompt docutils container">
+<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Concatenate eigenvalues.</span>
 <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
 <span class="n">vecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">vecs</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</details>
-<details class="hide below-input">
-<summary aria-label="Toggle hidden content">
-<span class="collapsed">Show code cell output</span>
-<span class="expanded">Hide code cell output</span>
-</summary>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">37</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1">#&gt; Concatenate eigenvalues. Round floats and then use np.unique()</span>
-<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">vecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">vecs</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="n">_</span><span class="p">,</span> <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">vals</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span> <span class="n">return_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="n">unique_vals</span> <span class="o">=</span> <span class="n">vals</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
-
-<span class="ne">ValueError</span>: zero-dimensional arrays cannot be concatenated
 </pre></div>
 </div>
 </div>
@@ -1573,7 +1580,7 @@ Iter: 0/3, Sigma: 6j
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/d7ae1da2d267410cd1acb7dd592ae765618a03b4dbebf4dc51439e4a78d426a5.png" src="../../_images/d7ae1da2d267410cd1acb7dd592ae765618a03b4dbebf4dc51439e4a78d426a5.png" />
+<img alt="../../_images/8350101b56255b4889374828246c11132c6257db4466f1a254d7557447073cf5.png" src="../../_images/8350101b56255b4889374828246c11132c6257db4466f1a254d7557447073cf5.png" />
 </div>
 </div>
 </div>
