@@ -1,8 +1,52 @@
 (pde:fem:stokes-navier-stokes:intro)=
 # Introduction to Stokes and Navier-Stokes problems
 
+(pde:fem:stokes-navier-stokes:intro:non-dimensional equations)=
+## Non-dimensional Navier-Stokes equations
+
+Different choices of independent dimensional variables for non-dimensionalization of NS equations exist: usually for low-Re flows, where viscosity dominates, the independent variables are $L$ and $\nu$; for moderate-to-high-Re flows, where convection dominates, the independent variables are $L$, $U$. These variables are used to define characteristic time and pressure dimensions (if the problem doesn't have characteristic time to define a meaningful Strouhal number,...). Thus, 
+
+* low-Re equations read
+
+   $$\left\{ \begin{aligned}
+     & \partial_t \mathbf{u} + {\rm Re} ( \mathbf{u} \cdot \nabla ) \mathbf{u} - \nabla^2 \mathbf{u} + \nabla p = \mathbf{0} \\
+     & \nabla \cdot \mathbf{u} = 0 \ .
+   \end{aligned} \right.$$
+
+   with $T = \tfrac{L^2}{\nu}$, and $P = \tfrac{\mu U}{L}$
+
+* moderate-to-high-Re equations read
+
+   $$\left\{ \begin{aligned}
+     & \partial_t \mathbf{u} + ( \mathbf{u} \cdot \nabla ) \mathbf{u} - \frac{1}{\rm Re} \nabla^2 \mathbf{u} + \nabla p = \mathbf{0} \\
+     & \nabla \cdot \mathbf{u} = 0 \ .
+   \end{aligned} \right.$$
+   
+   with $T = \tfrac{L}{U}$, and $P = \rho U^2$.
+
+with **Reynolds number** ${\rm Re} = \frac{U L}{\nu}$.
+
+```{dropdown} Details
+
+$$\left\{ \begin{aligned}
+  & \frac{U}{T} \partial_t \mathbf{u} + \frac{U^2}{L} ( \mathbf{u} \cdot \nabla ) \mathbf{u} - \frac{\nu U}{L^2} \nabla^2 \mathbf{u} + \frac{P}{\rho L} \nabla p = \mathbf{0} \\
+  & \frac{U}{L} \nabla \cdot \mathbf{u} = 0 \ .
+\end{aligned} \right.$$
+
+**Low-Re.** At low-Re, a characteristic geometric dimension of the domain $L$ and the viscosity coefficicent $\nu$ are chosen as the independent dimensional variables. Dividing the momentum equation by $\tfrac{\nu U}{L}$ the non-dimensional equations become
+
+$$\left\{ \begin{aligned}
+  & \frac{L}{\nu T} \partial_t \mathbf{u} + \frac{U L}{\nu} ( \mathbf{u} \cdot \nabla ) \mathbf{u} + \nabla^2 \mathbf{u} + \frac{P}{\mu U} \nabla p = \mathbf{0} \\
+  & \nabla \cdot \mathbf{u} = 0 \ .
+\end{aligned} \right.$$
+
 ...
 
+**High-Re.** If there's no characteristic time, it's set to $T = \tfrac{L}{U}$. In incompressible NS equations, pressure has no peculiar meaning so the characteristic pressure is set equal to $P = \rho U^2$
+
+...
+
+```
 
 (pde:fem:stokes-navier-stokes:intro:saddle-point)=
 ## Stokes and Navier-Stokes as saddle-point problems
