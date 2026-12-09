@@ -689,6 +689,13 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.2.2.4. Modal analysis of the steady state flow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-analysis">44.2.2.5. Non-modal response analysis</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-harmonic-forcing">44.2.2.5.1. Optimal harmonic forcing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#low-dimensional-example">44.2.2.5.2. Low-dimensional example</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-force-in-navier-stokes-equations">44.2.2.5.3. Volume force in Navier-Stokes equations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-velocity">44.2.2.5.4. Inflow velocity</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -834,7 +841,7 @@ Contents<div class="sd-summary-down docutils">
 </summary>
 <div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
-<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc&#39;</span><span class="p">:</span> <span class="mf">.02</span> <span class="p">}</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;L_total&#39;</span><span class="p">:</span> <span class="mf">8.</span><span class="p">,</span> <span class="s1">&#39;lc_step&#39;</span><span class="p">:</span> <span class="mf">.04</span> <span class="p">}</span>
 <span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
 <span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
 <span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
@@ -858,11 +865,11 @@ Info    : [ 40%] Meshing curve 3 (Line)
 Info    : [ 60%] Meshing curve 4 (Line)
 Info    : [ 70%] Meshing curve 5 (Line)
 Info    : [ 90%] Meshing curve 6 (Line)
-Info    : Done meshing 1D (Wall 0.00226291s, CPU 0.002041s)
+Info    : Done meshing 1D (Wall 0.00440894s, CPU 0.004902s)
 Info    : Meshing 2D...
 Info    : Meshing surface 1 (Plane, Delaunay)
-Info    : Done meshing 2D (Wall 0.0472755s, CPU 0.046226s)
-Info    : 1667 nodes 3338 elements
+Info    : Done meshing 2D (Wall 0.0702527s, CPU 0.070571s)
+Info    : 2542 nodes 5088 elements
 </pre></div>
 </div>
 </div>
@@ -877,7 +884,17 @@ Info    : 1667 nodes 3338 elements
 <span class="expanded">Hide code cell source</span>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; On a coarser grid, to avoid large-dimensional files</span>
+<span class="n">params_coarse</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc_step&#39;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span> <span class="s1">&#39;lc_wall&#39;</span><span class="p">:</span> <span class="mf">.2</span><span class="p">,</span> <span class="s1">&#39;lc_far&#39;</span><span class="p">:</span> <span class="mf">.25</span><span class="p">,</span> <span class="s1">&#39;L_total&#39;</span><span class="p">:</span> <span class="mf">8.</span> <span class="p">}</span>
+
+<span class="n">gmsh_tri_coarse</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
+<span class="n">coords_coarse</span><span class="p">,</span> <span class="n">triangles_coarse</span><span class="p">,</span> <span class="n">physical_entities_coarse</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params_coarse</span><span class="p">)</span>
+<span class="n">coords_coarse</span> <span class="o">=</span> <span class="n">coords_coarse</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+
+<span class="c1">#&gt; Convert to P1-P2 mesh</span>
+<span class="n">mesh_coarse</span> <span class="o">=</span> <span class="n">TriMesh</span><span class="p">(</span><span class="n">coords_coarse</span><span class="p">,</span> <span class="n">triangles_coarse</span><span class="p">,</span> <span class="n">physical_entities_coarse</span><span class="p">)</span>
+
+<span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
 <span class="c1"># while all the others entities collect the borders of the domain</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Labels of the physical entities: labels of the sections of the boundary + &#39;domain&#39;:&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
@@ -886,7 +903,19 @@ Info    : 1667 nodes 3338 elements
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Labels of the physical entities: labels of the sections of the boundary + &#39;domain&#39;:
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 20%] Meshing curve 2 (Line)
+Info    : [ 40%] Meshing curve 3 (Line)
+Info    : [ 60%] Meshing curve 4 (Line)
+Info    : [ 70%] Meshing curve 5 (Line)
+Info    : [ 90%] Meshing curve 6 (Line)
+Info    : Done meshing 1D (Wall 0.00369716s, CPU 0.004286s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Delaunay)
+Info    : Done meshing 2D (Wall 0.010535s, CPU 0.010632s)
+Info    : 438 nodes 880 elements
+Labels of the physical entities: labels of the sections of the boundary + &#39;domain&#39;:
 dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39;])
 </pre></div>
 </div>
@@ -902,7 +931,7 @@ dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
 <span class="n">boundary_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords_coarse</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords_coarse</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles_coarse</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">bkey</span> <span class="ow">in</span> <span class="n">boundary_keys</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">bkey</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">bkey</span> <span class="o">==</span> <span class="s2">&quot;domain&quot;</span><span class="p">:</span>
@@ -924,7 +953,7 @@ inflow
 domain
 </pre></div>
 </div>
-<img alt="../../_images/a0f2b933658f3cdc70f5b7d9c4bd8749e3e6fdd358015d7eef5b2396deae51e6.png" src="../../_images/a0f2b933658f3cdc70f5b7d9c4bd8749e3e6fdd358015d7eef5b2396deae51e6.png" />
+<img alt="../../_images/28ed059d61fe698ae28e712c794f7940a5a2022a3e7b8b8621861a3083a296fe.png" src="../../_images/28ed059d61fe698ae28e712c794f7940a5a2022a3e7b8b8621861a3083a296fe.png" />
 </div>
 </div>
 </div>
@@ -951,7 +980,7 @@ domain
 <span class="expanded">Hide code cell output</span>
 </summary>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 6461, 6462, 6463], shape=(6464,))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 9887, 9888, 9889], shape=(9890,))
 </pre></div>
 </div>
 </div>
@@ -973,7 +1002,7 @@ domain
 </summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Define params</span>
-<span class="n">Reynolds</span> <span class="o">=</span> <span class="mf">100.</span>
+<span class="n">Reynolds</span> <span class="o">=</span> <span class="mf">300.</span>
 <span class="n">nu</span> <span class="o">=</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">Reynolds</span>
 <span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;nu&quot;</span><span class="p">:</span> <span class="n">nu</span> <span class="p">}</span>
 
@@ -1160,7 +1189,7 @@ domain
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/ed75397d48f2ff5fd2b218270ee4f15cab453a6f34912e654936df5b0afd2222.png" src="../../_images/ed75397d48f2ff5fd2b218270ee4f15cab453a6f34912e654936df5b0afd2222.png" />
+<img alt="../../_images/ddb9335e505ffb76583ad9e82aba8c8198d557a44ae9ec44ee936ac2dddb32ea.png" src="../../_images/ddb9335e505ffb76583ad9e82aba8c8198d557a44ae9ec44ee936ac2dddb32ea.png" />
 </div>
 </div>
 </div>
@@ -1182,12 +1211,6 @@ domain
     <span class="k">return</span> <span class="mf">1e-8</span>
 
 <span class="n">sol</span> <span class="o">=</span> <span class="n">sol_stokes</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-
-<span class="n">res</span> <span class="o">=</span> <span class="n">eval_res</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">sol</span><span class="p">)</span>
-<span class="nb">iter</span> <span class="o">=</span> <span class="mi">0</span>
-
-<span class="n">nu</span> <span class="o">=</span> <span class="mf">.01</span>
-<span class="n">params</span><span class="p">[</span><span class="s2">&quot;nu&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nu</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">eval_res</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">sol</span><span class="p">)</span>
 <span class="nb">iter</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1224,16 +1247,16 @@ domain
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iteration 1
-Iteration 2
-Iteration 3
-Iteration 4
-Iteration 5
-Iteration 6
-Iteration 7
-Iteration 8
-Iteration 9
-Iteration 10
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iteration: 1, |Res|: None
+Iteration: 2, |Res|: None
+Iteration: 3, |Res|: None
+Iteration: 4, |Res|: None
+Iteration: 5, |Res|: None
+Iteration: 6, |Res|: None
+Iteration: 7, |Res|: None
+Iteration: 8, |Res|: None
+Iteration: 9, |Res|: None
+Iteration: 10, |Res|: None
 </pre></div>
 </div>
 </div>
@@ -1262,7 +1285,7 @@ Iteration 10
 <span class="c1"># axes[0].plot(mesh.p2_nodes[inflow_nodes,0], mesh.p2_nodes[inflow_nodes,1], &#39;o&#39;)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Stokes Flow (nu=</span><span class="si">{</span><span class="n">nu</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles): Speed &amp; Vectors&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Stokes Flow (Re=</span><span class="si">{</span><span class="n">Reynolds</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles): Speed &amp; Vectors&quot;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;|u|&quot;</span><span class="p">)</span>
 
 <span class="n">im1</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
@@ -1279,7 +1302,7 @@ Iteration 10
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/7942ee5095f68dfb1efdc0791eb7e1acb3bfee1cacaa86628758b756a11b5a6c.png" src="../../_images/7942ee5095f68dfb1efdc0791eb7e1acb3bfee1cacaa86628758b756a11b5a6c.png" />
+<img alt="../../_images/4037304410180a9389e6dd00fafeaaaa5ff0811d8c8b2840fefb7ed7484f2b9d.png" src="../../_images/4037304410180a9389e6dd00fafeaaaa5ff0811d8c8b2840fefb7ed7484f2b9d.png" />
 </div>
 </div>
 </div>
@@ -1333,63 +1356,67 @@ Iteration 10
 <span class="expanded">Hide code cell source</span>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Compute spectral decomposition of the problem</span>
-<span class="c1"># Use a set of shifts to evaluate Smallest magnitude w.r.t. the shift. Shift values on the imag axis</span>
-<span class="n">sigma_vec</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">.0</span><span class="p">,</span> <span class="mf">2.</span><span class="n">j</span><span class="p">,</span> <span class="mf">4.</span><span class="n">j</span><span class="p">,</span> <span class="mf">6.</span><span class="n">j</span> <span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_eigs</span> <span class="o">=</span> <span class="kc">True</span>
 
-<span class="c1">#&gt; Solve A @ x = w * M @ x for the 10 largest-real part eigenvalues</span>
-<span class="c1"># Something strange in the eigs() routine. If you set sigma (shift), LM goes for SM, and viceversa</span>
-<span class="n">n_eigs</span> <span class="o">=</span> <span class="mi">20</span>
-<span class="n">vals</span><span class="p">,</span> <span class="n">vecs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-<span class="n">isigma</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">sigma</span> <span class="ow">in</span> <span class="n">sigma_vec</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Iter: </span><span class="si">{</span><span class="n">isigma</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sigma_vec</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">, Sigma: </span><span class="si">{</span><span class="n">sigma</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">vals1</span><span class="p">,</span> <span class="n">vecs1</span> <span class="o">=</span> <span class="n">eigs</span><span class="p">(</span><span class="o">-</span><span class="n">A_uu</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_eigs</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">B_uu</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;LM&quot;</span><span class="p">)</span>
-    <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals1</span><span class="p">)</span>
-    <span class="n">vecs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vecs1</span><span class="p">)</span>
-
-    <span class="n">isigma</span> <span class="o">+=</span> <span class="mi">1</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">vals1</span><span class="p">)</span>
-
-<span class="c1"># print(&quot;Eigenvalues with largest real part&quot;)</span>
-<span class="c1"># print(vals)</span>
+<span class="k">if</span> <span class="n">run_eigs</span><span class="p">:</span>
+    
+    <span class="c1">#&gt; Compute spectral decomposition of the problem</span>
+    <span class="c1"># Use a set of shifts to evaluate Smallest magnitude w.r.t. the shift. Shift values on the imag axis</span>
+    <span class="n">sigma_vec</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">.0</span><span class="p">,</span> <span class="mf">2.</span><span class="n">j</span><span class="p">,</span> <span class="mf">4.</span><span class="n">j</span><span class="p">,</span> <span class="mf">6.</span><span class="n">j</span> <span class="p">]</span>
+    
+    <span class="c1">#&gt; Solve A @ x = w * M @ x for the 10 largest-real part eigenvalues</span>
+    <span class="c1"># Something strange in the eigs() routine. If you set sigma (shift), LM goes for SM, and viceversa</span>
+    <span class="n">n_eigs</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">vals</span><span class="p">,</span> <span class="n">vecs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="n">isigma</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">sigma</span> <span class="ow">in</span> <span class="n">sigma_vec</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Iter: </span><span class="si">{</span><span class="n">isigma</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sigma_vec</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">, Sigma: </span><span class="si">{</span><span class="n">sigma</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">vals1</span><span class="p">,</span> <span class="n">vecs1</span> <span class="o">=</span> <span class="n">eigs</span><span class="p">(</span><span class="o">-</span><span class="n">A_uu</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_eigs</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">B_uu</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;LM&quot;</span><span class="p">)</span>
+        <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals1</span><span class="p">)</span>
+        <span class="n">vecs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vecs1</span><span class="p">)</span>
+    
+        <span class="n">isigma</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">vals1</span><span class="p">)</span>
+    
+    <span class="c1"># print(&quot;Eigenvalues with largest real part&quot;)</span>
+    <span class="c1"># print(vals)</span>
 </pre></div>
 </div>
 </div>
 </details>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iter: 0/3, Sigma: 0.0
-[-0.54655358+0.j         -0.72090285+0.j         -1.05938238+0.j
- -1.37236915-1.04481532j -1.37236915+1.04481532j -1.9303519 -0.78419991j
- -1.9303519 +0.78419991j -2.2161813 -0.24359583j -2.2161813 +0.24359583j
- -2.25123585-1.44755407j -2.25123585+1.44755407j -2.64839984-0.28488703j
- -2.64839984+0.28488703j -2.42778693-1.27277666j -2.42778693+1.27277666j
- -2.7488088 -0.72327789j -2.7488088 +0.72327789j -2.85725432-0.97758659j
- -2.85725432+0.97758659j -3.07277838+0.j        ]
+[-0.10018825+0.j         -0.30446362+0.j         -0.49044983+0.j
+ -0.77153002+0.j         -0.88674269-0.27034992j -0.88674269+0.27034992j
+ -0.95476782-0.20709064j -0.95476782+0.20709064j -0.79079117-0.8422122j
+ -0.79079117+0.8422122j  -0.95850904-0.91305215j -0.95850904+0.91305215j
+ -1.1169331 -0.06908297j -1.1169331 +0.06908297j -1.19219233-0.0348859j
+ -1.19219233+0.0348859j  -1.20857055-0.25909726j -1.20857055+0.25909726j
+ -1.37341345-0.14237662j -1.37341345+0.14237662j]
 Iter: 1/3, Sigma: 2j
-[-1.37236915+1.04481532j -1.37236915-1.04481532j -2.25123586-1.44755407j
- -2.25123586+1.44755407j -1.9303519 -0.78419991j -1.9303519 +0.78419991j
- -2.42778682-1.27277658j -2.42778682+1.27277658j -2.56598363-1.9830749j
- -2.56598363+1.9830749j  -3.00170258-2.32716353j -3.00170258+2.32716353j
- -2.21618127-0.24359579j -2.21618127+0.24359579j -2.85722493-0.97734261j
- -2.85722493+0.97734261j -2.74882474-0.72323536j -2.74882474+0.72323536j
- -2.64840022-0.28488887j -2.64840022+0.28488887j]
+[-1.44317311-1.6922802j  -1.44317311+1.6922802j  -1.5877149 -1.90412561j
+ -1.5877149 +1.90412561j -1.33902834+1.37502546j -1.33902834-1.37502546j
+ -1.3100369 +1.30176645j -1.3100369 -1.30176645j -1.77969492-2.04660784j
+ -1.77969492+2.04660784j -1.06985018+1.15779425j -1.06985018-1.15779425j
+ -1.99550315-2.20833619j -1.99550315+2.20833619j -2.19563739-2.34332033j
+ -2.19563739+2.34332033j -0.95851087+0.91305046j -0.95851087-0.91305046j
+ -1.67047711-1.17089536j -1.67047711+1.17089536j]
 Iter: 2/3, Sigma: 4j
-[-3.5247538 -3.33885935j -3.5247538 +3.33885935j -3.86240738-3.94967765j
- -3.86240738+3.94967765j -3.26121638-2.67764869j -3.26121638+2.67764869j
- -3.00170249+2.32716354j -3.00170249-2.32716354j -4.24395709-4.52892638j
- -4.24395709+4.52892638j -2.56598312+1.9830741j  -2.56598312-1.9830741j
- -3.58828356-2.36321995j -3.58828356+2.36321995j -4.66857167-5.07955598j
- -4.66857167+5.07955598j -4.14963529-2.1029804j  -4.14963529+2.1029804j
- -3.52076843+1.51560549j -3.52076843-1.51560549j]
+[-3.00462338-3.5059302j  -3.00462338+3.5059302j  -2.7695001 -3.10415412j
+ -2.7695001 +3.10415412j -3.22669227-4.04239228j -3.22669227+4.04239228j
+ -2.48208639+2.7155434j  -2.48208639-2.7155434j  -3.34283352-4.65219459j
+ -3.34283352+4.65219459j -3.47411703-5.29203366j -3.47411703+5.29203366j
+ -2.19956223+2.34075885j -2.19956223-2.34075885j -2.37891628+2.4304513j
+ -2.37891628-2.4304513j  -2.00166283+2.19639225j -2.00166283-2.19639225j
+ -2.83207319+2.64244577j -2.83207319-2.64244577j]
 Iter: 3/3, Sigma: 6j
-[-4.24395725-4.52892641j -4.24395725+4.52892641j -4.668572  -5.07955577j
- -4.668572  +5.07955577j -3.86240851+3.94967836j -3.86240851-3.94967836j
- -5.13972496-5.57728086j -5.13972496+5.57728086j -5.56289001-5.96073475j
- -5.56289001+5.96073475j -3.52475973+3.33886236j -3.52475973-3.33886236j
- -5.8724137 -6.46130531j -5.8724137 +6.46130531j -6.31553084-7.03795041j
- -6.31553084+7.03795041j -3.2612175 +2.67763657j -3.2612175 -2.67763657j
- -6.1508482 -3.64481147j -6.1508482 +3.64481147j]
+[-3.63267861-5.89328835j -3.63267861+5.89328835j -3.76591803-6.46819291j
+ -3.76591803+6.46819291j -3.47413196-5.29205496j -3.47413196+5.29205496j
+ -3.89632869-7.05855157j -3.89632869+7.05855157j -4.04725066-7.64075403j
+ -4.04725066+7.64075403j -3.34295036+4.65197353j -3.34295036-4.65197353j
+ -4.19813   -8.20440537j -4.19813   +8.20440537j -4.69488007-6.39672612j
+ -4.69488007+6.39672612j -4.58883106-5.93171837j -4.58883106+5.93171837j
+ -3.20023495+4.01169839j -3.20023495-4.01169839j]
 </pre></div>
 </div>
 </div>
@@ -1401,20 +1428,510 @@ Iter: 3/3, Sigma: 6j
 <span class="expanded">Hide code cell source</span>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Re(s)&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Im(s)&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Re(s)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Im(s)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Re(s)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Im(s)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+
+
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/378caedcde0f36e55ba2e950854a5e67b601f47c15d6c5397617e19a5b23c705.png" src="../../_images/378caedcde0f36e55ba2e950854a5e67b601f47c15d6c5397617e19a5b23c705.png" />
+<img alt="../../_images/f33e17138b178d0b2174e2f346697917fc83d33e06a977abf814793b232d938c.png" src="../../_images/f33e17138b178d0b2174e2f346697917fc83d33e06a977abf814793b232d938c.png" />
 </div>
+</div>
+</div>
+<div class="section" id="non-modal-response-analysis">
+<h3><span class="section-number">44.2.2.5. </span>Non-modal response analysis<a class="headerlink" href="#non-modal-response-analysis" title="Permalink to this heading">#</a></h3>
+<p>The Fourier transform of the discrete version of the problem can be formally written as</p>
+<div class="math notranslate nohighlight">
+\[\left[ i \omega \mathbf{B} + \mathbf{L}(\mathbf{U}) \right] \mathbf{z}(\omega) = \mathbf{f}(\omega) \ , \]</div>
+<p>so that the relation between the input and the state is <span class="math notranslate nohighlight">\(\mathbf{u}(\omega) = \mathbf{G}(\omega) \mathbf{f}(\omega)\)</span>, with the fransfer function matrix <span class="math notranslate nohighlight">\(\mathbf{G}(\omega) = \left( i \omega \mathbf{B} + \mathbf{L}(\mathbf{U}) \right)^{-1}\)</span>.</p>
+<div class="section" id="optimal-harmonic-forcing">
+<h4><span class="section-number">44.2.2.5.1. </span>Optimal harmonic forcing<a class="headerlink" href="#optimal-harmonic-forcing" title="Permalink to this heading">#</a></h4>
+<p>Optimal harmonic forcing can be computed for a set of <span class="math notranslate nohighlight">\(\omega\)</span> computing the SVD of the matrix</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{X}(\omega) = \mathbf{L} \mathbf{G}(\omega) \mathbf{L}_f^{-1} \ ,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mathbf{L}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{L}_f\)</span> the Cholesky factors of the mass matrices representing the norms (or semi-norm for the state) of the state and the forcing, <span class="math notranslate nohighlight">\(\| \mathbf{u} \|^2_{L^2(\Omega)} = \mathbf{u}^T \mathbf{W} \mathbf{u}\)</span>. Here <span class="math notranslate nohighlight">\(\mathbf{W} = \mathbf{L}^* \mathbf{L}\)</span>.</p>
+<p><strong>Optimal harmonic forcing without Cholesky factorization.</strong> In order to avoid Cholesky factorization of the weight matrices, the optimal harmonic forcing/response is computed using an algorithm exploiting a generalized eigenvalue problem. The objective function</p>
+<div class="math notranslate nohighlight">
+\[J(\omega) = \frac{\langle \mathbf{z}, \mathbf{z} \rangle_{\mathbf{W}}}{\langle \mathbf{f}, \mathbf{f} \rangle_{\mathbf{W}_f}} = \frac{\mathbf{f}^* \mathbf{G}^* \mathbf{W} \mathbf{G} \mathbf{f}}{\mathbf{f}^* \mathbf{W}_f \mathbf{f}}  \]</div>
+<p>can be interpreted as the Rayleigh quotient of the generalized eigenvalue problem</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{G}^* \mathbf{W} \mathbf{G} \mathbf{f} = s \mathbf{W}_{f} \mathbf{f} \ ,\]</div>
+<p>with symmetric matrices. The following routine is meant for a strictly proper LTI system</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+  &amp; \mathbf{E} \dot{\mathbf{x}} = \mathbf{A} \mathbf{x} + \mathbf{B} \mathbf{f} \\
+  &amp; \mathbf{z} = \mathbf{C} \mathbf{x} \ ,
+\end{aligned} \right.\end{split}\]</div>
+<p>with state <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>, input <span class="math notranslate nohighlight">\(\mathbf{f}\)</span> and output <span class="math notranslate nohighlight">\(\mathbf{z}\)</span>.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">scipy.sparse.linalg</span> <span class="kn">import</span> <span class="n">LinearOperator</span><span class="p">,</span> <span class="n">eigs</span><span class="p">,</span> <span class="n">splu</span>
+
+<span class="k">def</span> <span class="nf">optimal_forcing_direct</span><span class="p">(</span><span class="n">omega</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">Wf</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Maximizes J(omega) = (f^H G^H W G f) / (f^H Wf f) using sparse FEM matrices</span>
+<span class="sd">    W and Wf directly, without Cholesky factorization.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="c1"># Resolvent linear solves for G and G^*</span>
+    <span class="n">shifted</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">E</span> <span class="o">-</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">lu_G</span> <span class="o">=</span> <span class="n">splu</span><span class="p">(</span><span class="n">shifted</span><span class="p">)</span>
+    <span class="n">lu_GH</span> <span class="o">=</span> <span class="n">splu</span><span class="p">(</span><span class="n">shifted</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">tocsc</span><span class="p">())</span>
+    
+    <span class="n">W_csc</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">Wf_csc</span> <span class="o">=</span> <span class="n">Wf</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">C_csc</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">B_csc</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    
+    <span class="n">n</span> <span class="o">=</span> <span class="n">B_csc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">([</span><span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+    
+    <span class="k">def</span> <span class="nf">apply_G</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">C_csc</span> <span class="o">@</span> <span class="n">lu_G</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">B_csc</span> <span class="o">@</span> <span class="n">f</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">apply_GH</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">B_csc</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">lu_GH</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">C_csc</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">z</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">apply_num</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+        <span class="c1"># Numerator operator: G^* W G f</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">apply_G</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">apply_GH</span><span class="p">(</span><span class="n">W_csc</span> <span class="o">@</span> <span class="n">z</span><span class="p">)</span>
+    
+    <span class="n">Num_op</span> <span class="o">=</span> <span class="n">LinearOperator</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">matvec</span><span class="o">=</span><span class="n">apply_num</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    
+    <span class="c1"># Generalized eigenproblem: (G^* W G) f = lambda Wf f</span>
+    <span class="c1"># Note: scipy.sparse.linalg.eigs accepts sparse/LinearOperator M for A x = lambda M x</span>
+    <span class="n">eigvals</span><span class="p">,</span> <span class="n">eigvecs</span> <span class="o">=</span> <span class="n">eigs</span><span class="p">(</span><span class="n">Num_op</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">Wf_csc</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;LM&quot;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+   
+    <span class="n">eigvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">eigvals</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">eigvals</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">gains</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">eigvals</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span>  <span class="c1"># sigma_j^2</span>
+    <span class="n">f_modes</span> <span class="o">=</span> <span class="n">eigvecs</span><span class="p">[:,</span> <span class="n">order</span><span class="p">]</span>
+    
+    <span class="c1"># Normalize each forcing mode so ||f_j||_{Wf}^2 = f_j^H Wf f_j = 1</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">f_modes</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">fj</span> <span class="o">=</span> <span class="n">f_modes</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span>
+        <span class="n">norm_wf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">fj</span><span class="p">,</span> <span class="n">Wf_csc</span> <span class="o">@</span> <span class="n">fj</span><span class="p">)))</span>
+        <span class="n">f_modes</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">fj</span> <span class="o">/</span> <span class="n">norm_wf</span>
+    
+    <span class="n">f1</span> <span class="o">=</span> <span class="n">f_modes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">z1</span> <span class="o">=</span> <span class="n">apply_G</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span>
+    <span class="n">gain1</span> <span class="o">=</span> <span class="n">gains</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    
+    <span class="k">return</span> <span class="n">gain1</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">gains</span><span class="p">,</span> <span class="n">f_modes</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<p><strong>Alternative using the SVD.</strong> The algorithm using the SVD can be used without explicitly calling routines for computing Cholesky factorization, spoiling the sparse pattern of the matrices, if the exact weight matrices (usually mass matrices) are replaced with their <strong>lumped</strong> counterparts, i.e. the diagonal matrices with diagonal elements equal to the sum of the elements of the corresponding row,</p>
+<div class="math notranslate nohighlight">
+\[\{ \mathbf{M}_{\rm lumped} \}_{ij} = \sum_{j} M_{ij} \delta_{ij} \ .\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># write the algorithm exploiting svd with lumped mass matrices here</span>
+<span class="c1"># ...</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="low-dimensional-example">
+<h4><span class="section-number">44.2.2.5.2. </span>Low-dimensional example<a class="headerlink" href="#low-dimensional-example" title="Permalink to this heading">#</a></h4>
+<p>Algorithms are first tested on a low-dimensional problem,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{M} \dot{\mathbf{x}} = \mathbf{A} \mathbf{x} + \mathbf{B} \mathbf{f} \ ,\]</div>
+<p>and their results are compared with the optimal harmonic response computed with full SVD.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Low-dimensional example</span>
+<span class="c1"># M * dx_dt = A * x + B * u</span>
+<span class="c1"># a = -2.       # one eigenvalue (avoid -1, otherwise the matrix is defective)</span>
+<span class="c1"># b = 10.       # non-normality coeff</span>
+<span class="kn">from</span> <span class="nn">scipy.sparse</span> <span class="kn">import</span> <span class="n">coo_matrix</span>
+
+<span class="n">nd</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">lowM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">nd</span><span class="p">)</span>
+<span class="n">lowB</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">nd</span><span class="p">)</span> <span class="c1"># np.array([[1., 0.,],[0., 1.]])</span>
+<span class="n">lowA</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span> <span class="o">-</span><span class="mf">.5</span> <span class="p">,</span> <span class="mf">10.</span><span class="p">,</span> <span class="mf">1.</span> <span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">.6</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]])</span>
+<span class="n">lowC</span><span class="p">,</span> <span class="n">lowW</span><span class="p">,</span> <span class="n">lowWf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">nd</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">nd</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">nd</span><span class="p">)</span>
+
+<span class="n">ii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span> <span class="n">nd</span><span class="o">*</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nd</span><span class="p">)])</span>
+<span class="n">jj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nd</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nd</span><span class="p">)])</span>
+
+<span class="n">lowMsparse</span> <span class="o">=</span> <span class="n">coo_matrix</span><span class="p">((</span><span class="n">lowM</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">nd</span><span class="p">))</span>
+<span class="n">lowAsparse</span> <span class="o">=</span> <span class="n">coo_matrix</span><span class="p">((</span><span class="n">lowA</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">nd</span><span class="p">))</span>
+<span class="n">lowBsparse</span> <span class="o">=</span> <span class="n">coo_matrix</span><span class="p">((</span><span class="n">lowB</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">nd</span><span class="p">))</span>
+<span class="n">lowCsparse</span> <span class="o">=</span> <span class="n">coo_matrix</span><span class="p">((</span><span class="n">lowC</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">nd</span><span class="p">))</span>
+<span class="n">lowWsparse</span> <span class="o">=</span> <span class="n">coo_matrix</span><span class="p">((</span><span class="n">lowW</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">nd</span><span class="p">))</span>
+<span class="n">lowWfsparse</span> <span class="o">=</span><span class="n">coo_matrix</span><span class="p">((</span><span class="n">lowWf</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">nd</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Optimal forcing</span>
+
+<span class="c1"># Evaluate the initial condition that gives the largest response after t = Tend,</span>
+<span class="c1"># for several values of Tend</span>
+<span class="n">omega_max</span><span class="p">,</span> <span class="n">domega</span> <span class="o">=</span> <span class="mf">15.</span><span class="p">,</span> <span class="mf">.05</span><span class="p">,</span>
+<span class="n">omegav</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">domega</span><span class="p">,</span> <span class="n">omega_max</span><span class="o">+</span><span class="n">domega</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">domega</span><span class="p">)</span>
+
+<span class="n">ff1</span><span class="p">,</span> <span class="n">xx1</span><span class="p">,</span> <span class="n">ampl</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="n">iomega</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">gains_m</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">n_modes</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="k">for</span> <span class="n">omega</span> <span class="ow">in</span> <span class="n">omegav</span><span class="p">:</span>
+    <span class="c1">#&gt; svd(R*exp(St)*L) to evaluate optimal initial conditions and response with</span>
+    <span class="c1"># the maximum aplification</span>
+    <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="o">*</span><span class="n">omega</span><span class="o">*</span><span class="n">lowM</span><span class="o">-</span><span class="n">lowA</span><span class="p">,</span> <span class="n">lowB</span><span class="p">)</span> <span class="p">)</span>
+
+    <span class="n">gain1</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">gains</span><span class="p">,</span> <span class="n">f_modes</span> <span class="o">=</span> <span class="n">optimal_forcing_direct</span><span class="p">(</span> \
+        <span class="n">omega</span><span class="p">,</span> <span class="n">lowMsparse</span><span class="p">,</span> <span class="n">lowAsparse</span><span class="p">,</span> <span class="n">lowBsparse</span><span class="p">,</span> <span class="n">lowCsparse</span><span class="p">,</span> <span class="n">lowWsparse</span><span class="p">,</span> <span class="n">lowWfsparse</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_modes</span><span class="p">)</span>
+
+    <span class="n">gains_m</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gains</span><span class="p">)</span>
+    <span class="n">ampl</span> <span class="o">+=</span> <span class="p">[</span> <span class="n">s</span> <span class="p">]</span>
+    <span class="n">iomega</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="n">gains_m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">gains_m</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ampl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ampl</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">omegav</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">gains_m</span><span class="p">),</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;darkcyan&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;eig, $G_1(\omega)$&#39;</span><span class="p">)</span>
+<span class="n">ls</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="s1">&#39;:&#39;</span> <span class="p">]</span>
+<span class="k">for</span> <span class="n">iampl</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">ampl</span><span class="p">)[</span><span class="mi">1</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">omegav</span><span class="p">,</span> <span class="n">ampl</span><span class="p">[:,</span><span class="n">iampl</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="n">ls</span><span class="p">[</span><span class="n">iampl</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;svd, $G_</span><span class="si">{</span><span class="n">iampl</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">(\omega)$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s1">&#39;log&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\omega$&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\log_</span><span class="si">{10}</span><span class="s2">(s)$&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../../_images/95cd2a9df2a6b8697870c27de6cacb4a5acad705c788120ebc5645febcc1d04c.png" src="../../_images/95cd2a9df2a6b8697870c27de6cacb4a5acad705c788120ebc5645febcc1d04c.png" />
+</div>
+</div>
+</div>
+<div class="section" id="volume-force-in-navier-stokes-equations">
+<h4><span class="section-number">44.2.2.5.3. </span>Volume force in Navier-Stokes equations<a class="headerlink" href="#volume-force-in-navier-stokes-equations" title="Permalink to this heading">#</a></h4>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{ \begin{aligned}
+ &amp; i \omega \mathbf{u} + ( \mathbf{U} \cdot \nabla ) \mathbf{u} + ( \mathbf{u} \cdot \nabla ) \mathbf{U} - \frac{1}{\rm Re} \nabla^2 \mathbf{u} + \nabla p = \mathbf{f} \\
+ &amp; \nabla \cdot \mathbf{u} = 0 \ ,
+\end{aligned} \right.\end{split}\]</div>
+<p>with homogeneous boundary conditions, and no volume force going to zero at the boundary. FEM solution of this problem here exploits partitioning of the linear system, that becomes</p>
+<div class="math notranslate nohighlight">
+\[\left( i \omega \mathbf{B}_{zz} + \mathbf{L}_{zz}(\mathbf{U}) \right) \mathbf{z} = \mathbf{B}_{z,u} \mathbf{f}_u\]</div>
+<p>with</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{z}_u \in \mathbb{R}^{2 n_{u,u} + n_{p}}\)</span> the nodal values of velocity and pressure on all the dofs except for the Dirichlet dofs (state of the system)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{f}_u \in \mathbb{R}^{2 n_{u,u}}\)</span> the force (input of the system)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{u}_u = \mathbf{z}_u[:2 n_{u,u}] = \mathbf{C} \mathbf{u}\)</span> the nodal values of the velocity only on all the dofs except for the Dirichlet dofs (output of the system)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{B}_{zz}, \, \mathbf{L}_{zz}(\mathbf{U}) \in \mathbb{R}^{2 n_{u,u} + n_{p}, 2 n_{u,u} + n_{p}}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B}_{zu} \in \mathbb{R}^{2 n_{u,u} + n_{p}, 2 n_{u,u}}\)</span>,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{W} = \mathbf{W}_f = \mathbf{B}_{uu} = \mathbf{B}_{zz}[:2 n_{u,u}, :2 n_{u,u}]\)</span></p></li>
+</ul>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># G(omega) z = B f, with G(omega) = i omega E - A    # state-input</span>
+<span class="c1"># u = C z                                            # output-state</span>
+<span class="c1"># W, Wf weight matrices for approximation of continuous norms with nodal values</span>
+<span class="n">M2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">bmat</span><span class="p">([</span>
+    <span class="p">[</span>  <span class="n">M1</span><span class="p">,</span> <span class="n">Zuu</span> <span class="p">],</span>
+    <span class="p">[</span> <span class="n">Zuu</span><span class="p">,</span>  <span class="n">M1</span> <span class="p">]</span>
+<span class="p">])</span>
+
+<span class="n">is_vel_dirichlet</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">n_pts_2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<span class="n">is_vel_dirichlet</span><span class="p">[</span><span class="n">d_dofs</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">u_vel_dofs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">is_vel_dirichlet</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">n_u_vel_dofs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">u_vel_dofs</span><span class="p">)</span>
+<span class="n">n_u_dofs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">u_dofs</span><span class="p">)</span>
+<span class="n">n_d_dofs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">d_dofs</span><span class="p">)</span>
+
+<span class="n">E_hr</span> <span class="o">=</span> <span class="n">B_uu</span>
+<span class="n">A_hr</span> <span class="o">=</span> <span class="o">-</span> <span class="n">A_uu</span>
+<span class="n">B_hr</span> <span class="o">=</span> <span class="n">B_uu</span><span class="p">[:,</span> <span class="p">:</span><span class="n">n_u_vel_dofs</span><span class="p">]</span>
+<span class="n">C_hr</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n_u_vel_dofs</span><span class="p">,</span> <span class="n">n_u_dofs</span><span class="p">)</span>
+
+<span class="n">M2_csr</span> <span class="o">=</span> <span class="n">M2</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+<span class="n">W</span> <span class="o">=</span> <span class="n">M2_csr</span><span class="p">[</span><span class="n">u_vel_dofs</span><span class="p">,:][:,</span><span class="n">u_vel_dofs</span><span class="p">]</span>
+<span class="n">Wf</span> <span class="o">=</span> <span class="n">W</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Check matrices</span>
+<span class="c1"># ones_u_vel_dofs = np.ones(n_u_vel_dofs)</span>
+<span class="c1"># print(np.sum(ones_u_vel_dofs * ( W @ ones_u_vel_dofs)))</span>
+
+<span class="c1"># print(np.sum(ones_u_vel_dofs * ( B_hr[:n_u_vel_dofs,:] @ ones_u_vel_dofs)))</span>
+<span class="c1"># print(np.sum(ones_u_vel_dofs * ( B_uu[:n_u_vel_dofs,:][:, u_vel_dofs] @ ones_u_vel_dofs)))</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">omega_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">.0</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span> <span class="c1"># [ .0, .2, .4, .6, .8, 1., 1.2, 1.4, 1.6, ]</span>
+<span class="n">n_modes</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="n">gains_m</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">z1_m</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">f_modes_m</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">omega</span> <span class="ow">in</span> <span class="n">omega_vec</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Omega: </span><span class="si">{</span><span class="n">omega</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">gain1</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">gains</span><span class="p">,</span> <span class="n">f_modes</span> <span class="o">=</span> <span class="n">optimal_forcing_direct</span><span class="p">(</span><span class="n">omega</span><span class="p">,</span> <span class="n">E_hr</span><span class="p">,</span> <span class="n">A_hr</span><span class="p">,</span> <span class="n">B_hr</span><span class="p">,</span> <span class="n">C_hr</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">Wf</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_modes</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Gains: </span><span class="si">{</span><span class="n">gains</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">z1_m</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">z1</span><span class="p">)</span>
+    <span class="n">gains_m</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gains</span><span class="p">)</span>
+    <span class="n">f_modes_m</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f_modes</span><span class="p">)</span>
+    
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Omega: 0.0
+Gains: [164.36877975 140.72974009  32.54014405  14.50427623  10.6267194 ]
+Omega: 0.2
+Gains: [227.07818447  30.15114281  21.95245523  12.69177927  10.53675189]
+Omega: 0.4
+Gains: [325.7581895   23.22346625  11.74402187   9.98939172   6.8187691 ]
+Omega: 0.6000000000000001
+Gains: [474.92367731  20.94544661  12.26277053   8.77746948   6.37589387]
+Omega: 0.8
+Gains: [609.85332154  20.02960797  13.04714692   8.44835056   6.51521416]
+Omega: 1.0
+Gains: [631.36839535  19.93272786  13.84744634   8.42050037   6.56414382]
+Omega: 1.2000000000000002
+Gains: [526.43154898  20.40370214  14.26637035   8.43360252   6.53952007]
+Omega: 1.4000000000000001
+Gains: [378.01634076  20.93151332  14.02280605   8.36461585   6.45452399]
+Omega: 1.6
+Gains: [253.5037569   20.90739826  13.15408457   8.15541626   6.3112353 ]
+Omega: 1.8
+Gains: [167.9056318   20.15446834  11.85486142   7.80119742   6.103145  ]
+Omega: 2.0
+Gains: [112.72516055  18.86939553  10.38498579   7.34227539   5.81386455]
+Omega: 2.2
+Gains: [77.41242551 17.28978375  8.98782998  6.82388788  5.43617475]
+Omega: 2.4000000000000004
+Gains: [54.5692     15.5791046   7.8126504   6.25920701  4.99304272]
+Omega: 2.6
+Gains: [39.56061603 13.85232381  6.89847539  5.64770331  4.52766927]
+Omega: 2.8000000000000003
+Gains: [29.51998553 12.19589391  6.18985415  5.02603497  4.07766184]
+Omega: 3.0
+Gains: [22.66415375 10.66859502  5.60204893  4.44954594  3.66425051]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># print(np.shape(f_modes_m[0]))</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gains_m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">gains_m</span><span class="p">)</span>
+<span class="c1"># print(gains_m)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">omega_vec</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">gains_m</span><span class="p">),</span> <span class="s1">&#39;o--&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s1">&#39;log&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;$\omega$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;$G_k$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Optimal (and sub-optimal) harmonic response amplification&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../../_images/42620f824002af1d5462774d8f55bc3a725f4ea91f011434b512f61dd0a709ce.png" src="../../_images/42620f824002af1d5462774d8f55bc3a725f4ea91f011434b512f61dd0a709ce.png" />
+</div>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">i_om</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">i_hr</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="c1">#&gt; Retrieve unstable eigenvector</span>
+<span class="n">sol_h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">n_pts_2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+<span class="n">sol_h</span><span class="p">[</span><span class="n">u_vel_dofs</span><span class="p">]</span> <span class="o">=</span> <span class="n">z1_m</span><span class="p">[</span><span class="n">i_om</span><span class="p">]</span> <span class="c1"># unique_vecs[:,unst_idx]</span>
+<span class="n">for_h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">n_pts_2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+<span class="n">for_h</span><span class="p">[</span><span class="n">u_vel_dofs</span><span class="p">]</span> <span class="o">=</span> <span class="n">f_modes_m</span><span class="p">[</span><span class="n">i_om</span><span class="p">][:,</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># f1 </span>
+
+<span class="n">ux</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">sol_h</span><span class="p">[:</span><span class="n">n_pts_2</span><span class="p">])</span>
+<span class="n">uy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">sol_h</span><span class="p">[</span><span class="n">n_pts_2</span> <span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">])</span>
+<span class="c1"># p = np.real(sol_h[2 * n_pts_2:])</span>
+<span class="n">fx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">for_h</span><span class="p">[:</span><span class="n">n_pts_2</span><span class="p">])</span>
+<span class="n">fy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">for_h</span><span class="p">[</span><span class="n">n_pts_2</span> <span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_pts_2</span><span class="p">])</span>
+<span class="n">speed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">)</span>
+
+<span class="n">triang</span> <span class="o">=</span> <span class="n">mtri</span><span class="o">.</span><span class="n">Triangulation</span><span class="p">(</span><span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">d_quiver</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="c1"># im0 = axes[0].tripcolor(triang, speed[:n_pts], shading=&quot;gouraud&quot;, cmap=&quot;viridis&quot;)</span>
+<span class="c1"># # axes[0].quiver(mesh.vertices[::d_quiver, 0], mesh.vertices[::d_quiver, 1], ux[:n_pts:d_quiver], uy[:n_pts:d_quiver], color=&quot;white&quot;, scale=18, width=0.0025)</span>
+<span class="c1"># # axes[0].plot(mesh.p2_nodes[inflow_nodes,0], mesh.p2_nodes[inflow_nodes,1], &#39;o&#39;)</span>
+<span class="c1"># axes[0].set_aspect(&quot;equal&quot;)</span>
+<span class="c1"># axes[0].set_ylabel(&quot;y&quot;)</span>
+<span class="c1"># axes[0].set_title(f&quot;Most unstable, or less stable eigenvector (Real part) (Re={1./nu}, {len(triangles)} triangles)&quot;)</span>
+<span class="c1"># plt.colorbar(im0, ax=axes[0], label=&quot;|u|&quot;)</span>
+
+<span class="n">iax</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">im1</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">ux</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Streamwise component of the velocity field, ux&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;ux&quot;</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Optimal harmonic response (Real part) (Re=</span><span class="si">{</span><span class="n">Reynolds</span><span class="si">}</span><span class="s2">, om=</span><span class="si">{</span><span class="n">omega_vec</span><span class="p">[</span><span class="n">i_om</span><span class="p">]</span><span class="si">}</span><span class="s2">). &quot;</span><span class="p">)</span>
+
+<span class="n">iax</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">im2</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">uy</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Component of the velocity field, uy&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im2</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;uy&quot;</span><span class="p">)</span>
+
+<span class="n">iax</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">im1</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">fx</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Streamwise component of the volume force field, fx&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;ux&quot;</span><span class="p">)</span>
+
+<span class="n">iax</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">im2</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">fy</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Component of the volume force field, fy&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im2</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;uy&quot;</span><span class="p">)</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">iax = 2</span>
+<span class="sd">im3 = axes[iax].tripcolor(triang, p, shading=&quot;gouraud&quot;, cmap=&quot;coolwarm&quot;)</span>
+<span class="sd">axes[iax].set_aspect(&quot;equal&quot;)</span>
+<span class="sd">axes[iax].set_xlabel(&quot;x&quot;)</span>
+<span class="sd">axes[iax].set_ylabel(&quot;y&quot;)</span>
+<span class="sd">axes[iax].set_title(&quot;Pressure Field p&quot;)</span>
+<span class="sd">plt.colorbar(im3, ax=axes[iax], label=&quot;p&quot;)</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../../_images/3ed5cde963dbcfa961998bff45cc877f3ac950451dee69405d045130fde6e274.png" src="../../_images/3ed5cde963dbcfa961998bff45cc877f3ac950451dee69405d045130fde6e274.png" />
+</div>
+</div>
+</div>
+<div class="section" id="inflow-velocity">
+<h4><span class="section-number">44.2.2.5.4. </span>Inflow velocity<a class="headerlink" href="#inflow-velocity" title="Permalink to this heading">#</a></h4>
+<p>…</p>
 </div>
 </div>
 </div>
@@ -1508,6 +2025,13 @@ Iter: 3/3, Sigma: 6j
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modal-analysis-of-the-steady-state-flow">44.2.2.4. Modal analysis of the steady state flow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-modal-response-analysis">44.2.2.5. Non-modal response analysis</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-harmonic-forcing">44.2.2.5.1. Optimal harmonic forcing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#low-dimensional-example">44.2.2.5.2. Low-dimensional example</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-force-in-navier-stokes-equations">44.2.2.5.3. Volume force in Navier-Stokes equations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inflow-velocity">44.2.2.5.4. Inflow velocity</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
