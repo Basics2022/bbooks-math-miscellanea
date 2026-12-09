@@ -161,9 +161,13 @@ def _build_rectangular_channel_mesh(**params):
 def _build_backward_facing_step_mesh(**params):
     """  """
     # parameters
-    L_step, L_total = 1., 6.
-    y_step, H = .5, 1.
-    lc_step, lc_wall, lc_far = .05, .08, .2
+    L_step  = params.get('L_step' , 1.0)
+    L_total = params.get('L_total', 6.0)
+    y_step  = params.get('y_step' , 0.5)
+    H       = params.get('H'      , 1.0)
+    lc_step = params.get('lc_step',  .05)
+    lc_wall = params.get('lc_wall',  .08)
+    lc_far  = params.get('lc_far' ,  .2 )
     
     gmsh.initialize()
     gmsh.model.add("backward_facing_step")
