@@ -1946,6 +1946,211 @@ Gains: [22.66415375 10.66859502  5.60204893  4.44954594  3.66425051]
 <img alt="../../_images/4ef82834b1fa7d5f281c9eca1f6de9eb94925ebeb3793e08e841ea827627e52f.png" src="../../_images/4ef82834b1fa7d5f281c9eca1f6de9eb94925ebeb3793e08e841ea827627e52f.png" />
 </div>
 </div>
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">#&gt; Compute the norm of the resolvent on a grid in the complex plane</span>
+
+<span class="sd"># s_re = np.linspace(eval.real.min() - pad_x, eval.real.max() + pad_x, 90)</span>
+<span class="sd"># s_im = np.linspace(eval.imag.min() - pad_y, eval.imag.max() + pad_y, 90)</span>
+<span class="sd">n_re, n_im = 5, 5</span>
+<span class="sd">s_re = np.linspace(-1., .0, n_re)</span>
+<span class="sd">s_im = np.linspace(.5, 1.5, n_im)</span>
+<span class="sd">SR, SI = np.meshgrid(s_re, s_im)</span>
+<span class="sd">S = SR + 1j * SI</span>
+
+<span class="sd"># 2. Compute 2-norm of resolvent R(s) = (s * M - A)^(-1) on the grid</span>
+<span class="sd"># n = A.shape[0]</span>
+<span class="sd">I_n = sp.eye(n_u_dofs)   # or n_u_vel_dofs</span>
+<span class="sd">n = n_u_dofs</span>
+<span class="sd">R_norm = np.empty_like(SR, dtype=float)</span>
+
+<span class="sd"># Note: check your sign convention against your earlier E, A definitions</span>
+<span class="sd"># (in your earlier code: E = B_uu, A = -A_uu, shifted = 1j*omega*E - A)</span>
+<span class="sd">for i in range(SR.shape[0]):</span>
+<span class="sd">  for j in range(SR.shape[1]):</span>
+<span class="sd">    print(f&quot;{i}, {j} / {n_re}, {n_im}&quot;)</span>
+<span class="sd">    print(&quot;op_mat&quot;)</span>
+<span class="sd">    op_mat = (S[i, j] * B_uu + A_uu).tocsc().astype(np.complex128)</span>
+<span class="sd">    print(&quot;...done.&quot;)</span>
+<span class="sd">    print(&quot;lu factorizations&quot;)</span>
+<span class="sd">    lu = spla.splu(op_mat)</span>
+<span class="sd">    lu_H = spla.splu(op_mat.conj().T.tocsc())</span>
+<span class="sd">    print(&quot;...done.&quot;)</span>
+
+<span class="sd">    def matvec(x):</span>
+<span class="sd">      return lu.solve(x)</span>
+
+<span class="sd">    def rmatvec(y):</span>
+<span class="sd">      return lu_H.solve(y)</span>
+
+<span class="sd">    R_op = spla.LinearOperator(</span>
+<span class="sd">        (n, n), matvec=matvec, rmatvec=rmatvec, dtype=np.complex128</span>
+<span class="sd">    )</span>
+<span class="sd">    # Largest singular value == matrix 2-norm</span>
+<span class="sd">    print(&quot;svds&quot;)</span>
+<span class="sd">    s_max = spla.svds(R_op, k=1, which=&quot;LM&quot;, return_singular_vectors=False)[0]</span>
+<span class="sd">    print(&quot;...done.&quot;)</span>
+<span class="sd">    R_norm[i, j] = float(np.real(s_max))</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+
+<span class="sd">fig, ax = plt.subplots(1,1, figsize=(8, 6))</span>
+<span class="sd">ax.plot(np.real(vals), np.imag(vals), &#39;o&#39;, color=&quot;black&quot;)</span>
+
+<span class="sd">cf = ax.contourf(SR, SI, np.log10(R_norm), levels=20, cmap=&quot;viridis&quot;, alpha=0.85)</span>
+<span class="sd">fig.colorbar(cf, ax=ax, label=r&quot;$\log_{10}\|(sM - A)^{-1}\|_2$&quot;)</span>
+
+<span class="sd">ax.set_xlabel(r&quot;$\Re(s)$&quot;)</span>
+<span class="sd">ax.set_ylabel(r&quot;$\Im(s)$&quot;)</span>
+<span class="sd">ax.set_aspect(&quot;equal&quot;)</span>
+<span class="sd">ax.set_xlim(-2.,.0)</span>
+<span class="sd">ax.set_ylim(.0,2.)</span>
+<span class="sd">ax.grid()</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd"># Parallelization of grid points</span>
+
+<span class="sd">from concurrent.futures import ProcessPoolExecutor</span>
+<span class="sd">import os</span>
+<span class="sd">import numpy as np</span>
+<span class="sd">import scipy.sparse.linalg as spla</span>
+
+<span class="sd"># Optional: avoid thread oversubscription when spawning many worker processes</span>
+<span class="sd">os.environ.setdefault(&quot;OMP_NUM_THREADS&quot;, &quot;1&quot;)</span>
+<span class="sd">os.environ.setdefault(&quot;OPENBLAS_NUM_THREADS&quot;, &quot;1&quot;)</span>
+<span class="sd">os.environ.setdefault(&quot;MKL_NUM_THREADS&quot;, &quot;1&quot;)</span>
+
+<span class="sd"># Globals populated once per worker process via initializer</span>
+<span class="sd">_WORKER_MATRICES = {}</span>
+
+
+<span class="sd">def _init_worker(B_uu, A_uu, n):</span>
+<span class="sd">  _WORKER_MATRICES[&quot;B_uu&quot;] = B_uu.tocsc().astype(np.complex128)</span>
+<span class="sd">  _WORKER_MATRICES[&quot;A_uu&quot;] = A_uu.tocsc().astype(np.complex128)</span>
+<span class="sd">  _WORKER_MATRICES[&quot;n&quot;] = int(n)</span>
+
+
+<span class="sd">def _eval_grid_point(args):</span>
+<span class="sd">  &quot;&quot;&quot;</span><span class="n">Compute</span> <span class="o">||</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">B_uu</span> <span class="o">+</span> <span class="n">A_uu</span><span class="p">)</span><span class="o">^</span><span class="p">{</span><span class="o">-</span><span class="mi">1</span><span class="p">}</span><span class="o">||</span><span class="n">_2</span> <span class="k">for</span> <span class="n">a</span> <span class="n">single</span> <span class="n">grid</span> <span class="n">index</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span><span class="o">.</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">  i, j, s_val = args</span>
+<span class="s2">  B_uu = _WORKER_MATRICES[&quot;B_uu&quot;]</span>
+<span class="s2">  A_uu = _WORKER_MATRICES[&quot;A_uu&quot;]</span>
+<span class="s2">  n = _WORKER_MATRICES[&quot;n&quot;]</span>
+
+<span class="s2">  op_mat = (s_val * B_uu + A_uu).tocsc().astype(np.complex128)</span>
+<span class="s2">  lu = spla.splu(op_mat)</span>
+<span class="s2">  lu_H = spla.splu(op_mat.conj().T.tocsc())</span>
+
+<span class="s2">  def matvec(x):</span>
+<span class="s2">    return lu.solve(x)</span>
+
+<span class="s2">  def rmatvec(y):</span>
+<span class="s2">    return lu_H.solve(y)</span>
+
+<span class="s2">  R_op = spla.LinearOperator(</span>
+<span class="s2">      (n, n), matvec=matvec, rmatvec=rmatvec, dtype=np.complex128</span>
+<span class="s2">  )</span>
+<span class="s2">  s_max = spla.svds(R_op, k=1, which=&quot;LM&quot;, return_singular_vectors=False)[0]</span>
+<span class="s2">  return i, j, float(np.real(s_max))</span>
+
+
+<span class="s2">def compute_resolvent_grid_parallel(</span>
+<span class="s2">    S, B_uu, A_uu, n, max_workers=None, cache_path=None</span>
+<span class="s2">):</span>
+<span class="s2">  if cache_path and os.path.exists(cache_path):</span>
+<span class="s2">    data = np.load(cache_path)</span>
+<span class="s2">    return data[&quot;R_norm&quot;]</span>
+
+<span class="s2">  R_norm = np.empty(S.shape, dtype=float)</span>
+<span class="s2">  tasks = [</span>
+<span class="s2">      (i, j, complex(S[i, j]))</span>
+<span class="s2">      for i in range(S.shape[0])</span>
+<span class="s2">      for j in range(S.shape[1])</span>
+<span class="s2">  ]</span>
+
+<span class="s2">  with ProcessPoolExecutor(</span>
+<span class="s2">      max_workers=max_workers,</span>
+<span class="s2">      initializer=_init_worker,</span>
+<span class="s2">      initargs=(B_uu, A_uu, n),</span>
+<span class="s2">  ) as pool:</span>
+<span class="s2">    for done_count, (i, j, val) in enumerate(</span>
+<span class="s2">        pool.map(_eval_grid_point, tasks), start=1</span>
+<span class="s2">    ):</span>
+<span class="s2">      R_norm[i, j] = val</span>
+<span class="s2">      if done_count % 5 == 0 or done_count == len(tasks):</span>
+<span class="s2">        print(f&quot;Completed </span><span class="si">{done_count}</span><span class="s2">/{len(tasks)} grid points&quot;)</span>
+
+<span class="s2">  if cache_path:</span>
+<span class="s2">    np.savez(cache_path, S=S, R_norm=R_norm)</span>
+
+<span class="s2">  return R_norm</span>
+<span class="s2">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">n_re, n_im = 5, 5</span>
+<span class="sd">s_re = np.linspace(-1.0, 0.0, n_re)</span>
+<span class="sd">s_im = np.linspace(0.5, 1.5, n_im)</span>
+<span class="sd">SR, SI = np.meshgrid(s_re, s_im)</span>
+<span class="sd">S = SR + 1j * SI</span>
+<span class="sd">n = n_u_dofs</span>
+
+<span class="sd">R_norm = compute_resolvent_grid_parallel(</span>
+<span class="sd">    S,</span>
+<span class="sd">    B_uu,</span>
+<span class="sd">    A_uu,</span>
+<span class="sd">    n,</span>
+<span class="sd">    max_workers=4,  # tune to available cores and RAM</span>
+<span class="sd">    cache_path=&quot;resolvent_norm_grid.npz&quot;,</span>
+<span class="sd">)</span>
+<span class="sd">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
 </div>
 <div class="section" id="inflow-velocity">
 <h4><span class="section-number">44.2.2.5.4. </span>Inflow velocity<a class="headerlink" href="#inflow-velocity" title="Permalink to this heading">#</a></h4>
