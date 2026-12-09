@@ -75,7 +75,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="shortcut icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="59.2.2. Advection-diffusion-reaction problem" href="fem-2d-advection-diffusion-reaction-steady.html" />
+    <link rel="next" title="59.2.2. Unsteady diffusion problem" href="fem-2d-diffusion-unsteady.html" />
     <link rel="prev" title="59.2. Introduction to FEM in multi-dimensional domains" href="fem-nd-introduction.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -387,11 +387,13 @@ const thebe_selector_output = ".output, .cell_output"
 </li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="fem-nd-introduction.html">59.2. Introduction to FEM in multi-dimensional domains</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-21"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">59.2.1. Poisson problem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.2.2. Advection-diffusion-reaction problem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fem-stokes-navier-stokes-intro.html">59.2.3. Introduction to Stokes and Navier-Stokes problems</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fem-2d-stokes-steady.html">59.2.4. Stokes problem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.2.5. Navier-Stokes problem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.2.6. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-2d-diffusion-unsteady.html">59.2.2. Unsteady diffusion problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html">59.2.3. Advection-diffusion-reaction problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-stokes-navier-stokes-intro.html">59.2.4. Introduction to Stokes and Navier-Stokes problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-2d-stokes-steady.html">59.2.5. Stokes problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.2.6. Navier-Stokes problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.2.7. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-2d-navier-cauchy.html">59.2.8. Navier-Cauchy problem for small-displacement linear elasticity</a></li>
 </ul>
 </li>
 </ul>
@@ -785,7 +787,12 @@ document.write(`
 <p><strong>todo</strong> describe the example shown below</p>
 <div class="section" id="import-libraries">
 <h3><span class="section-number">59.2.1.2.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
@@ -798,8 +805,14 @@ document.write(`
 </pre></div>
 </div>
 </div>
+</details>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
 
@@ -807,11 +820,17 @@ document.write(`
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 <div class="section" id="mesh">
 <h3><span class="section-number">59.2.1.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
 <span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
@@ -823,6 +842,7 @@ document.write(`
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
 Info    : [  0%] Meshing curve 1 (Line)
@@ -844,7 +864,12 @@ Info    : 2464 nodes 4935 elements
 </div>
 <div class="section" id="mesh-inspection">
 <h4><span class="section-number">59.2.1.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
 <span class="c1"># while all the others entities collect the borders of the domain</span>
@@ -852,13 +877,19 @@ Info    : 2464 nodes 4935 elements
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39;])
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
@@ -872,6 +903,7 @@ Info    : 2464 nodes 4935 elements
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <img alt="../../_images/47f9c1d743072a44fa2738fcc3878273ddccbb231a57bb3c6f557851735806a4.png" src="../../_images/47f9c1d743072a44fa2738fcc3878273ddccbb231a57bb3c6f557851735806a4.png" />
 </div>
@@ -880,7 +912,12 @@ Info    : 2464 nodes 4935 elements
 <div class="section" id="data-handling">
 <h4><span class="section-number">59.2.1.2.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h4>
 <p>Build a useful dict, to prescribe boundary conditions with <span class="math notranslate nohighlight">\(\mathbb{P}_2\)</span> elements. <strong>todo</strong> These operations should be moved into classes and routines…</p>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Dict associating labels with node ids. &quot;domain&quot; label is removed from this dict</span>
 <span class="n">p2_bnd_nodes_entity</span> <span class="o">=</span> <span class="p">{</span> <span class="n">entity</span><span class="p">:</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_boundary_dofs</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">entity</span><span class="o">=</span><span class="n">entity</span><span class="p">,</span> <span class="n">marker_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="p">}</span>
@@ -888,6 +925,7 @@ Info    : 2464 nodes 4935 elements
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 9613, 9614, 9615], shape=(9616,))
 </pre></div>
@@ -898,7 +936,12 @@ Info    : 2464 nodes 4935 elements
 </div>
 <div class="section" id="inputs-forcing-and-boundary-conditions">
 <h3><span class="section-number">59.2.1.2.3. </span>Inputs: forcing and boundary conditions<a class="headerlink" href="#inputs-forcing-and-boundary-conditions" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Polynomial degree of the shape functions</span>
 <span class="n">degree</span> <span class="o">=</span> <span class="mi">2</span>
@@ -916,10 +959,16 @@ Info    : 2464 nodes 4935 elements
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <div class="section" id="finding-indices-and-computing-values-of-the-boundary-conditions">
 <h4><span class="section-number">59.2.1.2.3.1. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bnd_coords</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">bnd_dofs</span> <span class="o">=</span> <span class="p">[]</span>
@@ -945,11 +994,17 @@ Info    : 2464 nodes 4935 elements
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 <div class="section" id="fem-equations">
 <h4><span class="section-number">59.2.1.2.3.2. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Assemble linear system, without boundary conditions</span>
 <span class="c1"># A, b = assemble_stiffness_and_rhs(mesh, degree=deg, rhs_fn=f_rhs)</span>
@@ -958,11 +1013,17 @@ Info    : 2464 nodes 4935 elements
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 <div class="section" id="partition-and-solve-the-system-of-equations">
 <h4><span class="section-number">59.2.1.2.3.3. </span>Partition and solve the system of equations<a class="headerlink" href="#partition-and-solve-the-system-of-equations" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Solve the linear system</span>
 <span class="c1"># Could it be useful to have a routine that returns the partitioned system, w/o</span>
@@ -971,6 +1032,7 @@ Info    : 2464 nodes 4935 elements
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>u_dofs: 
  [   4    5    6 ... 9613 9614 9615]
@@ -988,7 +1050,12 @@ d_dofs:
 </div>
 <div class="section" id="results">
 <h3><span class="section-number">59.2.1.2.4. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize P2 solution on the finest unstructured mesh</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
@@ -1013,6 +1080,7 @@ d_dofs:
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <img alt="../../_images/96f0e2f9d3e2628b43dacd3633f1edf14a1aa1fe11391c4071ae70887565fbf6.png" src="../../_images/96f0e2f9d3e2628b43dacd3633f1edf14a1aa1fe11391c4071ae70887565fbf6.png" />
 </div>
@@ -1061,11 +1129,11 @@ d_dofs:
       </div>
     </a>
     <a class="right-next"
-       href="fem-2d-advection-diffusion-reaction-steady.html"
+       href="fem-2d-diffusion-unsteady.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">59.2.2. </span>Advection-diffusion-reaction problem</p>
+        <p class="prev-next-title"><span class="section-number">59.2.2. </span>Unsteady diffusion problem</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

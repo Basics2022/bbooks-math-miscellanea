@@ -393,6 +393,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l3"><a class="reference internal" href="fem-2d-stokes-steady.html">59.2.5. Stokes problem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.2.6. Navier-Stokes problem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.2.7. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-2d-navier-cauchy.html">59.2.8. Navier-Cauchy problem for small-displacement linear elasticity</a></li>
 </ul>
 </li>
 </ul>
@@ -700,12 +701,12 @@ document.write(`
 </tr>
 <tr class="row-odd"><td class="text-left"><p><a class="reference internal" href="fem-2d-diffusion-unsteady.html#pde-fem-nd-diffusion-unsteady"><span class="std std-ref">Unsteady heat equation</span></a></p></td>
 <td class="text-left"><p>Parabolic problem in <span class="math notranslate nohighlight">\(\Omega \times [0, T]\)</span></p></td>
-<td class="text-left"><p>Mass matrix</p></td>
+<td class="text-left"><p>Time-evolution, semi-discretization in time, mass matrix</p></td>
 <td class="text-left"><p></p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><a class="reference internal" href="fem-2d-advection-diffusion-reaction-steady.html#pde-fem-nd-advection-diffusion-reaction"><span class="std std-ref">Diffusion-advection-reaction</span></a></p></td>
 <td class="text-left"><p></p></td>
-<td class="text-left"><p></p></td>
+<td class="text-left"><p>Advection matrix,…</p></td>
 <td class="text-left"><p></p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><a class="reference internal" href="fem-2d-stokes-steady.html#pde-fem-nd-stokes"><span class="std std-ref">Stokes</span></a></p></td>
@@ -718,10 +719,15 @@ document.write(`
 <td class="text-left"><p></p></td>
 <td class="text-left"><p>Incompressible flows. Fully resolved (low to moderate Reynolds, to avoid huge computational cost or the need for turbulence models)</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>Navier-Cauchy</p></td>
+<tr class="row-odd"><td class="text-left"><p><a class="reference internal" href="fem-2d-navier-cauchy.html#pde-fem-nd-navier-cauchy"><span class="std std-ref">Navier-Cauchy</span></a></p></td>
 <td class="text-left"><p></p></td>
 <td class="text-left"><p></p></td>
 <td class="text-left"><p>Linear elasticity (small displacement, small strain)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Boussinesq model</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p>Buoyancy in liquids</p></td>
 </tr>
 </tbody>
 </table>
