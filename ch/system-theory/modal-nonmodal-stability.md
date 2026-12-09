@@ -10,7 +10,7 @@
 * Examples:
   * ...
   * Incompressible flows:
-    * [Navier-Stokes equations: cylinder or hole]()
+    * [Navier-Stokes equations: cylinder or hole](system-theory:modal-non-modal-stability:ns:cylinder)
     * [Navier-Stokes equations: backward-facing step](system-theory:modal-non-modal-stability:ns:backward-facing-step)
 
 ```
