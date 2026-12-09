@@ -877,13 +877,13 @@ Info    : 2542 nodes 5088 elements
 </div>
 <div class="section" id="mesh-inspection">
 <h4><span class="section-number">44.2.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
-<div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
 <span class="expanded">Hide code cell source</span>
 </summary>
-<div class="cell_input docutils container">
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; On a coarser grid, to avoid large-dimensional files</span>
 <span class="n">params_coarse</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc_step&#39;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span> <span class="s1">&#39;lc_wall&#39;</span><span class="p">:</span> <span class="mf">.2</span><span class="p">,</span> <span class="s1">&#39;lc_far&#39;</span><span class="p">:</span> <span class="mf">.25</span><span class="p">,</span> <span class="s1">&#39;L_total&#39;</span><span class="p">:</span> <span class="mf">8.</span> <span class="p">}</span>
 
@@ -902,6 +902,11 @@ Info    : 2542 nodes 5088 elements
 </div>
 </div>
 </details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
 Info    : [  0%] Meshing curve 1 (Line)
@@ -920,6 +925,7 @@ dict_keys([&#39;walls&#39;, &#39;outflow&#39;, &#39;inflow&#39;, &#39;domain&#39
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
@@ -1349,13 +1355,13 @@ Iteration: 10, |Res|: None
 </div>
 </details>
 </div>
-<div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
 <span class="expanded">Hide code cell source</span>
 </summary>
-<div class="cell_input docutils container">
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_eigs</span> <span class="o">=</span> <span class="kc">True</span>
 
 <span class="k">if</span> <span class="n">run_eigs</span><span class="p">:</span>
@@ -1384,6 +1390,11 @@ Iteration: 10, |Res|: None
 </div>
 </div>
 </details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iter: 0/3, Sigma: 0.0
 [-0.10018825+0.j         -0.30446362+0.j         -0.49044983+0.j
@@ -1420,6 +1431,7 @@ Iter: 3/3, Sigma: 6j
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
@@ -1735,13 +1747,13 @@ Iter: 3/3, Sigma: 6j
 </div>
 </details>
 </div>
-<div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
 <span class="expanded">Hide code cell source</span>
 </summary>
-<div class="cell_input docutils container">
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">omega_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">.0</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span> <span class="c1"># [ .0, .2, .4, .6, .8, 1., 1.2, 1.4, 1.6, ]</span>
 <span class="n">n_modes</span> <span class="o">=</span> <span class="mi">5</span>
 
@@ -1761,6 +1773,11 @@ Iter: 3/3, Sigma: 6j
 </div>
 </div>
 </details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Omega: 0.0
 Gains: [164.36877975 140.72974009  32.54014405  14.50427623  10.6267194 ]
@@ -1797,6 +1814,7 @@ Gains: [22.66415375 10.66859502  5.60204893  4.44954594  3.66425051]
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
@@ -1898,7 +1916,7 @@ Gains: [22.66415375 10.66859502  5.60204893  4.44954594  3.66425051]
 <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Streamwise component of the volume force field, fx&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;ux&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;fx&quot;</span><span class="p">)</span>
 
 <span class="n">iax</span> <span class="o">=</span> <span class="mi">3</span>
 <span class="n">im2</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">fy</span><span class="p">[:</span><span class="n">n_pts</span><span class="p">],</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;gouraud&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
@@ -1906,7 +1924,7 @@ Gains: [22.66415375 10.66859502  5.60204893  4.44954594  3.66425051]
 <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Component of the volume force field, fy&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im2</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;uy&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im2</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">iax</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;fy&quot;</span><span class="p">)</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">iax = 2</span>
@@ -1925,7 +1943,7 @@ Gains: [22.66415375 10.66859502  5.60204893  4.44954594  3.66425051]
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/3ed5cde963dbcfa961998bff45cc877f3ac950451dee69405d045130fde6e274.png" src="../../_images/3ed5cde963dbcfa961998bff45cc877f3ac950451dee69405d045130fde6e274.png" />
+<img alt="../../_images/4ef82834b1fa7d5f281c9eca1f6de9eb94925ebeb3793e08e841ea827627e52f.png" src="../../_images/4ef82834b1fa7d5f281c9eca1f6de9eb94925ebeb3793e08e841ea827627e52f.png" />
 </div>
 </div>
 </div>
