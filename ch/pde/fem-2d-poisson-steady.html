@@ -807,33 +807,21 @@ document.write(`
 </div>
 </details>
 </div>
-<div class="cell tag_hide-input docutils container">
-<details class="hide above-input">
-<summary aria-label="Toggle hidden content">
-<span class="collapsed">Show code cell source</span>
-<span class="expanded">Hide code cell source</span>
-</summary>
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
-
-<span class="n">mesh_label</span> <span class="o">=</span> <span class="s2">&quot;cylinder in channel&quot;</span>
-</pre></div>
-</div>
-</div>
-</details>
-</div>
 </div>
 <div class="section" id="mesh">
 <h3><span class="section-number">59.2.1.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
-<div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
 <span class="expanded">Hide code cell source</span>
 </summary>
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
-<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc_cyl&#39;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span> <span class="s1">&#39;L&#39;</span><span class="p">:</span> <span class="mf">4.</span> <span class="p">}</span>
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
+<span class="n">mesh_label</span> <span class="o">=</span> <span class="s2">&quot;cylinder in channel&quot;</span>
+
+<span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc_cyl&#39;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span> <span class="s1">&#39;L&#39;</span><span class="p">:</span> <span class="mf">4.</span><span class="p">,</span> <span class="s1">&#39;cx&#39;</span><span class="p">:</span> <span class="mf">2.</span> <span class="p">}</span>
 <span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
 <span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
 <span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
@@ -844,6 +832,11 @@ document.write(`
 </div>
 </div>
 </details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
 Info    : [  0%] Meshing curve 1 (Line)
@@ -854,15 +847,16 @@ Info    : [ 60%] Meshing curve 5 (Circle)
 Info    : [ 70%] Meshing curve 6 (Circle)
 Info    : [ 80%] Meshing curve 7 (Circle)
 Info    : [ 90%] Meshing curve 8 (Circle)
-Info    : Done meshing 1D (Wall 0.0018955s, CPU 0.002088s)
+Info    : Done meshing 1D (Wall 0.00293666s, CPU 0.004236s)
 Info    : Meshing 2D...
 Info    : Meshing surface 1 (Plane, Delaunay)
-Info    : Done meshing 2D (Wall 0.0432844s, CPU 0.043715s)
-Info    : 1634 nodes 3275 elements
+Info    : Done meshing 2D (Wall 0.0432911s, CPU 0.043755s)
+Info    : 1613 nodes 3233 elements
 tri_mask [ True]
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <div class="section" id="mesh-inspection">
 <h4><span class="section-number">59.2.1.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
@@ -894,9 +888,14 @@ tri_mask [ True]
 </summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
+<span class="n">boundary_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">physical_entities</span><span class="p">[</span><span class="s2">&quot;walls&quot;</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">physical_entities</span><span class="p">[</span><span class="s2">&quot;walls&quot;</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">bkey</span> <span class="ow">in</span> <span class="n">boundary_keys</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">bkey</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">bkey</span> <span class="o">==</span> <span class="s2">&quot;domain&quot;</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">physical_entities</span><span class="p">[</span><span class="n">bkey</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">physical_entities</span><span class="p">[</span><span class="n">bkey</span><span class="p">][</span><span class="s2">&quot;node_coords&quot;</span><span class="p">][:,</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">bkey</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2D Delaunay Mesh (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">triangles</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles)&quot;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
@@ -907,7 +906,13 @@ tri_mask [ True]
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/f76a24d67b1be46d6edddc34e5e57e18c09fda0365c8bb5c9ba15ca5a0f98c10.png" src="../../_images/f76a24d67b1be46d6edddc34e5e57e18c09fda0365c8bb5c9ba15ca5a0f98c10.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>walls
+outflow
+inflow
+domain
+</pre></div>
+</div>
+<img alt="../../_images/7335335d16eef41a793e749bd4a90b6afe8870030ea8ffab78268aca0435e494.png" src="../../_images/7335335d16eef41a793e749bd4a90b6afe8870030ea8ffab78268aca0435e494.png" />
 </div>
 </div>
 </div>
@@ -929,7 +934,7 @@ tri_mask [ True]
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 6333, 6334, 6335], shape=(6336,))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 6249, 6250, 6251], shape=(6252,))
 </pre></div>
 </div>
 </div>
@@ -949,7 +954,7 @@ tri_mask [ True]
 <span class="n">degree</span> <span class="o">=</span> <span class="mi">2</span>
 
 <span class="c1">#&gt; Forcing</span>
-<span class="n">f_rhs</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mi">0</span> <span class="o">*</span> <span class="n">x</span> <span class="c1"># 2 * (np.pi**2) * np.sin(np.pi * x) * np.sin(np.pi * y)</span>
+<span class="n">f_rhs</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mi">0</span> <span class="o">*</span> <span class="n">x</span> <span class="c1"># 2 * (np.pi**2) * np.sin(np.pi * x) * np.sin(np.pi * y)</span>
 <span class="n">u_bc_inflow</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mf">1.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
 <span class="c1">#&gt; Boundary conditions</span>
@@ -1020,13 +1025,13 @@ tri_mask [ True]
 </div>
 <div class="section" id="partition-and-solve-the-system-of-equations">
 <h4><span class="section-number">59.2.1.2.3.3. </span>Partition and solve the system of equations<a class="headerlink" href="#partition-and-solve-the-system-of-equations" title="Permalink to this heading">#</a></h4>
-<div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
 <span class="expanded">Hide code cell source</span>
 </summary>
-<div class="cell_input docutils container">
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Solve the linear system</span>
 <span class="c1"># Could it be useful to have a routine that returns the partitioned system, w/o</span>
 <span class="c1"># solving the problem?</span>
@@ -1035,18 +1040,24 @@ tri_mask [ True]
 </div>
 </div>
 </details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>u_dofs: 
- [   4    5    6 ... 6333 6334 6335]
+ [   4    5    6 ... 6249 6250 6251]
 d_dofs: 
  [   0    1    2    3   74   75   76   77   78   79   80   81   82   83
    84   85   86   87   88   89  156  157  158  159  160  161  162  163
-  164  165  166  167  168  169  170  171 1634 1637 1639 1643 1873 1876
- 1879 1882 1886 1890 1892 1896 1899 1902 1905 1908 1911 1914 1917 2131
- 2134 2138 2141 2144 2148 2150 2154 2157 2160 2163 2166 2169 2172 2175]
+  164  165  166  167  168  169  170  171 1613 1616 1618 1622 1850 1853
+ 1856 1859 1863 1867 1869 1873 1876 1879 1882 1885 1888 1891 1894 2106
+ 2109 2112 2115 2119 2123 2125 2129 2132 2135 2138 2141 2144 2147 2150]
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 </div>
@@ -1060,22 +1071,22 @@ d_dofs:
 </summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize P2 solution on the finest unstructured mesh</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 <span class="n">triang</span> <span class="o">=</span> <span class="n">mtri</span><span class="o">.</span><span class="n">Triangulation</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elements</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
-<span class="c1"># ax[0].plot(mesh.p2_nodes[iu,0],mesh.p2_nodes[iu,1], &#39;o&#39;, ms=2)</span>
-<span class="c1"># ax[0].plot(mesh.p2_nodes[id,0],mesh.p2_nodes[id,1], &#39;o&#39;, ms=2)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Unstructured Mesh&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]))</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]))</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">&#39;equal&#39;</span><span class="p">)</span>
+<span class="c1"># ax[0].triplot(triang, color=&#39;k&#39;, lw=0.6)</span>
+<span class="c1"># # ax[0].plot(mesh.p2_nodes[iu,0],mesh.p2_nodes[iu,1], &#39;o&#39;, ms=2)</span>
+<span class="c1"># # ax[0].plot(mesh.p2_nodes[id,0],mesh.p2_nodes[id,1], &#39;o&#39;, ms=2)</span>
+<span class="c1"># ax[0].set_title(r&quot;Unstructured Mesh&quot;)</span>
+<span class="c1"># ax[0].set_xlim(np.min(coords[:,0]), np.max(coords[:,0]))</span>
+<span class="c1"># ax[0].set_ylim(np.min(coords[:,1]), np.max(coords[:,1]))</span>
+<span class="c1"># ax[0].set_aspect(&#39;equal&#39;)</span>
 
-<span class="n">tcf</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tricontourf</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">u_h</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">)],</span> <span class="n">levels</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">tcf</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]))</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]))</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\mathbb</span><span class="si">{P}</span><span class="s2">_2$ Solution $u_h$&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">&#39;equal&#39;</span><span class="p">)</span>
+<span class="n">tcf</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">tricontourf</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">u_h</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="p">)],</span> <span class="n">levels</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">tcf</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">coords</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\mathbb</span><span class="si">{P}</span><span class="s2">_2$ Solution $u_h$&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">&#39;equal&#39;</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -1084,7 +1095,7 @@ d_dofs:
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/3cf53b9454d1319deae5cbbf853ae328424f648231e1713cb90a4ba70e3b2ae1.png" src="../../_images/3cf53b9454d1319deae5cbbf853ae328424f648231e1713cb90a4ba70e3b2ae1.png" />
+<img alt="../../_images/6a06f96e087d2bdada840ad285052e105f080d44e1a6e59c4dab9af47ee2249f.png" src="../../_images/6a06f96e087d2bdada840ad285052e105f080d44e1a6e59c4dab9af47ee2249f.png" />
 </div>
 </div>
 </div>
