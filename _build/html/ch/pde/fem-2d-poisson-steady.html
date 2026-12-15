@@ -833,8 +833,9 @@ document.write(`
 </summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc_cyl&#39;</span><span class="p">:</span> <span class="mf">.05</span><span class="p">,</span> <span class="s1">&#39;L&#39;</span><span class="p">:</span> <span class="mf">4.</span> <span class="p">}</span>
 <span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
-<span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">)</span>
+<span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
 <span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
 
 <span class="c1">#&gt; Convert to P1-P2 mesh</span>
@@ -853,11 +854,12 @@ Info    : [ 60%] Meshing curve 5 (Circle)
 Info    : [ 70%] Meshing curve 6 (Circle)
 Info    : [ 80%] Meshing curve 7 (Circle)
 Info    : [ 90%] Meshing curve 8 (Circle)
-Info    : Done meshing 1D (Wall 0.00533817s, CPU 0.006238s)
+Info    : Done meshing 1D (Wall 0.0018955s, CPU 0.002088s)
 Info    : Meshing 2D...
 Info    : Meshing surface 1 (Plane, Delaunay)
-Info    : Done meshing 2D (Wall 0.0611832s, CPU 0.061363s)
-Info    : 2464 nodes 4935 elements
+Info    : Done meshing 2D (Wall 0.0432844s, CPU 0.043715s)
+Info    : 1634 nodes 3275 elements
+tri_mask [ True]
 </pre></div>
 </div>
 </div>
@@ -905,7 +907,7 @@ Info    : 2464 nodes 4935 elements
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/47f9c1d743072a44fa2738fcc3878273ddccbb231a57bb3c6f557851735806a4.png" src="../../_images/47f9c1d743072a44fa2738fcc3878273ddccbb231a57bb3c6f557851735806a4.png" />
+<img alt="../../_images/f76a24d67b1be46d6edddc34e5e57e18c09fda0365c8bb5c9ba15ca5a0f98c10.png" src="../../_images/f76a24d67b1be46d6edddc34e5e57e18c09fda0365c8bb5c9ba15ca5a0f98c10.png" />
 </div>
 </div>
 </div>
@@ -927,7 +929,7 @@ Info    : 2464 nodes 4935 elements
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 9613, 9614, 9615], shape=(9616,))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([   0,    1,    2, ..., 6333, 6334, 6335], shape=(6336,))
 </pre></div>
 </div>
 </div>
@@ -1035,13 +1037,13 @@ Info    : 2464 nodes 4935 elements
 </details>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>u_dofs: 
- [   4    5    6 ... 9613 9614 9615]
+ [   4    5    6 ... 6333 6334 6335]
 d_dofs: 
- [   0    1    2    3   76   77   78   79   80   81   82   83   84   85
-   86   87   88   89   90   91  160  161  162  163  164  165  166  167
-  168  169  170  171  172  173  174  175 2464 2467 2469 2473 2709 2712
- 2715 2718 2722 2726 2728 2732 2735 2738 2741 2744 2747 2750 2753 2976
- 2980 2983 2986 2989 2992 2995 2998 3001 3004 3007 3010 3013 3016 3019]
+ [   0    1    2    3   74   75   76   77   78   79   80   81   82   83
+   84   85   86   87   88   89  156  157  158  159  160  161  162  163
+  164  165  166  167  168  169  170  171 1634 1637 1639 1643 1873 1876
+ 1879 1882 1886 1890 1892 1896 1899 1902 1905 1908 1911 1914 1917 2131
+ 2134 2138 2141 2144 2148 2150 2154 2157 2160 2163 2166 2169 2172 2175]
 </pre></div>
 </div>
 </div>
@@ -1082,7 +1084,7 @@ d_dofs:
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../_images/96f0e2f9d3e2628b43dacd3633f1edf14a1aa1fe11391c4071ae70887565fbf6.png" src="../../_images/96f0e2f9d3e2628b43dacd3633f1edf14a1aa1fe11391c4071ae70887565fbf6.png" />
+<img alt="../../_images/3cf53b9454d1319deae5cbbf853ae328424f648231e1713cb90a4ba70e3b2ae1.png" src="../../_images/3cf53b9454d1319deae5cbbf853ae328424f648231e1713cb90a4ba70e3b2ae1.png" />
 </div>
 </div>
 </div>

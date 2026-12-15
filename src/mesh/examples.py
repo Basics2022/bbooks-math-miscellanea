@@ -339,7 +339,7 @@ def _build_cylinder_in_channel_mesh(**params):
     geo = gmsh.model.geo
     
     # Parameters
-    L = params.get("L", 1.0)
+    L = params.get("L", 5.0)
     H = params.get("H", 1.0)
 
     cx = params.get("cx", 1.2)
@@ -347,7 +347,7 @@ def _build_cylinder_in_channel_mesh(**params):
     r  = params.get("r" ,  .2)
 
     lc_wall = params.get("lc_wall", .06)
-    lc_cyl  = params.get("lc_cyl" , .02)
+    lc_cyl  = params.get("lc_cyl" , .03)
     lc_far  = params.get("lc_far" , .1 )
 
     # Outer channel vertices and sides
@@ -415,7 +415,8 @@ def _build_cylinder_in_channel_mesh(**params):
     
     elem_types, _, elem_node_tags = gmsh.model.mesh.getElements(dim=2)
     tri_mask = elem_types == 2  # 2 = 3-node triangle in Gmsh
-    tri_tags = elem_node_tags[list(elem_types).index(2)].reshape(-1, 3)
+    print("tri_mask", tri_mask)
+    tri_tags = elem_node_tags[list(elem_types).index(2)].reshape(-1, 3)  # [tri_mask].reshape(-1,3)   # [
     triangles = np.vectorize(tag_to_idx.get)(tri_tags)
     
     
