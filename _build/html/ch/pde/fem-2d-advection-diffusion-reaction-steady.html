@@ -393,6 +393,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l3"><a class="reference internal" href="fem-2d-stokes-steady.html">59.2.5. Stokes problem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fem-2d-navier-stokes-steady.html">59.2.6. Navier-Stokes problem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="navier_stokes_P2P1_cilindro.html">59.2.7. Navier–Stokes 2D con elementi finiti Taylor–Hood P2–P1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fem-2d-navier-cauchy.html">59.2.8. Navier-Cauchy problem for small-displacement linear elasticity</a></li>
 </ul>
 </li>
 </ul>
@@ -735,7 +736,12 @@ document.write(`
 <h2><span class="section-number">59.2.3.2. </span>Example<a class="headerlink" href="#example" title="Permalink to this heading">#</a></h2>
 <div class="section" id="import-libraries">
 <h3><span class="section-number">59.2.3.2.1. </span>Import libraries<a class="headerlink" href="#import-libraries" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
@@ -748,22 +754,22 @@ document.write(`
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 <div class="section" id="mesh">
 <h3><span class="section-number">59.2.3.2.2. </span>Mesh<a class="headerlink" href="#mesh" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Parameters</span>
-
 <span class="n">mesh_label</span> <span class="o">=</span> <span class="s2">&quot;rectangle&quot;</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
+
+<span class="c1">#&gt; Build TRI P1 mesh with gmsh</span>
 <span class="n">params</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;lc&#39;</span><span class="p">:</span> <span class="mf">.02</span> <span class="p">}</span>
 <span class="n">gmsh_tri</span> <span class="o">=</span> <span class="n">GmshTri</span><span class="p">()</span>
 <span class="n">coords</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">physical_entities</span> <span class="o">=</span> <span class="n">gmsh_tri</span><span class="p">(</span><span class="n">mesh_label</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">)</span>
@@ -774,38 +780,62 @@ document.write(`
 </pre></div>
 </div>
 </div>
+</details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info    : Meshing 1D...
 Info    : [  0%] Meshing curve 1 (Line)
 Info    : [ 30%] Meshing curve 2 (Line)
 Info    : [ 60%] Meshing curve 3 (Line)
 Info    : [ 80%] Meshing curve 4 (Line)
-Info    : Done meshing 1D (Wall 0.00110105s, CPU 0.001721s)
+Info    : Done meshing 1D (Wall 0.000529102s, CPU 0.000654s)
 Info    : Meshing 2D...
 Info    : Meshing surface 1 (Plane, Delaunay)
-Info    : Done meshing 2D (Wall 0.083393s, CPU 0.0799s)
+Info    : Done meshing 2D (Wall 0.0790153s, CPU 0.41247s)
 Info    : 3435 nodes 6872 elements
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <div class="section" id="mesh-inspection">
 <h4><span class="section-number">59.2.3.2.2.1. </span>Mesh inspection<a class="headerlink" href="#mesh-inspection" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Labels of the regions of the domain. By default, domain is the only 2-dimensional region,</span>
 <span class="c1"># while all the others entities collect the borders of the domain</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
+</details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_keys([&#39;bottom&#39;, &#39;right&#39;, &#39;top&#39;, &#39;left&#39;, &#39;domain&#39;])
 </pre></div>
 </div>
 </div>
+</details>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Plot mesh</span>
 <span class="n">boundary_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
@@ -824,6 +854,7 @@ Info    : 3435 nodes 6872 elements
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bottom
 right
@@ -839,25 +870,42 @@ domain
 <div class="section" id="data-handling">
 <h4><span class="section-number">59.2.3.2.2.2. </span>Data handling<a class="headerlink" href="#data-handling" title="Permalink to this heading">#</a></h4>
 <p>Build a useful dict, to prescribe boundary conditions with <span class="math notranslate nohighlight">\(\mathbb{P}_2\)</span> elements. <strong>todo</strong> These operations should be moved into classes and routines…</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Dict associating labels with node ids. &quot;domain&quot; label is removed from this dict</span>
 <span class="n">p2_bnd_nodes_entity</span> <span class="o">=</span> <span class="p">{</span> <span class="n">entity</span><span class="p">:</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_boundary_dofs</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">entity</span><span class="o">=</span><span class="n">entity</span><span class="p">,</span> <span class="n">marker_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">physical_entities</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="p">}</span>
 <span class="n">p2_bnd_nodes_entity</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;domain&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+</details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([    0,     1,     2, ..., 13534, 13535, 13536], shape=(13537,))
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 </div>
 <div class="section" id="inputs-forcing-and-boundary-conditions">
 <h3><span class="section-number">59.2.3.2.3. </span>Inputs: forcing and boundary conditions<a class="headerlink" href="#inputs-forcing-and-boundary-conditions" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Polynomial degree of the shape functions</span>
 <span class="n">degree</span> <span class="o">=</span> <span class="mi">2</span>
@@ -882,10 +930,16 @@ domain
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <div class="section" id="finding-indices-and-computing-values-of-the-boundary-conditions">
 <h4><span class="section-number">59.2.3.2.3.1. </span>Finding indices and computing values of the boundary conditions<a class="headerlink" href="#finding-indices-and-computing-values-of-the-boundary-conditions" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bnd_coords</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">bnd_dofs</span> <span class="o">=</span> <span class="p">[]</span>
@@ -911,6 +965,7 @@ domain
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 </div>
@@ -918,7 +973,12 @@ domain
 <h3><span class="section-number">59.2.3.2.4. </span>FEM equations<a class="headerlink" href="#fem-equations" title="Permalink to this heading">#</a></h3>
 <div class="section" id="assembly-global-matrices">
 <h4><span class="section-number">59.2.3.2.4.1. </span>Assembly global matrices<a class="headerlink" href="#assembly-global-matrices" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Assemble matrices of the linear system</span>
 <span class="n">K</span> <span class="o">=</span> <span class="n">assemble_stiffness_matrix</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="n">degree</span><span class="p">)</span>
@@ -937,12 +997,18 @@ domain
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 <div class="section" id="partition-and-solve-the-system-of-equations">
 <h4><span class="section-number">59.2.3.2.4.2. </span>Partition and solve the system of equations<a class="headerlink" href="#partition-and-solve-the-system-of-equations" title="Permalink to this heading">#</a></h4>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<div class="cell tag_hide-input tag_hide-output docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#&gt; Solve the linear system</span>
 <span class="c1"># Could it be useful to have a routine that returns the partitioned system, w/o</span>
 <span class="c1"># solving the problem?</span>
@@ -950,6 +1016,12 @@ domain
 </pre></div>
 </div>
 </div>
+</details>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>u_dofs: 
  [    2    53    54 ... 13534 13535 13536]
@@ -972,12 +1044,18 @@ d_dofs:
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </div>
 </div>
 <div class="section" id="results">
 <h3><span class="section-number">59.2.3.2.5. </span>Results<a class="headerlink" href="#results" title="Permalink to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize P2 solution on the finest unstructured mesh</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
@@ -1002,6 +1080,7 @@ d_dofs:
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
 <img alt="../../_images/ced3e4bec312b5835b6f859eab29a3171682190646a090c9073f2500e6d8151c.png" src="../../_images/ced3e4bec312b5835b6f859eab29a3171682190646a090c9073f2500e6d8151c.png" />
 </div>
